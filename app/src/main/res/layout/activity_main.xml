@@ -59,6 +59,16 @@
             android:text="Custom Path"
             android:textColor="#38BDF8"
             android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenEditor"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Editor"
+            android:textColor="#A855F7"
+            android:textStyle="bold"
+            android:textSize="12sp" />
     </LinearLayout>
 
     <ScrollView
@@ -170,7 +180,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Action Buttons: Preview & Convert -->
+            <!-- Action Buttons: Batch Convert, Convert & Edit -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -183,10 +193,10 @@
                     android:layout_width="0dp"
                     android:layout_height="52dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="6dp"
-                    android:text="Convert All SPI"
+                    android:layout_marginEnd="4dp"
+                    android:text="Convert All"
                     android:textAllCaps="false"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold"
                     android:enabled="true"
                     app:cornerRadius="12dp"
@@ -197,14 +207,28 @@
                     android:layout_width="0dp"
                     android:layout_height="52dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="6dp"
-                    android:text="Convert this SPI"
+                    android:layout_marginHorizontal="4dp"
+                    android:text="Convert PNG"
                     android:textAllCaps="false"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold"
                     android:enabled="false"
                     app:cornerRadius="12dp"
                     app:backgroundTint="#059669" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEditSpi"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="Edit SPI"
+                    android:textAllCaps="false"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:enabled="false"
+                    app:cornerRadius="12dp"
+                    app:backgroundTint="#7C3AED" />
             </LinearLayout>
 
             <!-- Section Title -->

@@ -40,9 +40,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var fileCountText: TextView
     private lateinit var btnBatchConvert: MaterialButton
     private lateinit var btnConvert: MaterialButton
+    private lateinit var btnEditSpi: MaterialButton
     private lateinit var btnRefresh: MaterialButton
 
     private lateinit var btnCustomSpiPath: MaterialButton
+    private lateinit var btnOpenEditor: MaterialButton
     private lateinit var fileListContainer: LinearLayout
 
     private val maetDecoder = MaetDecoder()
@@ -79,8 +81,10 @@ class MainActivity : AppCompatActivity() {
         fileCountText = findViewById(R.id.fileCountText)
         btnBatchConvert = findViewById(R.id.btnBatchConvert)
         btnConvert = findViewById(R.id.btnConvert)
+        btnEditSpi = findViewById(R.id.btnEditSpi)
         btnRefresh = findViewById(R.id.btnRefresh)
         btnCustomSpiPath = findViewById(R.id.customSpiPath)
+        btnOpenEditor = findViewById(R.id.btnOpenEditor)
 
         fileListContainer = findViewById(R.id.fileListContainer)
 
@@ -120,6 +124,19 @@ class MainActivity : AppCompatActivity() {
 
         btnCustomSpiPath.setOnClickListener {
             openDirectoryLauncher.launch(null)
+        }
+
+        btnOpenEditor.setOnClickListener {
+            val intent = Intent(this, SpiEditorActivity::class.java)
+            selectedFile?.let { intent.putExtra(SpiEditorActivity.EXTRA_SPI_PATH, it.absolutePath) }
+            startActivity(intent)
+        }
+
+        btnEditSpi.setOnClickListener {
+            val file = selectedFile ?: return@setOnClickListener
+            val intent = Intent(this, SpiEditorActivity::class.java)
+            intent.putExtra(SpiEditorActivity.EXTRA_SPI_PATH, file.absolutePath)
+            startActivity(intent)
         }
 
         populateFiles()
@@ -183,6 +200,7 @@ class MainActivity : AppCompatActivity() {
         selectedButtonView = null
         selectedFile = null
         btnConvert.isEnabled = false
+        btnEditSpi.isEnabled = false
         selectedFileTitle.text = "No file selected"
         statusText.text = "Tap a file below to select"
 
@@ -274,8 +292,9 @@ class MainActivity : AppCompatActivity() {
 
                 selectedFile = file
                 selectedFileTitle.text = file.name
-                statusText.text = "Selected (${file.length() / 1024} KB). Tap Preview or Convert."
+                statusText.text = "Selected (${file.length() / 1024} KB). Tap Preview, Convert, or Edit."
                 btnConvert.isEnabled = true
+                btnEditSpi.isEnabled = true
 
                 // Auto render preview when tapped
                 renderPreview(file)
