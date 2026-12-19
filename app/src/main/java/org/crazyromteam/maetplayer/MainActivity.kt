@@ -3,21 +3,27 @@ package org.crazyromteam.maetplayer
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Color
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import android.provider.DocumentsContract
 import android.provider.Settings
+import android.text.InputType
 import android.view.Gravity
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.View
+import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.app.ActivityCompat
@@ -25,6 +31,8 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import java.io.File
+import java.io.FileOutputStream
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -34,10 +42,17 @@ class MainActivity : AppCompatActivity() {
     private var customFolder: File? = null
 
     private lateinit var surfaceView: SurfaceView
+    private lateinit var previewImageView: ImageView
     private lateinit var previewPlaceholder: View
     private lateinit var selectedFileTitle: TextView
     private lateinit var statusText: TextView
     private lateinit var fileCountText: TextView
+    private lateinit var framePlayerBar: View
+    private lateinit var btnPrevFrame: MaterialButton
+    private lateinit var btnPlayPause: MaterialButton
+    private lateinit var btnNextFrame: MaterialButton
+    private lateinit var frameInfoText: TextView
+    private lateinit var btnGridMode: MaterialButton
     private lateinit var btnBatchConvert: MaterialButton
     private lateinit var btnConvert: MaterialButton
     private lateinit var btnEditSpi: MaterialButton
@@ -48,6 +63,24 @@ class MainActivity : AppCompatActivity() {
     private lateinit var fileListContainer: LinearLayout
 
     private val maetDecoder = MaetDecoder()
+    private val animHandler = Handler(Looper.getMainLooper())
+    private var previewFrames: List<Bitmap> = emptyList()
+    private var previewSheetBitmap: Bitmap? = null
+    private var previewCols = 1
+    private var previewRows = 1
+    private var previewIsMultiChunk = false
+    private var currentFrameIndex = 0
+    private var isPlaying = false
+    private var renderRequestId = 0
+
+    private val animRunnable = object : Runnable {
+        override fun run() {
+            if (!isPlaying || previewFrames.size <= 1) return
+            currentFrameIndex = (currentFrameIndex + 1) % previewFrames.size
+            showCurrentFrame()
+            animHandler.postDelayed(this, 90L)
+        }
+    }
 
     private val openDirectoryLauncher = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         uri?.let {
@@ -75,10 +108,17 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         surfaceView = findViewById(R.id.surfaceView)
+        previewImageView = findViewById(R.id.previewImageView)
         previewPlaceholder = findViewById(R.id.previewPlaceholder)
         selectedFileTitle = findViewById(R.id.selectedFileTitle)
         statusText = findViewById(R.id.statusText)
         fileCountText = findViewById(R.id.fileCountText)
+        framePlayerBar = findViewById(R.id.framePlayerBar)
+        btnPrevFrame = findViewById(R.id.btnPrevFrame)
+        btnPlayPause = findViewById(R.id.btnPlayPause)
+        btnNextFrame = findViewById(R.id.btnNextFrame)
+        frameInfoText = findViewById(R.id.frameInfoText)
+        btnGridMode = findViewById(R.id.btnGridMode)
         btnBatchConvert = findViewById(R.id.btnBatchConvert)
         btnConvert = findViewById(R.id.btnConvert)
         btnEditSpi = findViewById(R.id.btnEditSpi)
@@ -111,10 +151,43 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnConvert.setOnClickListener {
-            if (checkStoragePermissions()) {
-                startConversion()
-            } else {
+            if (!checkStoragePermissions()) {
                 requestStoragePermissions()
+                return@setOnClickListener
+            }
+            if (previewFrames.size > 1) {
+                showConvertOptionsDialog()
+            } else {
+                startConversion()
+            }
+        }
+
+        btnPrevFrame.setOnClickListener {
+            if (previewFrames.isEmpty()) return@setOnClickListener
+            stopPlayback()
+            currentFrameIndex = (currentFrameIndex - 1 + previewFrames.size) % previewFrames.size
+            showCurrentFrame()
+        }
+
+        btnNextFrame.setOnClickListener {
+            if (previewFrames.isEmpty()) return@setOnClickListener
+            stopPlayback()
+            currentFrameIndex = (currentFrameIndex + 1) % previewFrames.size
+            showCurrentFrame()
+        }
+
+        btnPlayPause.setOnClickListener {
+            if (previewFrames.size <= 1) return@setOnClickListener
+            if (isPlaying) {
+                stopPlayback()
+            } else {
+                startPlayback()
+            }
+        }
+
+        btnGridMode.setOnClickListener {
+            if (previewSheetBitmap != null && !previewIsMultiChunk) {
+                showGridPickerDialog()
             }
         }
 
@@ -128,7 +201,13 @@ class MainActivity : AppCompatActivity() {
 
         btnOpenEditor.setOnClickListener {
             val intent = Intent(this, SpiEditorActivity::class.java)
-            selectedFile?.let { intent.putExtra(SpiEditorActivity.EXTRA_SPI_PATH, it.absolutePath) }
+            selectedFile?.let {
+                intent.putExtra(SpiEditorActivity.EXTRA_SPI_PATH, it.absolutePath)
+                if (!previewIsMultiChunk && (previewCols > 1 || previewRows > 1)) {
+                    intent.putExtra(SpiEditorActivity.EXTRA_GRID_COLS, previewCols)
+                    intent.putExtra(SpiEditorActivity.EXTRA_GRID_ROWS, previewRows)
+                }
+            }
             startActivity(intent)
         }
 
@@ -136,58 +215,251 @@ class MainActivity : AppCompatActivity() {
             val file = selectedFile ?: return@setOnClickListener
             val intent = Intent(this, SpiEditorActivity::class.java)
             intent.putExtra(SpiEditorActivity.EXTRA_SPI_PATH, file.absolutePath)
+            if (!previewIsMultiChunk && (previewCols > 1 || previewRows > 1)) {
+                intent.putExtra(SpiEditorActivity.EXTRA_GRID_COLS, previewCols)
+                intent.putExtra(SpiEditorActivity.EXTRA_GRID_ROWS, previewRows)
+            }
             startActivity(intent)
         }
 
         populateFiles()
     }
 
+    override fun onPause() {
+        super.onPause()
+        stopPlayback()
+    }
+
+    private fun startPlayback() {
+        if (previewFrames.size <= 1) return
+        isPlaying = true
+        btnPlayPause.text = "⏸"
+        animHandler.removeCallbacks(animRunnable)
+        animHandler.postDelayed(animRunnable, 90L)
+    }
+
+    private fun stopPlayback() {
+        isPlaying = false
+        btnPlayPause.text = "▶"
+        animHandler.removeCallbacks(animRunnable)
+    }
+
+    private fun showCurrentFrame() {
+        if (previewFrames.isEmpty()) return
+        val idx = currentFrameIndex.coerceIn(0, previewFrames.lastIndex)
+        currentFrameIndex = idx
+        val frame = previewFrames[idx]
+        previewImageView.setImageBitmap(frame)
+        frameInfoText.text = "Frame ${idx + 1}/${previewFrames.size} • ${frame.width}×${frame.height}"
+    }
+
+    private fun applyPreviewGrid(cols: Int, rows: Int) {
+        val sheet = previewSheetBitmap ?: return
+        stopPlayback()
+        previewCols = cols.coerceAtLeast(1)
+        previewRows = rows.coerceAtLeast(1)
+        previewFrames = SpiFrameSplitter.sliceFrames(sheet, previewCols, previewRows)
+        currentFrameIndex = 0
+        val first = previewFrames.firstOrNull() ?: sheet
+        val params = previewImageView.layoutParams as ConstraintLayout.LayoutParams
+        params.dimensionRatio = "${first.width}:${first.height}"
+        previewImageView.layoutParams = params
+
+        btnGridMode.text = if (previewIsMultiChunk) "Chunks: ${previewFrames.size}" else "Grid: ${previewCols}×${previewRows}"
+        btnPrevFrame.isEnabled = previewFrames.size > 1
+        btnNextFrame.isEnabled = previewFrames.size > 1
+        btnPlayPause.isEnabled = previewFrames.size > 1
+
+        showCurrentFrame()
+        if (previewFrames.size > 1) {
+            statusText.text = "Playing ${previewFrames.size} frames (${first.width}×${first.height}) • Sheet: ${sheet.width}×${sheet.height}"
+            startPlayback()
+        } else {
+            statusText.text = "Preview: ${sheet.width}×${sheet.height} (1×1)"
+        }
+    }
+
+    private fun showGridPickerDialog() {
+        val sheet = previewSheetBitmap ?: return
+        val options = arrayOf(
+            "Auto Detect Grid",
+            "1×1 (Full Sheet ${sheet.width}×${sheet.height})",
+            "5×5 (25 frames - new_vi_level)",
+            "11×4 (44 frames - charging_vi_level)",
+            "5×4 (20 frames)",
+            "4×5 (20 frames)",
+            "5×2 (10 frames)",
+            "10×1 (10 frames - percentage)",
+            "Custom Cols × Rows..."
+        )
+        AlertDialog.Builder(this)
+            .setTitle("Sprite Sheet Grid (${sheet.width}×${sheet.height})")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> {
+                        val detected = SpiFrameSplitter.detectSpriteGrid(sheet, selectedFile?.name)
+                        applyPreviewGrid(detected.cols, detected.rows)
+                    }
+                    1 -> applyPreviewGrid(1, 1)
+                    2 -> applyPreviewGrid(5, 5)
+                    3 -> applyPreviewGrid(11, 4)
+                    4 -> applyPreviewGrid(5, 4)
+                    5 -> applyPreviewGrid(4, 5)
+                    6 -> applyPreviewGrid(5, 2)
+                    7 -> applyPreviewGrid(10, 1)
+                    8 -> showCustomGridDialog()
+                }
+            }
+            .show()
+    }
+
+    private fun showCustomGridDialog() {
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(48, 24, 48, 12)
+        }
+        val etCols = EditText(this).apply {
+            hint = "Columns (e.g. 5)"
+            setText(previewCols.toString())
+            inputType = InputType.TYPE_CLASS_NUMBER
+        }
+        val etRows = EditText(this).apply {
+            hint = "Rows (e.g. 5)"
+            setText(previewRows.toString())
+            inputType = InputType.TYPE_CLASS_NUMBER
+        }
+        layout.addView(etCols)
+        layout.addView(etRows)
+        AlertDialog.Builder(this)
+            .setTitle("Custom Grid")
+            .setView(layout)
+            .setPositiveButton("Apply") { _, _ ->
+                val c = (etCols.text.toString().toIntOrNull() ?: previewCols).coerceIn(1, 20)
+                val r = (etRows.text.toString().toIntOrNull() ?: previewRows).coerceIn(1, 20)
+                applyPreviewGrid(c, r)
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun showConvertOptionsDialog() {
+        val file = selectedFile ?: return
+        val options = arrayOf(
+            "Export All ${previewFrames.size} Frames as PNGs",
+            "Export Current Frame (#${currentFrameIndex + 1}) PNG",
+            "Export Full Sheet PNG"
+        )
+        AlertDialog.Builder(this)
+            .setTitle("Convert ${file.name}")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> exportAllFramesToPng(file)
+                    1 -> exportSingleBitmapPng(file, previewFrames[currentFrameIndex], "_f${String.format(Locale.US, "%02d", currentFrameIndex + 1)}")
+                    2 -> startConversion()
+                }
+            }
+            .show()
+    }
+
+    private fun exportSingleBitmapPng(file: File, bmp: Bitmap, suffix: String) {
+        statusText.text = "Exporting frame PNG..."
+        Thread {
+            try {
+                val root = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
+                val dir = File(root, "MaetPlayer")
+                if (!dir.exists()) dir.mkdirs()
+                val outFile = File(dir, "${file.nameWithoutExtension}$suffix.png")
+                FileOutputStream(outFile).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                runOnUiThread {
+                    statusText.text = "Saved frame PNG:\n${outFile.absolutePath}"
+                }
+            } catch (e: Exception) {
+                runOnUiThread { statusText.text = "Export failed: ${e.message}" }
+            }
+        }.start()
+    }
+
+    private fun exportAllFramesToPng(file: File) {
+        val framesSnapshot = previewFrames.toList()
+        statusText.text = "Exporting ${framesSnapshot.size} PNG frames..."
+        Thread {
+            try {
+                val root = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
+                val dir = File(root, "MaetPlayer/${file.nameWithoutExtension}_frames")
+                if (!dir.exists()) dir.mkdirs()
+                framesSnapshot.forEachIndexed { idx, frame ->
+                    val outFile = File(dir, "${file.nameWithoutExtension}_${String.format(Locale.US, "%02d", idx + 1)}.png")
+                    FileOutputStream(outFile).use { frame.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                }
+                runOnUiThread {
+                    statusText.text = "Exported ${framesSnapshot.size} PNGs to:\n${dir.absolutePath}"
+                }
+            } catch (e: Exception) {
+                runOnUiThread { statusText.text = "Export failed: ${e.message}" }
+            }
+        }.start()
+    }
+
     private fun renderPreview(file: File) {
-        statusText.text = "Rendering preview..."
+        val reqId = ++renderRequestId
+        stopPlayback()
+        statusText.text = "Decoding frames..."
         previewPlaceholder.visibility = View.GONE
+        framePlayerBar.visibility = View.GONE
 
         Thread {
             try {
-                // First, get dimensions to update UI aspect ratio
-                val dims = maetDecoder.getSpiDimensions(file.absolutePath)
-                if (dims != null && dims.size == 2) {
-                    val w = dims[0]
-                    val h = dims[1]
-                    runOnUiThread {
-                        val params = surfaceView.layoutParams as ConstraintLayout.LayoutParams
-                        params.dimensionRatio = "$w:$h"
-                        surfaceView.layoutParams = params
-                    }
-                }
+                val loaded = SpiFrameSplitter.loadFramesFromSpi(maetDecoder, file.absolutePath)
+                if (reqId != renderRequestId) return@Thread
 
-                // Wait slightly for surface to adjust if necessary (or just proceed)
-                if (!isSurfaceReady) {
-                    runOnUiThread { statusText.text = "Waiting for surface..." }
-                    var timeout = 0
-                    while (!isSurfaceReady && timeout < 50) {
-                        Thread.sleep(20)
-                        timeout++
-                    }
-                }
-
-                if (isSurfaceReady) {
-                    val ok = maetDecoder.previewSpi(file.absolutePath, surfaceView.holder.surface)
+                if (loaded != null && loaded.frames.isNotEmpty()) {
                     runOnUiThread {
-                        if (ok) {
-                            statusText.text = "Preview: ${dims?.get(0)}x${dims?.get(1)}"
+                        if (reqId != renderRequestId) return@runOnUiThread
+                        previewSheetBitmap = loaded.sheetBitmap
+                        previewIsMultiChunk = loaded.isMultiChunk
+                        previewCols = loaded.gridSpec.cols
+                        previewRows = loaded.gridSpec.rows
+                        previewFrames = loaded.frames
+                        currentFrameIndex = 0
+
+                        val first = loaded.frames[0]
+                        val params = previewImageView.layoutParams as ConstraintLayout.LayoutParams
+                        params.dimensionRatio = "${first.width}:${first.height}"
+                        previewImageView.layoutParams = params
+
+                        framePlayerBar.visibility = View.VISIBLE
+                        btnGridMode.isEnabled = !loaded.isMultiChunk
+                        btnGridMode.text = if (loaded.isMultiChunk) {
+                            "Chunks: ${loaded.frames.size}"
                         } else {
-                            previewPlaceholder.visibility = View.VISIBLE
-                            statusText.text = "Preview failed: decoder error."
+                            "Grid: ${previewCols}×${previewRows}"
+                        }
+                        btnPrevFrame.isEnabled = loaded.frames.size > 1
+                        btnNextFrame.isEnabled = loaded.frames.size > 1
+                        btnPlayPause.isEnabled = loaded.frames.size > 1
+
+                        showCurrentFrame()
+                        if (loaded.frames.size > 1) {
+                            statusText.text = if (loaded.isMultiChunk) {
+                                "Playing ${loaded.frames.size} chunks (${first.width}×${first.height})"
+                            } else {
+                                "Playing ${loaded.frames.size} frames (${first.width}×${first.height}) • Sheet: ${loaded.sheetBitmap.width}×${loaded.sheetBitmap.height}"
+                            }
+                            startPlayback()
+                        } else {
+                            statusText.text = "Preview: ${first.width}×${first.height} (tap Grid to slice sprite sheet)"
                         }
                     }
                 } else {
                     runOnUiThread {
+                        if (reqId != renderRequestId) return@runOnUiThread
                         previewPlaceholder.visibility = View.VISIBLE
-                        statusText.text = "Surface not ready."
+                        statusText.text = "Preview failed: decoder error."
                     }
                 }
             } catch (e: Exception) {
                 runOnUiThread {
+                    if (reqId != renderRequestId) return@runOnUiThread
                     previewPlaceholder.visibility = View.VISIBLE
                     statusText.text = "Preview exception: ${e.message}"
                 }
@@ -196,6 +468,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun populateFiles() {
+        stopPlayback()
+        previewFrames = emptyList()
+        previewSheetBitmap = null
+        framePlayerBar.visibility = View.GONE
+        previewImageView.setImageDrawable(null)
+        previewPlaceholder.visibility = View.VISIBLE
+
         fileListContainer.removeAllViews()
         selectedButtonView = null
         selectedFile = null

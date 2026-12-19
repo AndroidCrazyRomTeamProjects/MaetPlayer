@@ -11,6 +11,8 @@ class MaetDecoder {
 
     external fun decodeSpiToBitmap(spiPath: String): Bitmap?
     external fun decodeSpiBytesToBitmap(spiBytes: ByteArray): Bitmap?
+    external fun decodeSpiFrames(spiPath: String): Array<Bitmap>?
+    external fun decodeSpiBytesFrames(spiBytes: ByteArray): Array<Bitmap>?
 
     external fun encodeBitmapToSpiBytes(
         bitmap: Bitmap,

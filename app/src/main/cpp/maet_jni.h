@@ -45,6 +45,18 @@ Java_org_crazyromteam_maetplayer_MaetDecoder_decodeSpiBytesToBitmap(
         jobject thiz,
         jbyteArray spiBytes);
 
+JNIEXPORT jobjectArray JNICALL
+Java_org_crazyromteam_maetplayer_MaetDecoder_decodeSpiFrames(
+        JNIEnv *env,
+        jobject thiz,
+        jstring spiPath);
+
+JNIEXPORT jobjectArray JNICALL
+Java_org_crazyromteam_maetplayer_MaetDecoder_decodeSpiBytesFrames(
+        JNIEnv *env,
+        jobject thiz,
+        jbyteArray spiBytes);
+
 JNIEXPORT jbyteArray JNICALL
 Java_org_crazyromteam_maetplayer_MaetDecoder_encodeBitmapToSpiBytes(
         JNIEnv *env,

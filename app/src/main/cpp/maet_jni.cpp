@@ -796,6 +796,125 @@ Java_org_crazyromteam_maetplayer_MaetDecoder_decodeSpiBytesToBitmap(
     return bmp;
 }
 
+static jobjectArray decode_spi_buffer_frames_internal(
+        JNIEnv* env,
+        const uint8_t* file_buf,
+        size_t file_size)
+{
+    ensure_libs();
+    if (!maet_init || !maetd_create || !maetd_decode || !maetd_config || !maetd_clone) {
+        LOGE("Required libmaet decoder symbols missing");
+        return nullptr;
+    }
+
+    if (maet_init() != 0 || !file_buf || file_size < 8) {
+        return nullptr;
+    }
+
+    uint64_t param_1[2] = {1, 0};
+    int* ctx = maetd_create(param_1, 0);
+    if (!ctx) return nullptr;
+
+    std::vector<jobject> bitmaps;
+    size_t offset = 0;
+    int stat[8] = { 0 };
+
+    auto clone_current_frame = [&]() {
+        int width = 0, height = 0;
+        int size4 = 4;
+        maetd_config(ctx, 0xc9, (uint32_t*)&width, &size4);
+        size4 = 4;
+        maetd_config(ctx, 0xca, (uint32_t*)&height, &size4);
+        if (width <= 0 || height <= 0) return;
+
+        size_t rgba_size = (size_t)width * (size_t)height * 4;
+        uint8_t* rgba = (uint8_t*)malloc(rgba_size);
+        if (!rgba) return;
+        memset(rgba, 0, rgba_size);
+
+        ImgbDesc imgb;
+        memset(&imgb, 0, sizeof(imgb));
+        imgb.width      = width;
+        imgb.height     = height;
+        imgb.height2    = height;
+        imgb.colorspace = 500;
+        imgb.stride     = width * 4;
+        imgb.buffer     = rgba;
+
+        if (maetd_clone(ctx, &imgb) >= 0) {
+            jobject bmp = create_premultiplied_bitmap(env, rgba, width, height);
+            if (bmp) bitmaps.push_back(bmp);
+        }
+        free(rgba);
+    };
+
+    while (offset + 4 <= file_size) {
+        uint32_t chunk_size = *(const uint32_t*)(file_buf + offset);
+        if (chunk_size == 0 || offset + 4 + chunk_size > file_size) break;
+
+        BitbDesc bitb;
+        memset(&bitb, 0, sizeof(bitb));
+        bitb.data = const_cast<uint8_t*>(file_buf + offset + 4);
+        bitb.size = chunk_size;
+
+        memset(stat, 0, sizeof(stat));
+        int ret = maetd_decode(ctx, &bitb, stat);
+        if (ret >= 0 && (stat[2] == 2 || stat[2] == 18)) {
+            clone_current_frame();
+        }
+        offset += 4 + chunk_size;
+    }
+
+    if (bitmaps.empty()) {
+        clone_current_frame();
+    }
+
+    if (maetd_delete) maetd_delete(ctx);
+
+    if (bitmaps.empty()) return nullptr;
+
+    jclass bitmapClass = env->FindClass("android/graphics/Bitmap");
+    jobjectArray arr = env->NewObjectArray((jsize)bitmaps.size(), bitmapClass, nullptr);
+    for (size_t i = 0; i < bitmaps.size(); i++) {
+        env->SetObjectArrayElement(arr, (jsize)i, bitmaps[i]);
+        env->DeleteLocalRef(bitmaps[i]);
+    }
+    return arr;
+}
+
+// ---------------------------------------------------------------------------
+// JNI: decodeSpiFrames
+// ---------------------------------------------------------------------------
+extern "C" JNIEXPORT jobjectArray JNICALL
+Java_org_crazyromteam_maetplayer_MaetDecoder_decodeSpiFrames(
+        JNIEnv *env, jobject /*thiz*/, jstring spiPath)
+{
+    if (!spiPath) return nullptr;
+    const char *spi = env->GetStringUTFChars(spiPath, nullptr);
+    std::vector<uint8_t> file_buf;
+    bool ok = read_file_bytes(spi, file_buf);
+    env->ReleaseStringUTFChars(spiPath, spi);
+    if (!ok) return nullptr;
+
+    return decode_spi_buffer_frames_internal(env, file_buf.data(), file_buf.size());
+}
+
+// ---------------------------------------------------------------------------
+// JNI: decodeSpiBytesFrames
+// ---------------------------------------------------------------------------
+extern "C" JNIEXPORT jobjectArray JNICALL
+Java_org_crazyromteam_maetplayer_MaetDecoder_decodeSpiBytesFrames(
+        JNIEnv *env, jobject /*thiz*/, jbyteArray spiBytes)
+{
+    if (!spiBytes) return nullptr;
+    jsize len = env->GetArrayLength(spiBytes);
+    if (len < 8) return nullptr;
+
+    std::vector<uint8_t> buf((size_t)len);
+    env->GetByteArrayRegion(spiBytes, 0, len, (jbyte*)buf.data());
+    return decode_spi_buffer_frames_internal(env, buf.data(), buf.size());
+}
+
 // ---------------------------------------------------------------------------
 // JNI: encodeBitmapToSpiBytes
 // ---------------------------------------------------------------------------
