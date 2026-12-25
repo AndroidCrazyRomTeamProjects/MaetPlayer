@@ -93,12 +93,12 @@ class MainActivity : AppCompatActivity() {
                 if (dir.exists() && dir.isDirectory) {
                     customFolder = dir
                     populateFiles()
-                    Toast.makeText(this, "Folder changed to: ${dir.absolutePath}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.main_folder_changed, dir.absolutePath), Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(this, "Selected path is not a valid directory", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.main_error_invalid_directory), Toast.LENGTH_SHORT).show()
                 }
             } else {
-                Toast.makeText(this, "Could not resolve physical path for selection", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.main_error_resolve_path), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -233,14 +233,14 @@ class MainActivity : AppCompatActivity() {
     private fun startPlayback() {
         if (previewFrames.size <= 1) return
         isPlaying = true
-        btnPlayPause.text = "⏸"
+        btnPlayPause.text = getString(R.string.symbol_pause)
         animHandler.removeCallbacks(animRunnable)
         animHandler.postDelayed(animRunnable, 90L)
     }
 
     private fun stopPlayback() {
         isPlaying = false
-        btnPlayPause.text = "▶"
+        btnPlayPause.text = getString(R.string.symbol_play)
         animHandler.removeCallbacks(animRunnable)
     }
 
@@ -250,7 +250,7 @@ class MainActivity : AppCompatActivity() {
         currentFrameIndex = idx
         val frame = previewFrames[idx]
         previewImageView.setImageBitmap(frame)
-        frameInfoText.text = "Frame ${idx + 1}/${previewFrames.size} • ${frame.width}×${frame.height}"
+        frameInfoText.text = getString(R.string.main_frame_info, idx + 1, previewFrames.size, frame.width, frame.height)
     }
 
     private fun applyPreviewGrid(cols: Int, rows: Int) {
@@ -265,35 +265,35 @@ class MainActivity : AppCompatActivity() {
         params.dimensionRatio = "${first.width}:${first.height}"
         previewImageView.layoutParams = params
 
-        btnGridMode.text = if (previewIsMultiChunk) "Chunks: ${previewFrames.size}" else "Grid: ${previewCols}×${previewRows}"
+        btnGridMode.text = if (previewIsMultiChunk) getString(R.string.main_chunk_count, previewFrames.size) else getString(R.string.grid_dimensions, previewCols, previewRows)
         btnPrevFrame.isEnabled = previewFrames.size > 1
         btnNextFrame.isEnabled = previewFrames.size > 1
         btnPlayPause.isEnabled = previewFrames.size > 1
 
         showCurrentFrame()
         if (previewFrames.size > 1) {
-            statusText.text = "Playing ${previewFrames.size} frames (${first.width}×${first.height}) • Sheet: ${sheet.width}×${sheet.height}"
+            statusText.text = resources.getQuantityString(R.plurals.main_status_playing_frames, previewFrames.size, previewFrames.size, first.width, first.height, sheet.width, sheet.height)
             startPlayback()
         } else {
-            statusText.text = "Preview: ${sheet.width}×${sheet.height} (1×1)"
+            statusText.text = getString(R.string.main_status_preview_full_sheet, sheet.width, sheet.height)
         }
     }
 
     private fun showGridPickerDialog() {
         val sheet = previewSheetBitmap ?: return
         val options = arrayOf(
-            "Auto Detect Grid",
-            "1×1 (Full Sheet ${sheet.width}×${sheet.height})",
-            "5×5 (25 frames - new_vi_level)",
-            "11×4 (44 frames - charging_vi_level)",
-            "5×4 (20 frames)",
-            "4×5 (20 frames)",
-            "5×2 (10 frames)",
-            "10×1 (10 frames - percentage)",
-            "Custom Cols × Rows..."
+            getString(R.string.grid_auto_detect),
+            getString(R.string.grid_full_sheet_option, sheet.width, sheet.height),
+            getString(R.string.grid_preset_new_level),
+            getString(R.string.grid_preset_charging_level),
+            getString(R.string.grid_preset_5x4),
+            getString(R.string.grid_preset_4x5),
+            getString(R.string.grid_preset_5x2),
+            getString(R.string.grid_preset_percentage),
+            getString(R.string.grid_custom_option)
         )
         AlertDialog.Builder(this)
-            .setTitle("Sprite Sheet Grid (${sheet.width}×${sheet.height})")
+            .setTitle(getString(R.string.grid_picker_title, sheet.width, sheet.height))
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> {
@@ -319,38 +319,38 @@ class MainActivity : AppCompatActivity() {
             setPadding(48, 24, 48, 12)
         }
         val etCols = EditText(this).apply {
-            hint = "Columns (e.g. 5)"
+            hint = getString(R.string.grid_columns_hint)
             setText(previewCols.toString())
             inputType = InputType.TYPE_CLASS_NUMBER
         }
         val etRows = EditText(this).apply {
-            hint = "Rows (e.g. 5)"
+            hint = getString(R.string.grid_rows_hint)
             setText(previewRows.toString())
             inputType = InputType.TYPE_CLASS_NUMBER
         }
         layout.addView(etCols)
         layout.addView(etRows)
         AlertDialog.Builder(this)
-            .setTitle("Custom Grid")
+            .setTitle(getString(R.string.grid_custom_title))
             .setView(layout)
-            .setPositiveButton("Apply") { _, _ ->
+            .setPositiveButton(getString(R.string.action_apply)) { _, _ ->
                 val c = (etCols.text.toString().toIntOrNull() ?: previewCols).coerceIn(1, 20)
                 val r = (etRows.text.toString().toIntOrNull() ?: previewRows).coerceIn(1, 20)
                 applyPreviewGrid(c, r)
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.action_cancel), null)
             .show()
     }
 
     private fun showConvertOptionsDialog() {
         val file = selectedFile ?: return
         val options = arrayOf(
-            "Export All ${previewFrames.size} Frames as PNGs",
-            "Export Current Frame (#${currentFrameIndex + 1}) PNG",
-            "Export Full Sheet PNG"
+            resources.getQuantityString(R.plurals.main_export_all_frames_option, previewFrames.size, previewFrames.size),
+            getString(R.string.main_export_current_frame_option, currentFrameIndex + 1),
+            getString(R.string.main_export_full_sheet_option)
         )
         AlertDialog.Builder(this)
-            .setTitle("Convert ${file.name}")
+            .setTitle(getString(R.string.main_convert_title, file.name))
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> exportAllFramesToPng(file)
@@ -362,7 +362,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun exportSingleBitmapPng(file: File, bmp: Bitmap, suffix: String) {
-        statusText.text = "Exporting frame PNG..."
+        statusText.text = getString(R.string.main_status_exporting_frame)
         Thread {
             try {
                 val root = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
@@ -371,17 +371,17 @@ class MainActivity : AppCompatActivity() {
                 val outFile = File(dir, "${file.nameWithoutExtension}$suffix.png")
                 FileOutputStream(outFile).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 runOnUiThread {
-                    statusText.text = "Saved frame PNG:\n${outFile.absolutePath}"
+                    statusText.text = getString(R.string.main_status_frame_saved, outFile.absolutePath)
                 }
             } catch (e: Exception) {
-                runOnUiThread { statusText.text = "Export failed: ${e.message}" }
+                runOnUiThread { statusText.text = getString(R.string.main_error_export, e.message) }
             }
         }.start()
     }
 
     private fun exportAllFramesToPng(file: File) {
         val framesSnapshot = previewFrames.toList()
-        statusText.text = "Exporting ${framesSnapshot.size} PNG frames..."
+        statusText.text = resources.getQuantityString(R.plurals.main_status_exporting_frames, framesSnapshot.size, framesSnapshot.size)
         Thread {
             try {
                 val root = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
@@ -392,10 +392,10 @@ class MainActivity : AppCompatActivity() {
                     FileOutputStream(outFile).use { frame.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 }
                 runOnUiThread {
-                    statusText.text = "Exported ${framesSnapshot.size} PNGs to:\n${dir.absolutePath}"
+                    statusText.text = resources.getQuantityString(R.plurals.main_status_frames_exported, framesSnapshot.size, framesSnapshot.size, dir.absolutePath)
                 }
             } catch (e: Exception) {
-                runOnUiThread { statusText.text = "Export failed: ${e.message}" }
+                runOnUiThread { statusText.text = getString(R.string.main_error_export, e.message) }
             }
         }.start()
     }
@@ -403,7 +403,7 @@ class MainActivity : AppCompatActivity() {
     private fun renderPreview(file: File) {
         val reqId = ++renderRequestId
         stopPlayback()
-        statusText.text = "Decoding frames..."
+        statusText.text = getString(R.string.main_status_decoding)
         previewPlaceholder.visibility = View.GONE
         framePlayerBar.visibility = View.GONE
 
@@ -430,9 +430,9 @@ class MainActivity : AppCompatActivity() {
                         framePlayerBar.visibility = View.VISIBLE
                         btnGridMode.isEnabled = !loaded.isMultiChunk
                         btnGridMode.text = if (loaded.isMultiChunk) {
-                            "Chunks: ${loaded.frames.size}"
+                            getString(R.string.main_chunk_count, loaded.frames.size)
                         } else {
-                            "Grid: ${previewCols}×${previewRows}"
+                            getString(R.string.grid_dimensions, previewCols, previewRows)
                         }
                         btnPrevFrame.isEnabled = loaded.frames.size > 1
                         btnNextFrame.isEnabled = loaded.frames.size > 1
@@ -441,27 +441,27 @@ class MainActivity : AppCompatActivity() {
                         showCurrentFrame()
                         if (loaded.frames.size > 1) {
                             statusText.text = if (loaded.isMultiChunk) {
-                                "Playing ${loaded.frames.size} chunks (${first.width}×${first.height})"
+                                resources.getQuantityString(R.plurals.main_status_playing_chunks, loaded.frames.size, loaded.frames.size, first.width, first.height)
                             } else {
-                                "Playing ${loaded.frames.size} frames (${first.width}×${first.height}) • Sheet: ${loaded.sheetBitmap.width}×${loaded.sheetBitmap.height}"
+                                resources.getQuantityString(R.plurals.main_status_playing_frames, loaded.frames.size, loaded.frames.size, first.width, first.height, loaded.sheetBitmap.width, loaded.sheetBitmap.height)
                             }
                             startPlayback()
                         } else {
-                            statusText.text = "Preview: ${first.width}×${first.height} (tap Grid to slice sprite sheet)"
+                            statusText.text = getString(R.string.main_status_preview_grid_hint, first.width, first.height)
                         }
                     }
                 } else {
                     runOnUiThread {
                         if (reqId != renderRequestId) return@runOnUiThread
                         previewPlaceholder.visibility = View.VISIBLE
-                        statusText.text = "Preview failed: decoder error."
+                        statusText.text = getString(R.string.main_error_preview_decode)
                     }
                 }
             } catch (e: Exception) {
                 runOnUiThread {
                     if (reqId != renderRequestId) return@runOnUiThread
                     previewPlaceholder.visibility = View.VISIBLE
-                    statusText.text = "Preview exception: ${e.message}"
+                    statusText.text = getString(R.string.main_error_preview_exception, e.message)
                 }
             }
         }.start()
@@ -480,11 +480,11 @@ class MainActivity : AppCompatActivity() {
         selectedFile = null
         btnConvert.isEnabled = false
         btnEditSpi.isEnabled = false
-        selectedFileTitle.text = "No file selected"
-        statusText.text = "Tap a file below to select"
+        selectedFileTitle.text = getString(R.string.main_no_file_selected)
+        statusText.text = getString(R.string.main_status_select_file)
 
         val files = loadFiles()
-        fileCountText.text = "${files.size} files"
+        fileCountText.text = resources.getQuantityString(R.plurals.main_file_count, files.size, files.size)
 
         if (files.isEmpty()) {
             val emptyCard = MaterialCardView(this).apply {
@@ -494,7 +494,7 @@ class MainActivity : AppCompatActivity() {
                 strokeWidth = 2
             }
             val emptyText = TextView(this).apply {
-                text = if (customFolder != null) "No .spi files found in ${customFolder?.name}" else "No .spi files found in system paths"
+                text = if (customFolder != null) getString(R.string.main_empty_custom_folder, customFolder?.name) else getString(R.string.main_empty_system_folders)
                 setTextColor(0xFFEF4444.toInt())
                 gravity = Gravity.CENTER
                 setPadding(24, 32, 24, 32)
@@ -529,7 +529,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             val iconText = TextView(this).apply {
-                text = "🖼️"
+                text = getString(R.string.symbol_image)
                 textSize = 20f
                 setPadding(0, 0, 24, 0)
             }
@@ -548,7 +548,7 @@ class MainActivity : AppCompatActivity() {
 
             val sizeKb = file.length() / 1024
             val subView = TextView(this).apply {
-                text = "${sizeKb} KB • ${file.parent}"
+                text = getString(R.string.main_file_details, sizeKb, file.parent)
                 setTextColor(0xFF8E8E93.toInt())
                 textSize = 11f
             }
@@ -571,7 +571,7 @@ class MainActivity : AppCompatActivity() {
 
                 selectedFile = file
                 selectedFileTitle.text = file.name
-                statusText.text = "Selected (${file.length() / 1024} KB). Tap Preview, Convert, or Edit."
+                statusText.text = getString(R.string.main_status_file_selected, file.length() / 1024)
                 btnConvert.isEnabled = true
                 btnEditSpi.isEnabled = true
 
@@ -587,7 +587,7 @@ class MainActivity : AppCompatActivity() {
         val file = fileToConvert ?: selectedFile ?: return
 
         if (fileToConvert == null) {
-            statusText.text = "Converting ${file.name} to PNG..."
+            statusText.text = getString(R.string.main_status_converting, file.name)
         }
 
         btnConvert.isEnabled = false
@@ -599,7 +599,7 @@ class MainActivity : AppCompatActivity() {
                 val dir = File(root, "MaetPlayer")
                 if (!dir.exists() && !dir.mkdirs()) {
                     runOnUiThread {
-                        statusText.text = "Error: Could not create output directory\n${dir.absolutePath}"
+                        statusText.text = getString(R.string.main_error_create_output_directory, dir.absolutePath)
                         btnConvert.isEnabled = true
                         btnBatchConvert.isEnabled = true
                     }
@@ -611,7 +611,7 @@ class MainActivity : AppCompatActivity() {
 
                 runOnUiThread {
                     if (fileToConvert == null) {
-                        statusText.text = "$result\nSaved: ${outFile.absolutePath}"
+                        statusText.text = getString(R.string.main_status_conversion_saved, result, outFile.absolutePath)
                         btnConvert.isEnabled = selectedFile != null
                         btnBatchConvert.isEnabled = true
                     }
@@ -619,7 +619,7 @@ class MainActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 runOnUiThread {
                     if (fileToConvert == null) {
-                        statusText.text = "Exception: ${e.message}"
+                        statusText.text = getString(R.string.main_error_exception, e.message)
                         btnConvert.isEnabled = selectedFile != null
                         btnBatchConvert.isEnabled = true
                     }
@@ -640,7 +640,7 @@ class MainActivity : AppCompatActivity() {
 
         btnConvert.isEnabled = false
         btnBatchConvert.isEnabled = false
-        statusText.text = "Starting batch conversion of ${files.size} files..."
+        statusText.text = resources.getQuantityString(R.plurals.main_status_batch_starting, files.size, files.size)
 
         Thread {
             var count = 0
@@ -650,17 +650,17 @@ class MainActivity : AppCompatActivity() {
                 count++
                 val currentCount = count
                 runOnUiThread {
-                    statusText.text = "Batch: Converting $currentCount/${files.size}\n${file.name}"
+                    statusText.text = getString(R.string.main_status_batch_progress, currentCount, files.size, file.name)
                 }
                 startConversion(file)
             }
 
             val duration = (System.currentTimeMillis() - startTime) / 1000
             runOnUiThread {
-                statusText.text = "Batch complete!\nProcessed $count files in ${duration}s.\nCheck Documents/MaetPlayer"
+                statusText.text = resources.getQuantityString(R.plurals.main_status_batch_complete, count, count, duration)
                 btnConvert.isEnabled = selectedFile != null
                 btnBatchConvert.isEnabled = true
-                Toast.makeText(this, "Batch conversion finished", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.main_batch_conversion_finished), Toast.LENGTH_SHORT).show()
             }
         }.start()
     }
@@ -682,7 +682,7 @@ class MainActivity : AppCompatActivity() {
                 intent.addCategory("android.intent.category.DEFAULT")
                 intent.data = Uri.parse("package:$packageName")
                 startActivity(intent)
-                Toast.makeText(this, "Please allow 'All files access' for this app", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.main_storage_permission_message), Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
                 val intent = Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)
                 startActivity(intent)

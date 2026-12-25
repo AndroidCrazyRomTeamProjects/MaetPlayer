@@ -1,3 +1,321 @@
 <resources>
     <string name="app_name">Maet Player</string>
+
+    <string name="action_apply">Apply</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_create">Create</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_done">Done</string>
+    <string name="action_invert">Invert</string>
+    <string name="action_open">Open</string>
+    <string name="action_place">Place</string>
+    <string name="action_presets">Presets</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_resize">Resize</string>
+    <string name="action_stamp">Stamp</string>
+    <string name="action_switch">Switch</string>
+
+    <string name="grid_auto_detect">Auto Detect Grid</string>
+    <string name="grid_columns_hint">Columns (e.g. 5)</string>
+    <string name="grid_custom_option">Custom Cols × Rows...</string>
+    <string name="grid_custom_title">Custom Grid</string>
+    <string name="grid_dimensions">Grid: %1$d×%2$d</string>
+    <string name="grid_dimensions_initial">Grid: 1×1</string>
+    <string name="grid_full_sheet_option">1×1 (Full Sheet %1$d×%2$d)</string>
+    <string name="grid_picker_title">Sprite Sheet Grid (%1$d×%2$d)</string>
+    <string name="grid_preset_4x5">4×5 (20 frames)</string>
+    <string name="grid_preset_5x2">5×2 (10 frames)</string>
+    <string name="grid_preset_5x4">5×4 (20 frames)</string>
+    <string name="grid_preset_5x5">5×5 (25 frames)</string>
+    <string name="grid_preset_charging_level">11×4 (44 frames - charging_vi_level)</string>
+    <string name="grid_preset_new_level">5×5 (25 frames - new_vi_level)</string>
+    <string name="grid_preset_percentage">10×1 (10 frames - percentage)</string>
+    <string name="grid_rows_hint">Rows (e.g. 5)</string>
+    <string name="grid_single_image_option">1×1 (Single Image %1$d×%2$d)</string>
+    <string name="grid_split_title">Split Sprite Grid</string>
+
+    <string name="main_batch_conversion_finished">Batch conversion finished</string>
+    <string name="main_chunk_count">Chunks: %1$d</string>
+    <string name="main_convert_all">Convert All</string>
+    <string name="main_convert_png">Convert PNG</string>
+    <string name="main_convert_title">Convert %1$s</string>
+    <string name="main_custom_path">Custom Path</string>
+    <string name="main_edit_spi">Edit SPI</string>
+    <string name="main_editor">Editor</string>
+    <string name="main_empty_custom_folder">No .spi files found in %1$s</string>
+    <string name="main_empty_system_folders">No .spi files found in system paths</string>
+    <string name="main_error_create_output_directory">Error: Could not create output directory\n%1$s</string>
+    <string name="main_error_exception">Exception: %1$s</string>
+    <string name="main_error_export">Export failed: %1$s</string>
+    <string name="main_error_invalid_directory">Selected path is not a valid directory</string>
+    <string name="main_error_preview_decode">Preview failed: decoder error.</string>
+    <string name="main_error_preview_exception">Preview exception: %1$s</string>
+    <string name="main_error_resolve_path">Could not resolve physical path for selection</string>
+    <plurals name="main_export_all_frames_option">
+        <item quantity="one">Export All %1$d Frame as PNG</item>
+        <item quantity="other">Export All %1$d Frames as PNGs</item>
+    </plurals>
+    <string name="main_export_current_frame_option">Export Current Frame (#%1$d) PNG</string>
+    <string name="main_export_full_sheet_option">Export Full Sheet PNG</string>
+    <plurals name="main_file_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <string name="main_file_count_initial">0 files</string>
+    <string name="main_file_details">%1$d KB • %2$s</string>
+    <string name="main_files_heading">Available SPI Files (/system/media)</string>
+    <string name="main_folder_changed">Folder changed to: %1$s</string>
+    <string name="main_frame_info">Frame %1$d/%2$d • %3$d×%4$d</string>
+    <string name="main_frame_info_initial">1 / 1</string>
+    <string name="main_no_file_selected">No file selected</string>
+    <string name="main_preview_placeholder">Select an .spi file below and tap \'Preview\'</string>
+    <string name="main_refresh">Refresh</string>
+    <plurals name="main_status_batch_complete">
+        <item quantity="one">Batch complete!\nProcessed %1$d file in %2$ds.\nCheck Documents/MaetPlayer</item>
+        <item quantity="other">Batch complete!\nProcessed %1$d files in %2$ds.\nCheck Documents/MaetPlayer</item>
+    </plurals>
+    <string name="main_status_batch_progress">Batch: Converting %1$d/%2$d\n%3$s</string>
+    <plurals name="main_status_batch_starting">
+        <item quantity="one">Starting batch conversion of %1$d file...</item>
+        <item quantity="other">Starting batch conversion of %1$d files...</item>
+    </plurals>
+    <string name="main_status_conversion_saved">%1$s\nSaved: %2$s</string>
+    <string name="main_status_converting">Converting %1$s to PNG...</string>
+    <string name="main_status_decoding">Decoding frames...</string>
+    <string name="main_status_exporting_frame">Exporting frame PNG...</string>
+    <plurals name="main_status_exporting_frames">
+        <item quantity="one">Exporting %1$d PNG frame...</item>
+        <item quantity="other">Exporting %1$d PNG frames...</item>
+    </plurals>
+    <string name="main_status_file_selected">Selected (%1$d KB). Tap Preview, Convert, or Edit.</string>
+    <string name="main_status_frame_saved">Saved frame PNG:\n%1$s</string>
+    <plurals name="main_status_frames_exported">
+        <item quantity="one">Exported %1$d PNG to:\n%2$s</item>
+        <item quantity="other">Exported %1$d PNGs to:\n%2$s</item>
+    </plurals>
+    <string name="main_status_initial">Tap a file below to start</string>
+    <plurals name="main_status_playing_chunks">
+        <item quantity="one">Playing %1$d chunk (%2$d×%3$d)</item>
+        <item quantity="other">Playing %1$d chunks (%2$d×%3$d)</item>
+    </plurals>
+    <plurals name="main_status_playing_frames">
+        <item quantity="one">Playing %1$d frame (%2$d×%3$d) • Sheet: %4$d×%5$d</item>
+        <item quantity="other">Playing %1$d frames (%2$d×%3$d) • Sheet: %4$d×%5$d</item>
+    </plurals>
+    <string name="main_status_preview_full_sheet">Preview: %1$d×%2$d (1×1)</string>
+    <string name="main_status_preview_grid_hint">Preview: %1$d×%2$d (tap Grid to slice sprite sheet)</string>
+    <string name="main_status_select_file">Tap a file below to select</string>
+    <string name="main_storage_permission_message">Please allow \'All files access\' for this app</string>
+    <string name="main_subtitle">Samsung .spi Decoder &amp; Converter</string>
+
+    <string name="editor_add_text">Add Text</string>
+    <string name="editor_add_text_overlay">Add Text Overlay</string>
+    <string name="editor_adjust">Adjust</string>
+    <string name="editor_adjust_brightness_initial">Light: 0</string>
+    <string name="editor_adjust_brightness_value">Light: %1$d</string>
+    <string name="editor_adjust_hue_initial">Hue: 0°</string>
+    <string name="editor_adjust_hue_value">Hue: %1$d°</string>
+    <string name="editor_adjust_saturation_initial" formatted="false">Sat: 100%</string>
+    <string name="editor_adjust_saturation_value">Sat: %1$d%%</string>
+    <string name="editor_adjustments_applied">Adjustments applied</string>
+    <string name="editor_all">All</string>
+    <string name="editor_all_frames">All Frames</string>
+    <string name="editor_alpha_opacity">Alpha / Opacity</string>
+    <string name="editor_backdrop_color_title">Set Canvas Backdrop Color</string>
+    <string name="editor_bold_text">Bold text</string>
+    <string name="editor_brightness">Brightness</string>
+    <string name="editor_brush">Brush</string>
+    <string name="editor_brush_color_title">Brush / Fill Color</string>
+    <string name="editor_brush_size_initial">Size: 16 px</string>
+    <string name="editor_brush_size_value">Size: %1$d px</string>
+    <string name="editor_canvas_black_background">Black background (uncheck = transparent)</string>
+    <string name="editor_canvas_height_hint">Height (e.g. 512)</string>
+    <string name="editor_canvas_preset_large">1080 × 1080</string>
+    <string name="editor_canvas_preset_medium">512 × 512</string>
+    <string name="editor_canvas_preset_portrait">1080 × 1920</string>
+    <string name="editor_canvas_preset_small">256 × 256</string>
+    <string name="editor_canvas_preset_title">Choose Preset</string>
+    <string name="editor_canvas_width_hint">Width (e.g. 512)</string>
+    <string name="editor_clear_all">Clear All</string>
+    <string name="editor_color">" Color"</string>
+    <string name="editor_color_hex_hint" translatable="false">#AARRGGBB</string>
+    <string name="editor_color_picked">Picked (%1$d,%2$d) %3$s</string>
+    <string name="editor_color_switch">Color Switch</string>
+    <string name="editor_color_switched">Switched color cleanly</string>
+    <string name="editor_color_transparent_applied">Background/color made transparent</string>
+    <string name="editor_custom_icon_png">Custom Icon/PNG</string>
+    <string name="editor_draw_fill">Draw &amp; Fill</string>
+    <string name="editor_drop_shadow">Drop shadow</string>
+    <plurals name="editor_encode_file_summary">
+        <item quantity="one">File: %1$s\nSize: %2$d byte • QP=%3$d • %4$s%5$s</item>
+        <item quantity="other">File: %1$s\nSize: %2$d bytes • QP=%3$d • %4$s%5$s</item>
+    </plurals>
+    <plurals name="editor_encode_frame_details">
+        <item quantity="one">" • %1$d frame (%2$d×%3$d)"</item>
+        <item quantity="other">" • %1$d frames (%2$d×%3$d)"</item>
+    </plurals>
+    <string name="editor_encode_result_title">MAET .spi Encoded (%1$d KB)</string>
+    <string name="editor_encode_result_unverified">%1$s\n\nWarning: Round-trip decode returned null.</string>
+    <string name="editor_encode_result_verified">%1$s\n\nRound-trip MAET decode verified (%2$d×%3$d):</string>
+    <string name="editor_encode_spi">Encode .spi</string>
+    <plurals name="editor_encode_summary">
+        <item quantity="one">Encoded %1$d×%2$d (%3$d byte • QP=%4$d)</item>
+        <item quantity="other">Encoded %1$d×%2$d (%3$d bytes • QP=%4$d)</item>
+    </plurals>
+    <string name="editor_encode_title">Encode with MAET Encoder (%1$d×%2$d)</string>
+    <string name="editor_encoder_compact_header">Compact Header (Short SQH • 0xAA 0x11)</string>
+    <string name="editor_encoder_complexity_initial">Encoder Complexity: 3 (Balanced)</string>
+    <string name="editor_encoder_complexity_value">Encoder Complexity: %1$d</string>
+    <string name="editor_encoder_quality_balanced">MAET Quality (QP = %1$d • Balanced YUVA)</string>
+    <string name="editor_encoder_quality_compact">MAET Quality (QP = %1$d • Compact YUVA)</string>
+    <string name="editor_encoder_quality_high">MAET Quality (QP = %1$d • Very High YUVA)</string>
+    <string name="editor_encoder_quality_lossless">MAET Quality (QP = 0 • Lossless RGBA)</string>
+    <string name="editor_encoder_sbac">SBAC Entropy Coding</string>
+    <string name="editor_eraser">Eraser</string>
+    <string name="editor_error_create_directory">Cannot create %1$s</string>
+    <string name="editor_error_decode_file">Failed to decode %1$s</string>
+    <string name="editor_error_decode_icon">Failed to decode icon image</string>
+    <string name="editor_error_decode_image">Could not decode image</string>
+    <string name="editor_error_decode_spi">Could not decode selected file as .spi</string>
+    <string name="editor_error_details">Error: %1$s</string>
+    <string name="editor_error_encode">MAET encoder failed!</string>
+    <string name="editor_error_encode_details">Encode failed: %1$s</string>
+    <string name="editor_error_export_png">PNG export failed: %1$s</string>
+    <string name="editor_error_load_icon">Error loading icon: %1$s</string>
+    <string name="editor_error_save">Save failed: %1$s</string>
+    <string name="editor_error_write">Write error: %1$s</string>
+    <string name="editor_export_png">Export PNG</string>
+    <string name="editor_fill">Fill</string>
+    <string name="editor_fit_view">Fit View</string>
+    <string name="editor_flip_h">Flip H</string>
+    <string name="editor_flip_v">Flip V</string>
+    <string name="editor_frame">Frame</string>
+    <string name="editor_frame_info">Frame %1$d / %2$d (%3$d×%4$d)</string>
+    <string name="editor_frame_info_initial">Frame 1 / 1</string>
+    <plurals name="editor_frames_color_switched">
+        <item quantity="one">Switched color across %1$d frame</item>
+        <item quantity="other">Switched color across %1$d frames</item>
+    </plurals>
+    <plurals name="editor_frames_stamped">
+        <item quantity="one">Stamped onto all %1$d frame</item>
+        <item quantity="other">Stamped onto all %1$d frames</item>
+    </plurals>
+    <plurals name="editor_frames_transparent_applied">
+        <item quantity="one">Made transparent across %1$d frame</item>
+        <item quantity="other">Made transparent across %1$d frames</item>
+    </plurals>
+    <string name="editor_from_color">From Color</string>
+    <string name="editor_header_short" translatable="false">ShortSQH</string>
+    <string name="editor_header_standard" translatable="false">StdSQH</string>
+    <string name="editor_height">Height</string>
+    <string name="editor_hint_adjust">Adjust Hue, Saturation &amp; Brightness</string>
+    <string name="editor_hint_color_switch">Tap pixel to sample From Color • Pinch to zoom</string>
+    <string name="editor_hint_draw">Draw, erase, or flood-fill • 2 fingers to zoom</string>
+    <string name="editor_hint_icons">Add custom PNG icon, stamp, or text</string>
+    <string name="editor_hint_inspect">Inspect Mode: Drag to pan, pinch to zoom. Pick a tool below to edit colors or add icons.</string>
+    <string name="editor_hint_overlay_place">Drag overlay to place • Stamp when ready</string>
+    <string name="editor_hint_overlay_transform">Drag icon • Corner handle to resize/rotate</string>
+    <string name="editor_hint_pan">Pinch to zoom • Drag to pan</string>
+    <string name="editor_hint_pick_source_color">Tap canvas pixel to pick Source Color</string>
+    <string name="editor_hint_transform">Rotate, flip, resize or set backdrop</string>
+    <string name="editor_hue">Hue</string>
+    <string name="editor_icon_battery">Battery</string>
+    <string name="editor_icon_battery_charge">Charging</string>
+    <string name="editor_icon_bolt">Bolt</string>
+    <string name="editor_icon_check">Check</string>
+    <string name="editor_icon_circle_ring">Ring</string>
+    <string name="editor_icon_color_title">Stamp Icon Color</string>
+    <string name="editor_icon_color_value">"  Icon Color: %1$s (Tap to change)"</string>
+    <string name="editor_icon_flame">Flame</string>
+    <string name="editor_icon_gear">Gear</string>
+    <string name="editor_icon_heart">Heart</string>
+    <string name="editor_icon_lock">Lock</string>
+    <string name="editor_icon_moon">Moon</string>
+    <string name="editor_icon_picker_title">Choose Icon Stamp</string>
+    <string name="editor_icon_play">Play</string>
+    <string name="editor_icon_plus">Plus</string>
+    <string name="editor_icon_power">Power</string>
+    <string name="editor_icon_shield">Shield</string>
+    <string name="editor_icon_smile">Smile</string>
+    <string name="editor_icon_sparkle">Sparkle</string>
+    <string name="editor_icon_stamps">Icon Stamps</string>
+    <string name="editor_icon_star">Star</string>
+    <string name="editor_icon_sun">Sun</string>
+    <string name="editor_icon_warning">Alert</string>
+    <string name="editor_icon_wifi">Wi-Fi</string>
+    <string name="editor_icons_text">Icons &amp; Text</string>
+    <string name="editor_image_info">%1$d × %2$d • RGBA8888</string>
+    <string name="editor_imported_image">Imported Image</string>
+    <string name="editor_imported_spi">Imported .spi</string>
+    <string name="editor_inspect">Inspect</string>
+    <string name="editor_keep_shading">Keep Shading</string>
+    <string name="editor_new_canvas_name">New %1$d×%2$d</string>
+    <string name="editor_new_canvas_title">New SPI Canvas</string>
+    <string name="editor_opacity">Opacity</string>
+    <string name="editor_open_blank_canvas_option">New Blank Canvas (Custom Size)</string>
+    <string name="editor_open_grid_option">Configure Sprite Grid (Cols × Rows)</string>
+    <string name="editor_open_image_option">Import PNG / JPG / WebP as Canvas</string>
+    <string name="editor_open_spi_option">Open .spi file (Picker)</string>
+    <string name="editor_open_title">Open / Canvas</string>
+    <string name="editor_original">Original</string>
+    <string name="editor_output_filename_hint">Output filename (.spi)</string>
+    <string name="editor_overlay_tint_title">Overlay Tint Color</string>
+    <string name="editor_palette_empty">Transparent / Empty canvas</string>
+    <string name="editor_palette_heading">Detected Palette (tap to select source color)</string>
+    <string name="editor_png_exported_successfully">PNG exported successfully</string>
+    <string name="editor_resize_image">Resize Image</string>
+    <string name="editor_rotate">Rotate</string>
+    <string name="editor_rotate_left">↺ 90°</string>
+    <string name="editor_rotate_right">↻ 90°</string>
+    <string name="editor_saturation">Saturation</string>
+    <string name="editor_save_as">Save As...</string>
+    <string name="editor_save_picker_success">%1$s\nSaved via document picker.</string>
+    <string name="editor_save_to_documents">Save to Documents</string>
+    <string name="editor_scale">Scale</string>
+    <string name="editor_set_backdrop">Set Backdrop</string>
+    <string name="editor_sheet">Sheet</string>
+    <plurals name="editor_sheet_info">
+        <item quantity="one">Full Sheet • %1$d frame</item>
+        <item quantity="other">Full Sheet • %1$d frames</item>
+    </plurals>
+    <string name="editor_source_color_initial" translatable="false">#FFFFFF</string>
+    <string name="editor_source_color_picked">From: %1$s</string>
+    <string name="editor_source_color_title">Source Color (From)</string>
+    <string name="editor_status_decoding">Decoding .spi...</string>
+    <string name="editor_status_decoding_selection">Decoding selected .spi...</string>
+    <string name="editor_status_encoding">Encoding with MAET encoder...</string>
+    <plurals name="editor_status_switching_colors">
+        <item quantity="one">Switching colors across %1$d frame...</item>
+        <item quantity="other">Switching colors across %1$d frames...</item>
+    </plurals>
+    <string name="editor_storage_permission_message">Allow \'All files access\' or use \'Save As...\'</string>
+    <string name="editor_subtitle_initial">512 × 512 • MAET Encoder</string>
+    <string name="editor_target_color_initial" translatable="false">#38BDF8</string>
+    <string name="editor_target_color_title">Replacement Color (To)</string>
+    <string name="editor_text_color">Text Color</string>
+    <string name="editor_text_color_value">Text Color: %1$s</string>
+    <string name="editor_text_hint" formatted="false">Enter text (e.g. 100%, FAST)</string>
+    <string name="editor_text_sample" formatted="false">100%</string>
+    <string name="editor_tint">Tint</string>
+    <string name="editor_title">SPI Editor</string>
+    <string name="editor_to_color">To Color</string>
+    <string name="editor_tolerance_initial">Tolerance: 36</string>
+    <string name="editor_tolerance_value">Tolerance: %1$d</string>
+    <string name="editor_transform">Transform</string>
+    <string name="editor_transparent">Transparent</string>
+    <string name="editor_use_color">Use Color</string>
+    <string name="editor_width">Width</string>
+
+    <string name="symbol_arrow_right" translatable="false">→</string>
+    <string name="symbol_back" translatable="false">←</string>
+    <string name="symbol_image" translatable="false">🖼️</string>
+    <string name="symbol_next_frame" translatable="false">⏭</string>
+    <string name="symbol_pause" translatable="false">⏸</string>
+    <string name="symbol_pick_color" translatable="false">🎯</string>
+    <string name="symbol_play" translatable="false">▶</string>
+    <string name="symbol_previous" translatable="false">◀</string>
+    <string name="symbol_previous_frame" translatable="false">⏮</string>
+    <string name="symbol_redo" translatable="false">↷</string>
+    <string name="symbol_undo" translatable="false">↶</string>
 </resources>

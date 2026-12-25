@@ -24,7 +24,7 @@
             android:layout_height="40dp"
             android:minWidth="0dp"
             android:padding="0dp"
-            android:text="←"
+            android:text="@string/symbol_back"
             android:textColor="#FFFFFF"
             android:textSize="18sp" />
 
@@ -40,7 +40,7 @@
                 android:id="@+id/editorTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="SPI Editor"
+                android:text="@string/editor_title"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:textStyle="bold"
@@ -51,7 +51,7 @@
                 android:id="@+id/editorSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="512 × 512 • MAET Encoder"
+                android:text="@string/editor_subtitle_initial"
                 android:textColor="#9CA3AF"
                 android:textSize="11sp"
                 android:maxLines="1"
@@ -65,7 +65,7 @@
             android:layout_height="40dp"
             android:minWidth="0dp"
             android:padding="0dp"
-            android:text="↶"
+            android:text="@string/symbol_undo"
             android:textColor="#E5E7EB"
             android:textSize="18sp" />
 
@@ -76,7 +76,7 @@
             android:layout_height="40dp"
             android:minWidth="0dp"
             android:padding="0dp"
-            android:text="↷"
+            android:text="@string/symbol_redo"
             android:textColor="#E5E7EB"
             android:textSize="18sp" />
 
@@ -87,7 +87,7 @@
             android:layout_height="40dp"
             android:minWidth="0dp"
             android:paddingHorizontal="8dp"
-            android:text="Open"
+            android:text="@string/action_open"
             android:textAllCaps="false"
             android:textColor="#38BDF8"
             android:textSize="12sp" />
@@ -98,7 +98,7 @@
             android:layout_height="38dp"
             android:minWidth="0dp"
             android:paddingHorizontal="12dp"
-            android:text="Encode .spi"
+            android:text="@string/editor_encode_spi"
             android:textAllCaps="false"
             android:textSize="12sp"
             android:textStyle="bold"
@@ -125,7 +125,7 @@
             android:layout_height="30dp"
             android:minWidth="0dp"
             android:padding="0dp"
-            android:text="◀"
+            android:text="@string/symbol_previous"
             android:textColor="#E5E7EB"
             android:textSize="11sp"
             app:strokeColor="#3F3F46" />
@@ -136,7 +136,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:paddingHorizontal="8dp"
-            android:text="Frame 1 / 1"
+            android:text="@string/editor_frame_info_initial"
             android:textColor="#E4E4E7"
             android:textSize="11sp"
             android:textStyle="bold"
@@ -150,7 +150,7 @@
             android:layout_height="30dp"
             android:minWidth="0dp"
             android:padding="0dp"
-            android:text="▶"
+            android:text="@string/symbol_play"
             android:textColor="#E5E7EB"
             android:textSize="11sp"
             app:strokeColor="#3F3F46" />
@@ -163,7 +163,7 @@
             android:layout_marginStart="6dp"
             android:minWidth="0dp"
             android:paddingHorizontal="8dp"
-            android:text="Grid: 1×1"
+            android:text="@string/grid_dimensions_initial"
             android:textAllCaps="false"
             android:textColor="#A855F7"
             android:textSize="11sp"
@@ -177,7 +177,7 @@
             android:layout_marginStart="4dp"
             android:minWidth="0dp"
             android:paddingHorizontal="8dp"
-            android:text="Sheet"
+            android:text="@string/editor_sheet"
             android:textAllCaps="false"
             android:textColor="#38BDF8"
             android:textSize="11sp"
@@ -221,7 +221,7 @@
                 android:id="@+id/floatingHintText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pinch to zoom • Drag to pan"
+                android:text="@string/editor_hint_pan"
                 android:textColor="#E4E4E7"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -236,7 +236,7 @@
             android:layout_margin="10dp"
             android:minWidth="0dp"
             android:paddingHorizontal="10dp"
-            android:text="Fit View"
+            android:text="@string/editor_fit_view"
             android:textAllCaps="false"
             android:textColor="#38BDF8"
             android:textSize="11sp"
@@ -260,7 +260,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Drag icon • Corner handle to resize/rotate"
+                android:text="@string/editor_hint_overlay_transform"
                 android:textColor="#D4D4D8"
                 android:textSize="11sp"
                 android:layout_marginEnd="10dp" />
@@ -272,7 +272,7 @@
                 android:layout_height="32dp"
                 android:minWidth="0dp"
                 android:paddingHorizontal="8dp"
-                android:text="Discard"
+                android:text="@string/action_discard"
                 android:textAllCaps="false"
                 android:textColor="#F87171"
                 android:textSize="11sp" />
@@ -283,7 +283,7 @@
                 android:layout_height="32dp"
                 android:minWidth="0dp"
                 android:paddingHorizontal="12dp"
-                android:text="Stamp"
+                android:text="@string/action_stamp"
                 android:textAllCaps="false"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -297,7 +297,7 @@
                 android:layout_marginStart="4dp"
                 android:minWidth="0dp"
                 android:paddingHorizontal="10dp"
-                android:text="All"
+                android:text="@string/editor_all"
                 android:textAllCaps="false"
                 android:textSize="11sp"
                 android:textStyle="bold"
@@ -337,7 +337,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Inspect Mode: Drag to pan, pinch to zoom. Pick a tool below to edit colors or add icons."
+                    android:text="@string/editor_hint_inspect"
                     android:textColor="#A1A1AA"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -353,7 +353,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Detected Palette (tap to select source color)"
+                    android:text="@string/editor_palette_heading"
                     android:textColor="#9CA3AF"
                     android:textSize="11sp"
                     android:layout_marginBottom="6dp" />
@@ -405,7 +405,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="From Color"
+                                android:text="@string/editor_from_color"
                                 android:textColor="#9CA3AF"
                                 android:textSize="10sp" />
 
@@ -413,7 +413,7 @@
                                 android:id="@+id/labelFromHex"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="#FFFFFF"
+                                android:text="@string/editor_source_color_initial"
                                 android:textColor="#FFFFFF"
                                 android:textSize="11sp"
                                 android:textStyle="bold" />
@@ -427,13 +427,13 @@
                         android:layout_height="40dp"
                         android:minWidth="0dp"
                         android:paddingHorizontal="8dp"
-                        android:text="🎯"
+                        android:text="@string/symbol_pick_color"
                         android:textSize="16sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="→"
+                        android:text="@string/symbol_arrow_right"
                         android:textColor="#38BDF8"
                         android:textSize="16sp"
                         android:paddingHorizontal="4dp" />
@@ -464,7 +464,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="To Color"
+                                android:text="@string/editor_to_color"
                                 android:textColor="#9CA3AF"
                                 android:textSize="10sp" />
 
@@ -472,7 +472,7 @@
                                 android:id="@+id/labelToHex"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="#38BDF8"
+                                android:text="@string/editor_target_color_initial"
                                 android:textColor="#FFFFFF"
                                 android:textSize="11sp"
                                 android:textStyle="bold" />
@@ -491,7 +491,7 @@
                         android:id="@+id/labelTolerance"
                         android:layout_width="86dp"
                         android:layout_height="wrap_content"
-                        android:text="Tolerance: 36"
+                        android:text="@string/editor_tolerance_initial"
                         android:textColor="#D4D4D8"
                         android:textSize="11sp" />
 
@@ -507,7 +507,7 @@
                         android:id="@+id/btnApplyColorSwitch"
                         android:layout_width="wrap_content"
                         android:layout_height="38dp"
-                        android:text="Switch"
+                        android:text="@string/action_switch"
                         android:textAllCaps="false"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -528,7 +528,7 @@
                         android:layout_height="32dp"
                         android:layout_weight="1"
                         android:checked="true"
-                        android:text="Keep Shading"
+                        android:text="@string/editor_keep_shading"
                         android:textColor="#D4D4D8"
                         android:textSize="11sp" />
 
@@ -538,7 +538,7 @@
                         android:layout_height="32dp"
                         android:layout_weight="1"
                         android:checked="false"
-                        android:text="Transparent"
+                        android:text="@string/editor_transparent"
                         android:textColor="#D4D4D8"
                         android:textSize="11sp" />
 
@@ -548,7 +548,7 @@
                         android:layout_height="32dp"
                         android:layout_weight="1"
                         android:checked="true"
-                        android:text="All Frames"
+                        android:text="@string/editor_all_frames"
                         android:textColor="#A855F7"
                         android:textSize="11sp"
                         android:visibility="gone" />
@@ -575,7 +575,7 @@
                         android:layout_height="40dp"
                         android:layout_weight="1"
                         android:layout_marginEnd="4dp"
-                        android:text="Custom Icon/PNG"
+                        android:text="@string/editor_custom_icon_png"
                         android:textAllCaps="false"
                         android:textSize="11sp"
                         app:backgroundTint="#2563EB"
@@ -587,7 +587,7 @@
                         android:layout_height="40dp"
                         android:layout_weight="1"
                         android:layout_marginHorizontal="4dp"
-                        android:text="Icon Stamps"
+                        android:text="@string/editor_icon_stamps"
                         android:textAllCaps="false"
                         android:textSize="11sp"
                         app:backgroundTint="#059669"
@@ -599,7 +599,7 @@
                         android:layout_height="40dp"
                         android:layout_weight="1"
                         android:layout_marginStart="4dp"
-                        android:text="Add Text"
+                        android:text="@string/editor_add_text"
                         android:textAllCaps="false"
                         android:textSize="11sp"
                         app:backgroundTint="#7C3AED"
@@ -624,7 +624,7 @@
                         <TextView
                             android:layout_width="56dp"
                             android:layout_height="wrap_content"
-                            android:text="Scale"
+                            android:text="@string/editor_scale"
                             android:textColor="#D4D4D8"
                             android:textSize="11sp" />
 
@@ -639,7 +639,7 @@
                         <TextView
                             android:layout_width="56dp"
                             android:layout_height="wrap_content"
-                            android:text="Opacity"
+                            android:text="@string/editor_opacity"
                             android:textColor="#D4D4D8"
                             android:textSize="11sp" />
 
@@ -662,7 +662,7 @@
                         <TextView
                             android:layout_width="56dp"
                             android:layout_height="wrap_content"
-                            android:text="Rotate"
+                            android:text="@string/editor_rotate"
                             android:textColor="#D4D4D8"
                             android:textSize="11sp" />
 
@@ -681,7 +681,7 @@
                             android:layout_height="34dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="10dp"
-                            android:text="Tint"
+                            android:text="@string/editor_tint"
                             android:textAllCaps="false"
                             android:textColor="#38BDF8"
                             android:textSize="11sp"
@@ -694,7 +694,7 @@
                             android:layout_height="34dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="8dp"
-                            android:text="Original"
+                            android:text="@string/editor_original"
                             android:textAllCaps="false"
                             android:textColor="#9CA3AF"
                             android:textSize="11sp" />
@@ -723,7 +723,7 @@
                         android:layout_height="36dp"
                         android:layout_weight="1"
                         android:layout_marginEnd="4dp"
-                        android:text="Brush"
+                        android:text="@string/editor_brush"
                         android:textAllCaps="false"
                         android:textSize="11sp"
                         app:cornerRadius="8dp" />
@@ -734,7 +734,7 @@
                         android:layout_height="36dp"
                         android:layout_weight="1"
                         android:layout_marginHorizontal="4dp"
-                        android:text="Eraser"
+                        android:text="@string/editor_eraser"
                         android:textAllCaps="false"
                         android:textSize="11sp"
                         app:cornerRadius="8dp" />
@@ -745,7 +745,7 @@
                         android:layout_height="36dp"
                         android:layout_weight="1"
                         android:layout_marginHorizontal="4dp"
-                        android:text="Fill"
+                        android:text="@string/editor_fill"
                         android:textAllCaps="false"
                         android:textSize="11sp"
                         app:cornerRadius="8dp" />
@@ -769,7 +769,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text=" Color"
+                            android:text="@string/editor_color"
                             android:textColor="#FFFFFF"
                             android:textSize="11sp" />
                     </LinearLayout>
@@ -785,7 +785,7 @@
                         android:id="@+id/labelBrushSize"
                         android:layout_width="86dp"
                         android:layout_height="wrap_content"
-                        android:text="Size: 16 px"
+                        android:text="@string/editor_brush_size_initial"
                         android:textColor="#D4D4D8"
                         android:textSize="11sp" />
 
@@ -817,7 +817,7 @@
                         android:id="@+id/labelHue"
                         android:layout_width="76dp"
                         android:layout_height="wrap_content"
-                        android:text="Hue: 0°"
+                        android:text="@string/editor_adjust_hue_initial"
                         android:textColor="#D4D4D8"
                         android:textSize="11sp" />
 
@@ -840,7 +840,7 @@
                         android:id="@+id/labelSat"
                         android:layout_width="76dp"
                         android:layout_height="wrap_content"
-                        android:text="Sat: 100%"
+                        android:text="@string/editor_adjust_saturation_initial"
                         android:textColor="#D4D4D8"
                         android:textSize="11sp" />
 
@@ -863,7 +863,7 @@
                         android:id="@+id/labelBright"
                         android:layout_width="76dp"
                         android:layout_height="wrap_content"
-                        android:text="Light: 0"
+                        android:text="@string/editor_adjust_brightness_initial"
                         android:textColor="#D4D4D8"
                         android:textSize="11sp" />
 
@@ -889,7 +889,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="34dp"
                         android:layout_marginEnd="6dp"
-                        android:text="Invert"
+                        android:text="@string/action_invert"
                         android:textAllCaps="false"
                         android:textColor="#E5E7EB"
                         android:textSize="11sp" />
@@ -900,7 +900,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="34dp"
                         android:layout_marginEnd="6dp"
-                        android:text="Reset"
+                        android:text="@string/action_reset"
                         android:textAllCaps="false"
                         android:textColor="#9CA3AF"
                         android:textSize="11sp" />
@@ -909,7 +909,7 @@
                         android:id="@+id/btnAdjustApply"
                         android:layout_width="wrap_content"
                         android:layout_height="34dp"
-                        android:text="Apply"
+                        android:text="@string/action_apply"
                         android:textAllCaps="false"
                         android:textSize="11sp"
                         android:textStyle="bold"
@@ -938,7 +938,7 @@
                         android:layout_height="38dp"
                         android:layout_weight="1"
                         android:layout_marginEnd="4dp"
-                        android:text="↺ 90°"
+                        android:text="@string/editor_rotate_left"
                         android:textColor="#E5E7EB"
                         android:textSize="11sp" />
 
@@ -949,7 +949,7 @@
                         android:layout_height="38dp"
                         android:layout_weight="1"
                         android:layout_marginHorizontal="4dp"
-                        android:text="↻ 90°"
+                        android:text="@string/editor_rotate_right"
                         android:textColor="#E5E7EB"
                         android:textSize="11sp" />
 
@@ -960,7 +960,7 @@
                         android:layout_height="38dp"
                         android:layout_weight="1"
                         android:layout_marginHorizontal="4dp"
-                        android:text="Flip H"
+                        android:text="@string/editor_flip_h"
                         android:textAllCaps="false"
                         android:textColor="#E5E7EB"
                         android:textSize="11sp" />
@@ -972,7 +972,7 @@
                         android:layout_height="38dp"
                         android:layout_weight="1"
                         android:layout_marginStart="4dp"
-                        android:text="Flip V"
+                        android:text="@string/editor_flip_v"
                         android:textAllCaps="false"
                         android:textColor="#E5E7EB"
                         android:textSize="11sp" />
@@ -991,7 +991,7 @@
                         android:layout_height="38dp"
                         android:layout_weight="1"
                         android:layout_marginEnd="4dp"
-                        android:text="Resize Image"
+                        android:text="@string/editor_resize_image"
                         android:textAllCaps="false"
                         android:textColor="#38BDF8"
                         android:textSize="11sp" />
@@ -1003,7 +1003,7 @@
                         android:layout_height="38dp"
                         android:layout_weight="1"
                         android:layout_marginHorizontal="4dp"
-                        android:text="Set Backdrop"
+                        android:text="@string/editor_set_backdrop"
                         android:textAllCaps="false"
                         android:textColor="#38BDF8"
                         android:textSize="11sp" />
@@ -1015,7 +1015,7 @@
                         android:layout_height="38dp"
                         android:layout_weight="1"
                         android:layout_marginStart="4dp"
-                        android:text="Clear All"
+                        android:text="@string/editor_clear_all"
                         android:textAllCaps="false"
                         android:textColor="#F87171"
                         android:textSize="11sp" />
@@ -1043,7 +1043,7 @@
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:text="Color Switch"
+                android:text="@string/editor_color_switch"
                 android:textAllCaps="false"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -1053,7 +1053,7 @@
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:text="Icons &amp; Text"
+                android:text="@string/editor_icons_text"
                 android:textAllCaps="false"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -1063,7 +1063,7 @@
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:text="Draw &amp; Fill"
+                android:text="@string/editor_draw_fill"
                 android:textAllCaps="false"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -1073,7 +1073,7 @@
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:text="Adjust"
+                android:text="@string/editor_adjust"
                 android:textAllCaps="false"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -1083,7 +1083,7 @@
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:text="Transform"
+                android:text="@string/editor_transform"
                 android:textAllCaps="false"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -1093,7 +1093,7 @@
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:text="Inspect"
+                android:text="@string/editor_inspect"
                 android:textAllCaps="false"
                 android:textSize="12sp"
                 android:textStyle="bold" />

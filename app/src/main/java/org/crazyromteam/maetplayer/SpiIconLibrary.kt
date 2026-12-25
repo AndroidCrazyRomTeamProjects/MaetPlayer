@@ -1,5 +1,6 @@
 package org.crazyromteam.maetplayer
 
+import androidx.annotation.StringRes
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -12,32 +13,32 @@ import kotlin.math.sin
 
 data class SpiIconDef(
     val id: String,
-    val label: String
+    @param:StringRes @get:StringRes val labelRes: Int
 )
 
 object SpiIconLibrary {
 
     val icons: List<SpiIconDef> = listOf(
-        SpiIconDef("bolt", "Bolt"),
-        SpiIconDef("battery", "Battery"),
-        SpiIconDef("battery_charge", "Charging"),
-        SpiIconDef("power", "Power"),
-        SpiIconDef("star", "Star"),
-        SpiIconDef("heart", "Heart"),
-        SpiIconDef("check", "Check"),
-        SpiIconDef("warning", "Alert"),
-        SpiIconDef("gear", "Gear"),
-        SpiIconDef("shield", "Shield"),
-        SpiIconDef("flame", "Flame"),
-        SpiIconDef("sparkle", "Sparkle"),
-        SpiIconDef("sun", "Sun"),
-        SpiIconDef("moon", "Moon"),
-        SpiIconDef("wifi", "Wi-Fi"),
-        SpiIconDef("lock", "Lock"),
-        SpiIconDef("circle_ring", "Ring"),
-        SpiIconDef("play", "Play"),
-        SpiIconDef("smile", "Smile"),
-        SpiIconDef("plus", "Plus")
+        SpiIconDef("bolt", R.string.editor_icon_bolt),
+        SpiIconDef("battery", R.string.editor_icon_battery),
+        SpiIconDef("battery_charge", R.string.editor_icon_battery_charge),
+        SpiIconDef("power", R.string.editor_icon_power),
+        SpiIconDef("star", R.string.editor_icon_star),
+        SpiIconDef("heart", R.string.editor_icon_heart),
+        SpiIconDef("check", R.string.editor_icon_check),
+        SpiIconDef("warning", R.string.editor_icon_warning),
+        SpiIconDef("gear", R.string.editor_icon_gear),
+        SpiIconDef("shield", R.string.editor_icon_shield),
+        SpiIconDef("flame", R.string.editor_icon_flame),
+        SpiIconDef("sparkle", R.string.editor_icon_sparkle),
+        SpiIconDef("sun", R.string.editor_icon_sun),
+        SpiIconDef("moon", R.string.editor_icon_moon),
+        SpiIconDef("wifi", R.string.editor_icon_wifi),
+        SpiIconDef("lock", R.string.editor_icon_lock),
+        SpiIconDef("circle_ring", R.string.editor_icon_circle_ring),
+        SpiIconDef("play", R.string.editor_icon_play),
+        SpiIconDef("smile", R.string.editor_icon_smile),
+        SpiIconDef("plus", R.string.editor_icon_plus)
     )
 
     fun renderIconBitmap(iconId: String, sizePx: Int, color: Int): Bitmap {

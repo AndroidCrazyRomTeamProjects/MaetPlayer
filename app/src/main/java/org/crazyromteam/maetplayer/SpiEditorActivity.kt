@@ -171,14 +171,14 @@ class SpiEditorActivity : AppCompatActivity() {
                 val verifyBmp = verifyLoaded?.frames?.firstOrNull() ?: maetDecoder.decodeSpiBytesToBitmap(bytes)
                 runOnUiThread {
                     showEncodeResultDialog(
-                        "$pendingSafSummary\nSaved via document picker.",
+                        getString(R.string.editor_save_picker_success, pendingSafSummary),
                         bytes,
                         verifyBmp
                     )
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "Save failed: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.editor_error_save, e.message), Toast.LENGTH_LONG).show()
                 }
             }
         }.start()
@@ -193,11 +193,11 @@ class SpiEditorActivity : AppCompatActivity() {
                     bmp.compress(Bitmap.CompressFormat.PNG, 100, it)
                 }
                 runOnUiThread {
-                    Toast.makeText(this, "PNG exported successfully", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.editor_png_exported_successfully), Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "PNG export failed: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.editor_error_export_png, e.message), Toast.LENGTH_LONG).show()
                 }
             }
         }.start()
@@ -314,7 +314,7 @@ class SpiEditorActivity : AppCompatActivity() {
             }
             floatingColorDot.visibility = View.VISIBLE
             floatingColorDot.setBackgroundColor(color)
-            floatingHintText.text = "Picked (${x},${y}) ${colorToHex(color)}"
+            floatingHintText.text = getString(R.string.editor_color_picked, x, y, colorToHex(color))
         }
         editorCanvas.onFloodFillTap = { x, y ->
             val bmp = currentBitmap
@@ -337,7 +337,7 @@ class SpiEditorActivity : AppCompatActivity() {
                     if (it > 180) it - 180 else it + 180
                 }.coerceIn(0, 360)
                 floatingColorDot.visibility = View.GONE
-                floatingHintText.text = "Drag overlay to place • Stamp when ready"
+                floatingHintText.text = getString(R.string.editor_hint_overlay_place)
             } else {
                 updateHintForTab(currentTab)
             }
@@ -373,7 +373,7 @@ class SpiEditorActivity : AppCompatActivity() {
 
         findViewById<View>(R.id.btnOverlayTint).setOnClickListener {
             val cur = editorCanvas.getActiveOverlay()?.tintColor ?: Color.parseColor("#38BDF8")
-            showColorPickerDialog("Overlay Tint Color", cur, allowAlpha = false) { c ->
+            showColorPickerDialog(getString(R.string.editor_overlay_tint_title), cur, allowAlpha = false) { c ->
                 editorCanvas.updateOverlayProperties(tintColor = c)
             }
         }
@@ -383,13 +383,13 @@ class SpiEditorActivity : AppCompatActivity() {
 
         // Color Switch panel
         findViewById<View>(R.id.btnPickFromColor).setOnClickListener {
-            showColorPickerDialog("Source Color (From)", fromColor, allowAlpha = false) { c ->
+            showColorPickerDialog(getString(R.string.editor_source_color_title), fromColor, allowAlpha = false) { c ->
                 fromColor = c
                 updateColorSwatchesUi()
             }
         }
         findViewById<View>(R.id.btnPickToColor).setOnClickListener {
-            showColorPickerDialog("Replacement Color (To)", toColor, allowAlpha = true) { c ->
+            showColorPickerDialog(getString(R.string.editor_target_color_title), toColor, allowAlpha = true) { c ->
                 toColor = c
                 updateColorSwatchesUi()
             }
@@ -398,10 +398,10 @@ class SpiEditorActivity : AppCompatActivity() {
             editorCanvas.toolMode = SpiEditorCanvasView.ToolMode.EYEDROPPER
             floatingColorDot.visibility = View.VISIBLE
             floatingColorDot.setBackgroundColor(fromColor)
-            floatingHintText.text = "Tap canvas pixel to pick Source Color"
+            floatingHintText.text = getString(R.string.editor_hint_pick_source_color)
         }
         seekTolerance.setOnSeekBarChangeListener(simpleSeek { progress ->
-            labelTolerance.text = "Tolerance: $progress"
+            labelTolerance.text = getString(R.string.editor_tolerance_value, progress)
             editorCanvas.fillTolerance = progress
         })
         findViewById<View>(R.id.btnApplyColorSwitch).setOnClickListener {
@@ -424,7 +424,7 @@ class SpiEditorActivity : AppCompatActivity() {
         btnToolEraser.setOnClickListener { setDrawSubTool(SpiEditorCanvasView.ToolMode.ERASER) }
         btnToolFill.setOnClickListener { setDrawSubTool(SpiEditorCanvasView.ToolMode.FILL) }
         findViewById<View>(R.id.btnBrushColor).setOnClickListener {
-            showColorPickerDialog("Brush / Fill Color", brushColor, allowAlpha = true) { c ->
+            showColorPickerDialog(getString(R.string.editor_brush_color_title), brushColor, allowAlpha = true) { c ->
                 brushColor = c
                 editorCanvas.brushColor = c
                 updateColorSwatchesUi()
@@ -432,7 +432,7 @@ class SpiEditorActivity : AppCompatActivity() {
         }
         seekBrushSize.setOnSeekBarChangeListener(simpleSeek { progress ->
             val sz = max(2, progress)
-            labelBrushSize.text = "Size: $sz px"
+            labelBrushSize.text = getString(R.string.editor_brush_size_value, sz)
             editorCanvas.brushSizePx = sz.toFloat()
         })
 
@@ -467,7 +467,7 @@ class SpiEditorActivity : AppCompatActivity() {
             resetAdjustSliders()
             updateUndoRedoButtons()
             refreshPaletteAsync()
-            Toast.makeText(this, "Adjustments applied", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.editor_adjustments_applied), Toast.LENGTH_SHORT).show()
         }
 
         // Transform panel
@@ -493,7 +493,7 @@ class SpiEditorActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.btnResizeCanvas).setOnClickListener { showResizeDialog() }
         findViewById<View>(R.id.btnFillBgColor).setOnClickListener {
-            showColorPickerDialog("Set Canvas Backdrop Color", Color.BLACK, allowAlpha = true) { c ->
+            showColorPickerDialog(getString(R.string.editor_backdrop_color_title), Color.BLACK, allowAlpha = true) { c ->
                 val bmp = currentBitmap ?: return@showColorPickerDialog
                 pushUndoSnapshot()
                 val out = Bitmap.createBitmap(bmp.width, bmp.height, Bitmap.Config.ARGB_8888)
@@ -579,12 +579,12 @@ class SpiEditorActivity : AppCompatActivity() {
             floatingColorDot.setBackgroundColor(fromColor)
         }
         floatingHintText.text = when (tab) {
-            EditorTab.COLOR_SWITCH -> "Tap pixel to sample From Color • Pinch to zoom"
-            EditorTab.ICONS -> "Add custom PNG icon, stamp, or text"
-            EditorTab.DRAW -> "Draw, erase, or flood-fill • 2 fingers to zoom"
-            EditorTab.ADJUST -> "Adjust Hue, Saturation & Brightness"
-            EditorTab.TRANSFORM -> "Rotate, flip, resize or set backdrop"
-            EditorTab.PAN -> "Pinch to zoom • Drag to pan"
+            EditorTab.COLOR_SWITCH -> getString(R.string.editor_hint_color_switch)
+            EditorTab.ICONS -> getString(R.string.editor_hint_icons)
+            EditorTab.DRAW -> getString(R.string.editor_hint_draw)
+            EditorTab.ADJUST -> getString(R.string.editor_hint_adjust)
+            EditorTab.TRANSFORM -> getString(R.string.editor_hint_transform)
+            EditorTab.PAN -> getString(R.string.editor_hint_pan)
         }
     }
 
@@ -600,7 +600,7 @@ class SpiEditorActivity : AppCompatActivity() {
 
     private fun loadSpiFromFile(file: File, requestedCols: Int = 0, requestedRows: Int = 0) {
         editorTitle.text = file.name
-        editorSubtitle.text = "Decoding .spi..."
+        editorSubtitle.text = getString(R.string.editor_status_decoding)
         currentSourceName = file.nameWithoutExtension
         Thread {
             val loaded = SpiFrameSplitter.loadFramesFromSpi(maetDecoder, file.absolutePath)
@@ -613,7 +613,7 @@ class SpiEditorActivity : AppCompatActivity() {
                         setInitialFrames(loaded.frames, loaded.gridSpec.cols, loaded.gridSpec.rows, file.name)
                     }
                 } else {
-                    Toast.makeText(this, "Failed to decode ${file.name}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.editor_error_decode_file, file.name), Toast.LENGTH_LONG).show()
                     createBlankCanvas(512, 512, Color.TRANSPARENT)
                 }
             }
@@ -621,7 +621,7 @@ class SpiEditorActivity : AppCompatActivity() {
     }
 
     private fun loadSpiFromUri(uri: Uri) {
-        editorSubtitle.text = "Decoding selected .spi..."
+        editorSubtitle.text = getString(R.string.editor_status_decoding_selection)
         Thread {
             try {
                 val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
@@ -629,14 +629,14 @@ class SpiEditorActivity : AppCompatActivity() {
                 runOnUiThread {
                     if (loaded != null && loaded.frames.isNotEmpty()) {
                         currentSourceName = "imported_spi"
-                        setInitialFrames(loaded.frames, loaded.gridSpec.cols, loaded.gridSpec.rows, "Imported .spi")
+                        setInitialFrames(loaded.frames, loaded.gridSpec.cols, loaded.gridSpec.rows, getString(R.string.editor_imported_spi))
                     } else {
-                        Toast.makeText(this, "Could not decode selected file as .spi", Toast.LENGTH_LONG).show()
+                        Toast.makeText(this, getString(R.string.editor_error_decode_spi), Toast.LENGTH_LONG).show()
                     }
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.editor_error_details, e.message), Toast.LENGTH_LONG).show()
                 }
             }
         }.start()
@@ -650,14 +650,14 @@ class SpiEditorActivity : AppCompatActivity() {
                 runOnUiThread {
                     if (mutable != null) {
                         currentSourceName = "custom_image"
-                        setInitialBitmap(mutable, "Imported Image")
+                        setInitialBitmap(mutable, getString(R.string.editor_imported_image))
                     } else {
-                        Toast.makeText(this, "Could not decode image", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, getString(R.string.editor_error_decode_image), Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.editor_error_details, e.message), Toast.LENGTH_LONG).show()
                 }
             }
         }.start()
@@ -673,12 +673,12 @@ class SpiEditorActivity : AppCompatActivity() {
                     if (icon != null) {
                         placeOverlayBitmap(icon, null)
                     } else {
-                        Toast.makeText(this, "Failed to decode icon image", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, getString(R.string.editor_error_decode_icon), Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "Error loading icon: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.editor_error_load_icon, e.message), Toast.LENGTH_LONG).show()
                 }
             }
         }.start()
@@ -708,7 +708,7 @@ class SpiEditorActivity : AppCompatActivity() {
             Canvas(bmp).drawColor(bgColor)
         }
         currentSourceName = "custom_${width}x${height}"
-        setInitialBitmap(bmp, "New ${width}×${height}")
+        setInitialBitmap(bmp, getString(R.string.editor_new_canvas_name, width, height))
     }
 
     private fun setInitialBitmap(bmp: Bitmap, title: String) {
@@ -730,7 +730,7 @@ class SpiEditorActivity : AppCompatActivity() {
         currentBitmap = active
         adjustBaseBitmap = active.copy(Bitmap.Config.ARGB_8888, false)
         editorTitle.text = title
-        editorSubtitle.text = "${active.width} × ${active.height} • RGBA8888"
+        editorSubtitle.text = getString(R.string.editor_image_info, active.width, active.height)
         editorCanvas.discardOverlay()
         editorCanvas.setBitmap(active, resetViewport = true)
         updateUndoRedoButtons()
@@ -767,7 +767,7 @@ class SpiEditorActivity : AppCompatActivity() {
         redoStack.clear()
         currentBitmap = nextBmp
         adjustBaseBitmap = nextBmp.copy(Bitmap.Config.ARGB_8888, false)
-        editorSubtitle.text = "${nextBmp.width} × ${nextBmp.height} • RGBA8888"
+        editorSubtitle.text = getString(R.string.editor_image_info, nextBmp.width, nextBmp.height)
         editorCanvas.setBitmap(nextBmp, resetViewport = true)
         updateUndoRedoButtons()
         updateFrameBarUi()
@@ -790,7 +790,7 @@ class SpiEditorActivity : AppCompatActivity() {
         redoStack.clear()
         currentBitmap = bmp
         adjustBaseBitmap = bmp.copy(Bitmap.Config.ARGB_8888, false)
-        editorSubtitle.text = "${bmp.width} × ${bmp.height} • RGBA8888"
+        editorSubtitle.text = getString(R.string.editor_image_info, bmp.width, bmp.height)
         editorCanvas.setBitmap(bmp, resetViewport = true)
         updateUndoRedoButtons()
         updateFrameBarUi()
@@ -806,12 +806,12 @@ class SpiEditorActivity : AppCompatActivity() {
         val f = frameList[currentFrameIdx]
         btnEditorPrevFrame.isEnabled = !isSheetViewMode
         btnEditorNextFrame.isEnabled = !isSheetViewMode
-        btnEditorGrid.text = "Grid: ${gridCols}×${gridRows}"
-        btnEditorSheetToggle.text = if (isSheetViewMode) "Frame" else "Sheet"
+        btnEditorGrid.text = getString(R.string.grid_dimensions, gridCols, gridRows)
+        btnEditorSheetToggle.text = if (isSheetViewMode) getString(R.string.editor_frame) else getString(R.string.editor_sheet)
         editorFrameLabel.text = if (isSheetViewMode) {
-            "Full Sheet • ${frameList.size} frames"
+            resources.getQuantityString(R.plurals.editor_sheet_info, frameList.size, frameList.size)
         } else {
-            "Frame ${currentFrameIdx + 1} / ${frameList.size} (${f.width}×${f.height})"
+            getString(R.string.editor_frame_info, currentFrameIdx + 1, frameList.size, f.width, f.height)
         }
     }
 
@@ -821,16 +821,16 @@ class SpiEditorActivity : AppCompatActivity() {
         }
         val fullSheet = buildBitmapForEncoding() ?: return
         val options = arrayOf(
-            "Auto Detect Grid",
-            "1×1 (Single Image ${fullSheet.width}×${fullSheet.height})",
-            "5×5 (25 frames)",
-            "5×4 (20 frames)",
-            "4×5 (20 frames)",
-            "5×2 (10 frames)",
-            "Custom Cols × Rows..."
+            getString(R.string.grid_auto_detect),
+            getString(R.string.grid_single_image_option, fullSheet.width, fullSheet.height),
+            getString(R.string.grid_preset_5x5),
+            getString(R.string.grid_preset_5x4),
+            getString(R.string.grid_preset_4x5),
+            getString(R.string.grid_preset_5x2),
+            getString(R.string.grid_custom_option)
         )
         AlertDialog.Builder(this)
-            .setTitle("Sprite Sheet Grid (${fullSheet.width}×${fullSheet.height})")
+            .setTitle(getString(R.string.grid_picker_title, fullSheet.width, fullSheet.height))
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> {
@@ -854,26 +854,26 @@ class SpiEditorActivity : AppCompatActivity() {
             setPadding(48, 24, 48, 12)
         }
         val etCols = EditText(this).apply {
-            hint = "Columns (e.g. 5)"
+            hint = getString(R.string.grid_columns_hint)
             setText(gridCols.toString())
             inputType = InputType.TYPE_CLASS_NUMBER
         }
         val etRows = EditText(this).apply {
-            hint = "Rows (e.g. 5)"
+            hint = getString(R.string.grid_rows_hint)
             setText(gridRows.toString())
             inputType = InputType.TYPE_CLASS_NUMBER
         }
         layout.addView(etCols)
         layout.addView(etRows)
         AlertDialog.Builder(this)
-            .setTitle("Split Sprite Grid")
+            .setTitle(getString(R.string.grid_split_title))
             .setView(layout)
-            .setPositiveButton("Apply") { _, _ ->
+            .setPositiveButton(getString(R.string.action_apply)) { _, _ ->
                 val c = (etCols.text.toString().toIntOrNull() ?: gridCols).coerceIn(1, 20)
                 val r = (etRows.text.toString().toIntOrNull() ?: gridRows).coerceIn(1, 20)
                 setInitialFrames(SpiFrameSplitter.sliceFrames(fullSheet, c, r), c, r, editorTitle.text.toString())
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.action_cancel), null)
             .show()
     }
 
@@ -903,7 +903,7 @@ class SpiEditorActivity : AppCompatActivity() {
         editorCanvas.discardOverlay()
         val refreshed = frameList[currentFrameIdx].copy(Bitmap.Config.ARGB_8888, true)
         replaceWorkingBitmap(refreshed, resetViewport = false)
-        Toast.makeText(this, "Stamped onto all ${frameList.size} frames", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, resources.getQuantityString(R.plurals.editor_frames_stamped, frameList.size, frameList.size), Toast.LENGTH_SHORT).show()
     }
 
     private fun buildBitmapForEncoding(): Bitmap? {
@@ -922,7 +922,7 @@ class SpiEditorActivity : AppCompatActivity() {
             bmp.copy(Bitmap.Config.ARGB_8888, true)
         }
         currentBitmap = mutable
-        editorSubtitle.text = "${mutable.width} × ${mutable.height} • RGBA8888"
+        editorSubtitle.text = getString(R.string.editor_image_info, mutable.width, mutable.height)
         editorCanvas.setBitmap(mutable, resetViewport = resetViewport)
         refreshPaletteAsync()
     }
@@ -974,7 +974,7 @@ class SpiEditorActivity : AppCompatActivity() {
                 paletteContainer.removeAllViews()
                 if (colors.isEmpty()) {
                     val tv = TextView(this).apply {
-                        text = "Transparent / Empty canvas"
+                        text = getString(R.string.editor_palette_empty)
                         setTextColor(0xFF71717A.toInt())
                         textSize = 11f
                     }
@@ -995,7 +995,7 @@ class SpiEditorActivity : AppCompatActivity() {
                         setOnClickListener {
                             fromColor = c
                             updateColorSwatchesUi()
-                            Toast.makeText(this@SpiEditorActivity, "From: ${colorToHex(c)}", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this@SpiEditorActivity, getString(R.string.editor_source_color_picked, colorToHex(c)), Toast.LENGTH_SHORT).show()
                         }
                     }
                     paletteContainer.addView(swatch)
@@ -1017,7 +1017,7 @@ class SpiEditorActivity : AppCompatActivity() {
         if (applyAll) {
             syncCurrentCanvasToFrameList()
             val framesCopy = frameList.map { it.copy(Bitmap.Config.ARGB_8888, false) }
-            Toast.makeText(this, "Switching colors across ${framesCopy.size} frames...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, resources.getQuantityString(R.plurals.editor_status_switching_colors, framesCopy.size, framesCopy.size), Toast.LENGTH_SHORT).show()
             Thread {
                 val updated = framesCopy.map { frame ->
                     SpiColorTools.switchColor(
@@ -1035,7 +1035,7 @@ class SpiEditorActivity : AppCompatActivity() {
                     replaceWorkingBitmap(active, resetViewport = false)
                     Toast.makeText(
                         this,
-                        if (makeTransparent) "Made transparent across ${updated.size} frames" else "Switched color across ${updated.size} frames",
+                        if (makeTransparent) resources.getQuantityString(R.plurals.editor_frames_transparent_applied, updated.size, updated.size) else resources.getQuantityString(R.plurals.editor_frames_color_switched, updated.size, updated.size),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -1054,7 +1054,7 @@ class SpiEditorActivity : AppCompatActivity() {
                     replaceWorkingBitmap(result, resetViewport = false)
                     Toast.makeText(
                         this,
-                        if (makeTransparent) "Background/color made transparent" else "Switched color cleanly",
+                        if (makeTransparent) getString(R.string.editor_color_transparent_applied) else getString(R.string.editor_color_switched),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -1067,9 +1067,9 @@ class SpiEditorActivity : AppCompatActivity() {
         val hue = (seekHue.progress - 180).toFloat()
         val sat = seekSat.progress / 100f
         val bright = (seekBright.progress - 100).toFloat()
-        labelHue.text = "Hue: ${hue.toInt()}°"
-        labelSat.text = "Sat: ${seekSat.progress}%"
-        labelBright.text = "Light: ${bright.toInt()}"
+        labelHue.text = getString(R.string.editor_adjust_hue_value, hue.toInt())
+        labelSat.text = getString(R.string.editor_adjust_saturation_value, seekSat.progress)
+        labelBright.text = getString(R.string.editor_adjust_brightness_value, bright.toInt())
 
         val adjusted = SpiColorTools.applyAdjustments(
             source = base,
@@ -1086,9 +1086,9 @@ class SpiEditorActivity : AppCompatActivity() {
         seekHue.progress = 180
         seekSat.progress = 100
         seekBright.progress = 100
-        labelHue.text = "Hue: 0°"
-        labelSat.text = "Sat: 100%"
-        labelBright.text = "Light: 0"
+        labelHue.text = getString(R.string.editor_adjust_hue_initial)
+        labelSat.text = getString(R.string.editor_adjust_saturation_initial)
+        labelBright.text = getString(R.string.editor_adjust_brightness_initial)
     }
 
     private fun updateColorSwatchesUi() {
@@ -1101,13 +1101,13 @@ class SpiEditorActivity : AppCompatActivity() {
 
     private fun showSourceMenuDialog() {
         val options = arrayOf(
-            "Open .spi file (Picker)",
-            "Import PNG / JPG / WebP as Canvas",
-            "New Blank Canvas (Custom Size)",
-            "Configure Sprite Grid (Cols × Rows)"
+            getString(R.string.editor_open_spi_option),
+            getString(R.string.editor_open_image_option),
+            getString(R.string.editor_open_blank_canvas_option),
+            getString(R.string.editor_open_grid_option)
         )
         AlertDialog.Builder(this)
-            .setTitle("Open / Canvas")
+            .setTitle(getString(R.string.editor_open_title))
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> openSpiSafLauncher.launch(arrayOf("*/*"))
@@ -1125,18 +1125,18 @@ class SpiEditorActivity : AppCompatActivity() {
             setPadding(48, 24, 48, 12)
         }
         val etW = EditText(this).apply {
-            hint = "Width (e.g. 512)"
+            hint = getString(R.string.editor_canvas_width_hint)
             setText("512")
             inputType = InputType.TYPE_CLASS_NUMBER
         }
         val etH = EditText(this).apply {
-            hint = "Height (e.g. 512)"
+            hint = getString(R.string.editor_canvas_height_hint)
             setText("512")
             inputType = InputType.TYPE_CLASS_NUMBER
         }
-        val presets = arrayOf("256 × 256", "512 × 512", "1080 × 1080", "1080 × 1920")
+        val presets = arrayOf(getString(R.string.editor_canvas_preset_small), getString(R.string.editor_canvas_preset_medium), getString(R.string.editor_canvas_preset_large), getString(R.string.editor_canvas_preset_portrait))
         val checkBlackBg = CheckBox(this).apply {
-            text = "Black background (uncheck = transparent)"
+            text = getString(R.string.editor_canvas_black_background)
             isChecked = false
         }
         layout.addView(etW)
@@ -1144,11 +1144,11 @@ class SpiEditorActivity : AppCompatActivity() {
         layout.addView(checkBlackBg)
 
         AlertDialog.Builder(this)
-            .setTitle("New SPI Canvas")
+            .setTitle(getString(R.string.editor_new_canvas_title))
             .setView(layout)
-            .setNeutralButton("Presets") { _, _ ->
+            .setNeutralButton(getString(R.string.action_presets)) { _, _ ->
                 AlertDialog.Builder(this)
-                    .setTitle("Choose Preset")
+                    .setTitle(getString(R.string.editor_canvas_preset_title))
                     .setItems(presets) { _, i ->
                         when (i) {
                             0 -> createBlankCanvas(256, 256, Color.TRANSPARENT)
@@ -1159,12 +1159,12 @@ class SpiEditorActivity : AppCompatActivity() {
                     }
                     .show()
             }
-            .setPositiveButton("Create") { _, _ ->
+            .setPositiveButton(getString(R.string.action_create)) { _, _ ->
                 val w = (etW.text.toString().toIntOrNull() ?: 512).coerceIn(16, 4096)
                 val h = (etH.text.toString().toIntOrNull() ?: 512).coerceIn(16, 4096)
                 createBlankCanvas(w, h, if (checkBlackBg.isChecked) Color.BLACK else Color.TRANSPARENT)
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.action_cancel), null)
             .show()
     }
 
@@ -1175,12 +1175,12 @@ class SpiEditorActivity : AppCompatActivity() {
             setPadding(48, 24, 48, 12)
         }
         val etW = EditText(this).apply {
-            hint = "Width"
+            hint = getString(R.string.editor_width)
             setText(bmp.width.toString())
             inputType = InputType.TYPE_CLASS_NUMBER
         }
         val etH = EditText(this).apply {
-            hint = "Height"
+            hint = getString(R.string.editor_height)
             setText(bmp.height.toString())
             inputType = InputType.TYPE_CLASS_NUMBER
         }
@@ -1188,15 +1188,15 @@ class SpiEditorActivity : AppCompatActivity() {
         layout.addView(etH)
 
         AlertDialog.Builder(this)
-            .setTitle("Resize Image")
+            .setTitle(getString(R.string.editor_resize_image))
             .setView(layout)
-            .setPositiveButton("Resize") { _, _ ->
+            .setPositiveButton(getString(R.string.action_resize)) { _, _ ->
                 val nw = (etW.text.toString().toIntOrNull() ?: bmp.width).coerceIn(16, 4096)
                 val nh = (etH.text.toString().toIntOrNull() ?: bmp.height).coerceIn(16, 4096)
                 pushUndoSnapshot()
                 replaceWorkingBitmap(SpiColorTools.resizeBitmap(bmp, nw, nh), resetViewport = true)
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.action_cancel), null)
             .show()
     }
 
@@ -1218,7 +1218,7 @@ class SpiEditorActivity : AppCompatActivity() {
             setBackgroundColor(iconColor)
         }
         val colorLabel = TextView(this).apply {
-            text = "  Icon Color: ${colorToHex(iconColor)} (Tap to change)"
+            text = getString(R.string.editor_icon_color_value, colorToHex(iconColor))
             textSize = 13f
         }
         colorRow.addView(colorBox)
@@ -1231,9 +1231,9 @@ class SpiEditorActivity : AppCompatActivity() {
         container.addView(grid)
 
         val dialog = AlertDialog.Builder(this)
-            .setTitle("Choose Icon Stamp")
+            .setTitle(getString(R.string.editor_icon_picker_title))
             .setView(container)
-            .setNegativeButton("Close", null)
+            .setNegativeButton(getString(R.string.action_close), null)
             .create()
 
         fun rebuildGrid() {
@@ -1255,7 +1255,7 @@ class SpiEditorActivity : AppCompatActivity() {
                     setImageBitmap(SpiIconLibrary.renderIconBitmap(def.id, 128, iconColor))
                 }
                 val tv = TextView(this).apply {
-                    text = def.label
+                    setText(def.labelRes)
                     textSize = 10f
                     gravity = Gravity.CENTER
                 }
@@ -1271,10 +1271,10 @@ class SpiEditorActivity : AppCompatActivity() {
         }
 
         colorRow.setOnClickListener {
-            showColorPickerDialog("Stamp Icon Color", iconColor, allowAlpha = false) { c ->
+            showColorPickerDialog(getString(R.string.editor_icon_color_title), iconColor, allowAlpha = false) { c ->
                 iconColor = c
                 colorBox.setBackgroundColor(c)
-                colorLabel.text = "  Icon Color: ${colorToHex(c)} (Tap to change)"
+                colorLabel.text = getString(R.string.editor_icon_color_value, colorToHex(c))
                 rebuildGrid()
             }
         }
@@ -1290,25 +1290,25 @@ class SpiEditorActivity : AppCompatActivity() {
             setPadding(48, 24, 48, 12)
         }
         val etText = EditText(this).apply {
-            hint = "Enter text (e.g. 100%, FAST)"
-            setText("100%")
+            hint = getString(R.string.editor_text_hint)
+            setText(getString(R.string.editor_text_sample))
         }
         val checkBold = CheckBox(this).apply {
-            text = "Bold text"
+            text = getString(R.string.editor_bold_text)
             isChecked = true
         }
         val checkShadow = CheckBox(this).apply {
-            text = "Drop shadow"
+            text = getString(R.string.editor_drop_shadow)
             isChecked = true
         }
         val colorBtn = MaterialButton(this).apply {
-            text = "Text Color: ${colorToHex(textColor)}"
+            text = getString(R.string.editor_text_color_value, colorToHex(textColor))
             isAllCaps = false
         }
         colorBtn.setOnClickListener {
-            showColorPickerDialog("Text Color", textColor, allowAlpha = true) { c ->
+            showColorPickerDialog(getString(R.string.editor_text_color), textColor, allowAlpha = true) { c ->
                 textColor = c
-                colorBtn.text = "Text Color: ${colorToHex(c)}"
+                colorBtn.text = getString(R.string.editor_text_color_value, colorToHex(c))
             }
         }
         layout.addView(etText)
@@ -1317,14 +1317,14 @@ class SpiEditorActivity : AppCompatActivity() {
         layout.addView(colorBtn)
 
         AlertDialog.Builder(this)
-            .setTitle("Add Text Overlay")
+            .setTitle(getString(R.string.editor_add_text_overlay))
             .setView(layout)
-            .setPositiveButton("Place") { _, _ ->
+            .setPositiveButton(getString(R.string.action_place)) { _, _ ->
                 val txt = etText.text.toString()
                 val bmp = SpiIconLibrary.renderTextBitmap(txt, textColor, checkBold.isChecked, checkShadow.isChecked)
                 placeOverlayBitmap(bmp, null)
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.action_cancel), null)
             .show()
     }
 
@@ -1358,7 +1358,7 @@ class SpiEditorActivity : AppCompatActivity() {
                 marginStart = 24
             }
             setText(colorToHex(initialColor))
-            hint = "#AARRGGBB"
+            hint = getString(R.string.editor_color_hex_hint)
         }
         previewRow.addView(previewBox)
         previewRow.addView(etHex)
@@ -1376,10 +1376,10 @@ class SpiEditorActivity : AppCompatActivity() {
             root.addView(tv)
             root.addView(bar)
         }
-        addSlider("Hue", seekH)
-        addSlider("Saturation", seekS)
-        addSlider("Brightness", seekV)
-        if (allowAlpha) addSlider("Alpha / Opacity", seekA)
+        addSlider(getString(R.string.editor_hue), seekH)
+        addSlider(getString(R.string.editor_saturation), seekS)
+        addSlider(getString(R.string.editor_brightness), seekV)
+        if (allowAlpha) addSlider(getString(R.string.editor_alpha_opacity), seekA)
 
         var updating = false
         val listener = simpleSeek {
@@ -1438,7 +1438,7 @@ class SpiEditorActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle(title)
             .setView(root)
-            .setPositiveButton("Use Color") { _, _ ->
+            .setPositiveButton(getString(R.string.editor_use_color)) { _, _ ->
                 val parsed = try {
                     Color.parseColor(etHex.text.toString().trim())
                 } catch (_: Exception) {
@@ -1446,7 +1446,7 @@ class SpiEditorActivity : AppCompatActivity() {
                 }
                 onPicked(if (allowAlpha) parsed else Color.argb(255, Color.red(parsed), Color.green(parsed), Color.blue(parsed)))
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.action_cancel), null)
             .show()
     }
 
@@ -1461,13 +1461,13 @@ class SpiEditorActivity : AppCompatActivity() {
         }
 
         val etName = EditText(this).apply {
-            hint = "Output filename (.spi)"
+            hint = getString(R.string.editor_output_filename_hint)
             setText(defaultName)
         }
         layout.addView(etName)
 
         val tvQp = TextView(this).apply {
-            text = "MAET Quality (QP = 0 • Lossless RGBA)"
+            text = getString(R.string.editor_encoder_quality_lossless)
             textSize = 12f
             setPadding(0, 18, 0, 4)
         }
@@ -1477,22 +1477,22 @@ class SpiEditorActivity : AppCompatActivity() {
         }
         seekQp.setOnSeekBarChangeListener(simpleSeek { p ->
             tvQp.text = when {
-                p == 0 -> "MAET Quality (QP = 0 • Lossless RGBA)"
-                p <= 15 -> "MAET Quality (QP = $p • Very High YUVA)"
-                p <= 30 -> "MAET Quality (QP = $p • Balanced YUVA)"
-                else -> "MAET Quality (QP = $p • Compact YUVA)"
+                p == 0 -> getString(R.string.editor_encoder_quality_lossless)
+                p <= 15 -> getString(R.string.editor_encoder_quality_high, p)
+                p <= 30 -> getString(R.string.editor_encoder_quality_balanced, p)
+                else -> getString(R.string.editor_encoder_quality_compact, p)
             }
         })
         layout.addView(tvQp)
         layout.addView(seekQp)
 
         val switchShortSqh = Switch(this).apply {
-            text = "Compact Header (Short SQH • 0xAA 0x11)"
+            text = getString(R.string.editor_encoder_compact_header)
             isChecked = true
             setPadding(0, 12, 0, 8)
         }
         val switchSbac = Switch(this).apply {
-            text = "SBAC Entropy Coding"
+            text = getString(R.string.editor_encoder_sbac)
             isChecked = true
             setPadding(0, 8, 0, 8)
         }
@@ -1500,7 +1500,7 @@ class SpiEditorActivity : AppCompatActivity() {
         layout.addView(switchSbac)
 
         val tvComp = TextView(this).apply {
-            text = "Encoder Complexity: 3 (Balanced)"
+            text = getString(R.string.editor_encoder_complexity_initial)
             textSize = 12f
             setPadding(0, 8, 0, 4)
         }
@@ -1509,15 +1509,15 @@ class SpiEditorActivity : AppCompatActivity() {
             progress = 2
         }
         seekComp.setOnSeekBarChangeListener(simpleSeek { p ->
-            tvComp.text = "Encoder Complexity: ${p + 1}"
+            tvComp.text = getString(R.string.editor_encoder_complexity_value, p + 1)
         })
         layout.addView(tvComp)
         layout.addView(seekComp)
 
         AlertDialog.Builder(this)
-            .setTitle("Encode with MAET Encoder (${bmp.width}×${bmp.height})")
+            .setTitle(getString(R.string.editor_encode_title, bmp.width, bmp.height))
             .setView(layout)
-            .setPositiveButton("Save to Documents") { _, _ ->
+            .setPositiveButton(getString(R.string.editor_save_to_documents)) { _, _ ->
                 if (!checkStoragePermissions()) {
                     requestStoragePermissions()
                     return@setPositiveButton
@@ -1532,7 +1532,7 @@ class SpiEditorActivity : AppCompatActivity() {
                     complexity = seekComp.progress + 1
                 )
             }
-            .setNeutralButton("Save As...") { _, _ ->
+            .setNeutralButton(getString(R.string.editor_save_as)) { _, _ ->
                 val fname = ensureSpiExt(etName.text.toString().trim())
                 runEncodeForSaf(
                     bmp = bmp,
@@ -1543,7 +1543,7 @@ class SpiEditorActivity : AppCompatActivity() {
                     complexity = seekComp.progress + 1
                 )
             }
-            .setNegativeButton("Export PNG") { _, _ ->
+            .setNegativeButton(getString(R.string.editor_export_png)) { _, _ ->
                 val pngName = ensureSpiExt(etName.text.toString().trim()).removeSuffix(".spi") + ".png"
                 savePngSafLauncher.launch(pngName)
             }
@@ -1558,14 +1558,14 @@ class SpiEditorActivity : AppCompatActivity() {
         useSbac: Boolean,
         complexity: Int
     ) {
-        Toast.makeText(this, "Encoding with MAET encoder...", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.editor_status_encoding), Toast.LENGTH_SHORT).show()
         val snapshot = bmp.copy(Bitmap.Config.ARGB_8888, false)
         Thread {
             val root = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
             val dir = File(root, "MaetPlayer/edited")
             if (!dir.exists() && !dir.mkdirs()) {
                 runOnUiThread {
-                    Toast.makeText(this, "Cannot create ${dir.absolutePath}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.editor_error_create_directory, dir.absolutePath), Toast.LENGTH_LONG).show()
                 }
                 return@Thread
             }
@@ -1574,7 +1574,7 @@ class SpiEditorActivity : AppCompatActivity() {
             if (spiBytes == null) {
                 val status = maetDecoder.encodeBitmapToSpi(snapshot, outFile.absolutePath, qp, shortSqh, useSbac, complexity)
                 runOnUiThread {
-                    Toast.makeText(this, "Encode failed: $status", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.editor_error_encode_details, status), Toast.LENGTH_LONG).show()
                 }
                 return@Thread
             }
@@ -1583,15 +1583,15 @@ class SpiEditorActivity : AppCompatActivity() {
                 val verifyLoaded = SpiFrameSplitter.loadFramesFromBytes(maetDecoder, spiBytes)
                 val verifyBmp = verifyLoaded?.frames?.firstOrNull() ?: maetDecoder.decodeSpiBytesToBitmap(spiBytes)
                 val frameInfo = if (verifyLoaded != null && verifyLoaded.frames.size > 1) {
-                    " • ${verifyLoaded.frames.size} frames (${verifyLoaded.gridSpec.cols}×${verifyLoaded.gridSpec.rows})"
+                    resources.getQuantityString(R.plurals.editor_encode_frame_details, verifyLoaded.frames.size, verifyLoaded.frames.size, verifyLoaded.gridSpec.cols, verifyLoaded.gridSpec.rows)
                 } else ""
-                val summary = "File: ${outFile.absolutePath}\nSize: ${spiBytes.size} bytes • QP=$qp • ${if (shortSqh) "ShortSQH" else "StdSQH"}$frameInfo"
+                val summary = resources.getQuantityString(R.plurals.editor_encode_file_summary, spiBytes.size, outFile.absolutePath, spiBytes.size, qp, if (shortSqh) getString(R.string.editor_header_short) else getString(R.string.editor_header_standard), frameInfo)
                 runOnUiThread {
                     showEncodeResultDialog(summary, spiBytes, verifyBmp)
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    Toast.makeText(this, "Write error: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.editor_error_write, e.message), Toast.LENGTH_LONG).show()
                 }
             }
         }.start()
@@ -1605,17 +1605,17 @@ class SpiEditorActivity : AppCompatActivity() {
         useSbac: Boolean,
         complexity: Int
     ) {
-        Toast.makeText(this, "Encoding with MAET encoder...", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, getString(R.string.editor_status_encoding), Toast.LENGTH_SHORT).show()
         val snapshot = bmp.copy(Bitmap.Config.ARGB_8888, false)
         Thread {
             val spiBytes = maetDecoder.encodeBitmapToSpiBytes(snapshot, qp, shortSqh, useSbac, complexity)
             runOnUiThread {
                 if (spiBytes == null) {
-                    Toast.makeText(this, "MAET encoder failed!", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.editor_error_encode), Toast.LENGTH_LONG).show()
                     return@runOnUiThread
                 }
                 pendingSafSpiBytes = spiBytes
-                pendingSafSummary = "Encoded ${snapshot.width}×${snapshot.height} (${spiBytes.size} bytes • QP=$qp)"
+                pendingSafSummary = resources.getQuantityString(R.plurals.editor_encode_summary, spiBytes.size, snapshot.width, snapshot.height, spiBytes.size, qp)
                 saveSpiSafLauncher.launch(fileName)
             }
         }.start()
@@ -1628,9 +1628,9 @@ class SpiEditorActivity : AppCompatActivity() {
         }
         val tv = TextView(this).apply {
             text = if (decodedVerify != null) {
-                "$summary\n\nRound-trip MAET decode verified (${decodedVerify.width}×${decodedVerify.height}):"
+                getString(R.string.editor_encode_result_verified, summary, decodedVerify.width, decodedVerify.height)
             } else {
-                "$summary\n\nWarning: Round-trip decode returned null."
+                getString(R.string.editor_encode_result_unverified, summary)
             }
             textSize = 12f
         }
@@ -1650,9 +1650,9 @@ class SpiEditorActivity : AppCompatActivity() {
         }
 
         AlertDialog.Builder(this)
-            .setTitle("MAET .spi Encoded (${spiBytes.size / 1024} KB)")
+            .setTitle(getString(R.string.editor_encode_result_title, spiBytes.size / 1024))
             .setView(layout)
-            .setPositiveButton("Done", null)
+            .setPositiveButton(getString(R.string.action_done), null)
             .show()
     }
 
@@ -1672,7 +1672,7 @@ class SpiEditorActivity : AppCompatActivity() {
                 val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
                 intent.data = Uri.parse("package:$packageName")
                 startActivity(intent)
-                Toast.makeText(this, "Allow 'All files access' or use 'Save As...'", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.editor_storage_permission_message), Toast.LENGTH_LONG).show()
             } catch (_: Exception) {
                 startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
             }
