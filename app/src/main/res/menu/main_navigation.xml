@@ -1,0 +1,5 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/navLibrary" android:title="@string/nav_library" />
+    <item android:id="@+id/navEditor" android:title="@string/nav_editor" />
+    <item android:id="@+id/navTools" android:title="@string/nav_tools" />
+</menu>

@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- The OneUI and optional camera UI run only in the API 28+ hosts.
+         Android 5–8 use separate platform activities, layouts, and themes. -->
+    <uses-sdk tools:overrideLibrary="dev.oneuiproject.oneui.design,androidx.camera.video,androidx.camera.view,androidx.camera.lifecycle,androidx.camera.camera2,androidx.camera.core,androidx.camera.featurecombinationquery" />
+
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
@@ -18,8 +22,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MaetPlayer"
         android:requestLegacyExternalStorage="true">
+        <meta-data android:name="SamsungBasicInteraction" android:value="SEP10" />
+        <meta-data android:name="theming-meta" android:value="theming_meta_maetplayer" />
+        <meta-data android:name="theming-meta-xml" android:resource="@xml/theming_meta_maetplayer" />
         <activity
             android:name=".MainActivity"
+            tools:targetApi="28"
+            android:enabled="@bool/oneui_enabled"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -29,6 +38,21 @@
         </activity>
         <activity
             android:name=".SpiEditorActivity"
+            tools:targetApi="28"
+            android:enabled="@bool/oneui_enabled"
+            android:exported="false" />
+        <activity
+            android:name=".DevicePlayerActivity"
+            android:enabled="@bool/device_ui_enabled"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".DeviceEditorActivity"
+            android:enabled="@bool/device_ui_enabled"
             android:exported="false" />
     </application>
 

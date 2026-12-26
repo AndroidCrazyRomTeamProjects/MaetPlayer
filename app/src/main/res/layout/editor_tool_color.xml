@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/panelColorSwitch"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:visibility="visible" >
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/editor_palette_heading"
+        style="@style/TextAppearance.Maet.Section" />
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:fillViewport="false"
+        android:layout_marginBottom="12dp" >
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/paletteContainer"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:minHeight="40dp" />
+    </HorizontalScrollView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnPickFromColor"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:paddingVertical="8dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true" >
+        <View
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:id="@+id/swatchFromColor"
+            android:layout_marginEnd="16dp" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_weight="1" >
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/editor_from_color"
+                style="@style/TextAppearance.Maet.Caption" />
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/labelFromHex"
+                android:text="@string/editor_source_color_initial"
+                style="@style/TextAppearance.Maet.Body" />
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnEyedropperFrom"
+        android:text="@string/editor_pick_from_canvas"
+        style="@style/Widget.Maet.Text" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnPickToColor"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:paddingVertical="8dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true" >
+        <View
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:id="@+id/swatchToColor"
+            android:layout_marginEnd="16dp" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_weight="1" >
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/editor_to_color"
+                style="@style/TextAppearance.Maet.Caption" />
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/labelToHex"
+                android:text="@string/editor_target_color_initial"
+                style="@style/TextAppearance.Maet.Body" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="8dp" >
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/labelTolerance"
+            android:text="@string/editor_tolerance_initial"
+            style="@style/TextAppearance.Maet.Caption" />
+        <androidx.appcompat.widget.SeslSeekBar
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/seekTolerance"
+            android:max="150"
+            android:progress="36"
+            android:minHeight="48dp" />
+    </LinearLayout>
+    <androidx.appcompat.widget.AppCompatCheckBox
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/checkPreserveShading"
+        android:text="@string/editor_keep_shading"
+        android:checked="true"
+        android:minHeight="48dp"
+        android:textSize="15sp"
+        android:visibility="visible" />
+    <androidx.appcompat.widget.AppCompatCheckBox
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/checkMakeTransparent"
+        android:text="@string/editor_transparent"
+        android:checked="false"
+        android:minHeight="48dp"
+        android:textSize="15sp"
+        android:visibility="visible" />
+    <androidx.appcompat.widget.AppCompatCheckBox
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/checkSwitchAllFrames"
+        android:text="@string/editor_all_frames"
+        android:checked="true"
+        android:minHeight="48dp"
+        android:textSize="15sp"
+        android:visibility="gone" />
+</LinearLayout>

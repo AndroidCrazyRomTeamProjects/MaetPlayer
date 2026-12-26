@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/librarySection"
+    android:orientation="vertical" >
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/library_description"
+        style="@style/TextAppearance.Maet.Caption"
+        android:padding="12dp" />
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/Widget.Maet.Card" >
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp" >
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/source_heading"
+                style="@style/TextAppearance.Maet.Section" />
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/sourceFolderText"
+                android:text="@string/source_system"
+                style="@style/TextAppearance.Maet.Body"
+                android:layout_marginTop="8dp"
+                android:maxLines="2"
+                android:ellipsize="middle" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/customSpiPath"
+                android:text="@string/choose_folder"
+                style="@style/Widget.Maet.Text" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/btnSystemFolder"
+                android:text="@string/use_system_folder"
+                style="@style/Widget.Maet.Text" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+    <include layout="@layout/content_preview" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="20dp" >
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:id="@+id/sectionTitle"
+            android:text="@string/main_files_heading"
+            style="@style/TextAppearance.Maet.Section"
+            android:layout_weight="1" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/fileCountText"
+            android:text="@string/main_file_count_initial"
+            style="@style/TextAppearance.Maet.Caption" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnRefresh"
+            android:text="@string/main_refresh"
+            style="@style/Widget.Maet.Text" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/fileListContainer"
+        android:orientation="vertical" />
+</LinearLayout>

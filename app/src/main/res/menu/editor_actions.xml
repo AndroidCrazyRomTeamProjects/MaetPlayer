@@ -1,0 +1,20 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="AppCompatResource">
+    <!-- SESL supplies AppCompat under a different Maven group; its menu inflater uses app:showAsAction. -->
+    <item android:id="@+id/actionEditorUndo"
+        android:title="@string/action_undo"
+        android:icon="@drawable/ic_undo"
+        app:showAsAction="always" />
+    <item android:id="@+id/actionEditorRedo"
+        android:title="@string/action_redo"
+        android:icon="@drawable/ic_redo"
+        app:showAsAction="always" />
+    <item android:id="@+id/actionEditorOpen"
+        android:title="@string/action_open"
+        app:showAsAction="never" />
+    <item android:id="@+id/actionEditorExport"
+        android:title="@string/editor_encode_spi"
+        app:showAsAction="never" />
+</menu>

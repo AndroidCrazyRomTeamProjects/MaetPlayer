@@ -1,0 +1,10 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="AppCompatResource">
+    <!-- SESL supplies AppCompat under a different Maven group; its menu inflater uses app:showAsAction. -->
+    <item android:id="@+id/actionSearch"
+        android:title="@string/search_files"
+        android:icon="@drawable/sesl_ic_search_api"
+        app:showAsAction="always" />
+</menu>

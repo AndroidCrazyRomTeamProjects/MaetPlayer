@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/panelDraw"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:visibility="gone" >
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical" >
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnToolBrush"
+            android:text="@string/editor_brush"
+            style="@style/Widget.Maet.Secondary"
+            android:layout_weight="1" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnToolEraser"
+            android:text="@string/editor_eraser"
+            style="@style/Widget.Maet.Secondary"
+            android:layout_weight="1" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnToolFill"
+            android:text="@string/editor_fill"
+            style="@style/Widget.Maet.Secondary"
+            android:layout_weight="1" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnBrushColor"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackground" >
+        <View
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:id="@+id/swatchBrushColor"
+            android:layout_marginEnd="16dp" />
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/editor_brush_color_title"
+            style="@style/TextAppearance.Maet.Body" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="8dp" >
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/labelBrushSize"
+            android:text="@string/editor_brush_size_initial"
+            style="@style/TextAppearance.Maet.Caption" />
+        <androidx.appcompat.widget.SeslSeekBar
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/seekBrushSize"
+            android:max="120"
+            android:progress="16"
+            android:minHeight="48dp" />
+    </LinearLayout>
+</LinearLayout>

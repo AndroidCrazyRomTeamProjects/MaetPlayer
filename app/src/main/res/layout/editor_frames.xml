@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/editorFrameBar"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:visibility="gone"
+    android:paddingHorizontal="16dp" >
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="48dp"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnEditorPrevFrame"
+        android:text="@string/symbol_previous"
+        style="@style/Widget.Maet.Text" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:id="@+id/editorFrameLabel"
+        android:text="@string/editor_frame_info_initial"
+        style="@style/TextAppearance.Maet.Caption"
+        android:layout_weight="1"
+        android:gravity="center" />
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="48dp"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnEditorNextFrame"
+        android:text="@string/symbol_next"
+        style="@style/Widget.Maet.Text" />
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnEditorGrid"
+        android:text="@string/grid_dimensions_initial"
+        style="@style/Widget.Maet.Text" />
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnEditorSheetToggle"
+        android:text="@string/editor_sheet"
+        style="@style/Widget.Maet.Text" />
+</LinearLayout>

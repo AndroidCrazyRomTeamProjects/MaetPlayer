@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/panelTransform"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:visibility="gone" >
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical" >
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnRotateL"
+            android:text="@string/editor_rotate_left"
+            style="@style/Widget.Maet.Secondary"
+            android:layout_weight="1" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnRotateR"
+            android:text="@string/editor_rotate_right"
+            style="@style/Widget.Maet.Secondary"
+            android:layout_weight="1" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical" >
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnFlipH"
+            android:text="@string/editor_flip_h"
+            style="@style/Widget.Maet.Secondary"
+            android:layout_weight="1" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnFlipV"
+            android:text="@string/editor_flip_v"
+            style="@style/Widget.Maet.Secondary"
+            android:layout_weight="1" />
+    </LinearLayout>
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnResizeCanvas"
+        android:text="@string/editor_resize_image"
+        style="@style/Widget.Maet.Text" />
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnFillBgColor"
+        android:text="@string/editor_set_backdrop"
+        style="@style/Widget.Maet.Text" />
+    <androidx.appcompat.widget.AppCompatButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnClearTransparent"
+        android:text="@string/editor_clear_all"
+        style="@style/Widget.Maet.Text" />
+</LinearLayout>
