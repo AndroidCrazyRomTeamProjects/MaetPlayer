@@ -1258,6 +1258,11 @@ internal class EditorController(activity: Activity, private val chrome: EditorCh
         allowAlpha: Boolean,
         onPicked: (Int) -> Unit
     ) {
+        if (OneUiAppearance.isOneUi) {
+            OneUiColorPicker.show(this, title, initialColor, allowAlpha, onPicked)
+            return
+        }
+
         val hsv = FloatArray(3)
         Color.colorToHSV(initialColor, hsv)
         var alpha = if (allowAlpha) Color.alpha(initialColor) else 255
