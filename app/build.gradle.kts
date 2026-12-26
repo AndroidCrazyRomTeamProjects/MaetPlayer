@@ -52,7 +52,10 @@ android {
             if (releaseKeystorePath != null) {
                 signingConfig = signingConfigs.getByName("crazyromRelease")
             }
-            isMinifyEnabled = false
+            // R8 traces used classes and resources, including SESL widgets and their assets.
+            // Keep debug builds unshrunk for fast builds and straightforward debugging.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -75,7 +78,15 @@ android {
 }
 
 dependencies {
-    implementation(libs.oneui.design)
+    implementation(libs.oneui.design) {
+        // The app uses One UI chrome and the color picker, but no QR/camera features.
+        // Exclude their SDKs as well as their manifest-registered services/providers;
+        // R8 removes the unused One UI QR wrappers from release builds.
+        exclude(group = "androidx.camera")
+        exclude(group = "com.google.android.gms", module = "play-services-mlkit-barcode-scanning")
+        exclude(group = "com.google.mlkit", module = "barcode-scanning-common")
+        exclude(group = "com.google.zxing", module = "core")
+    }
     implementation(libs.constraintlayout)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

@@ -2,9 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- The OneUI and optional camera UI run only in the API 28+ hosts.
+    <!-- The OneUI library runs only in the API 28+ hosts.
          Android 5–8 use separate platform activities, layouts, and themes. -->
-    <uses-sdk tools:overrideLibrary="dev.oneuiproject.oneui.design,androidx.camera.video,androidx.camera.view,androidx.camera.lifecycle,androidx.camera.camera2,androidx.camera.core,androidx.camera.featurecombinationquery" />
+    <uses-sdk tools:overrideLibrary="dev.oneuiproject.oneui.design" />
 
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
