@@ -57,9 +57,9 @@ internal class EditorController(activity: Activity, private val chrome: EditorCh
     private lateinit var btnOverlayApplyAll: Button
 
     private lateinit var editorFrameBar: View
-    private lateinit var btnEditorPrevFrame: Button
+    private lateinit var btnEditorPrevFrame: android.widget.ImageButton
     private lateinit var editorFrameLabel: TextView
-    private lateinit var btnEditorNextFrame: Button
+    private lateinit var btnEditorNextFrame: android.widget.ImageButton
     private lateinit var btnEditorGrid: Button
     private lateinit var btnEditorSheetToggle: Button
 

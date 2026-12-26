@@ -37,12 +37,14 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" >
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:id="@+id/placeholderIcon"
-                    android:text="@string/symbol_play"
-                    style="@style/TextAppearance.Maet.Title" />
+                    android:src="@drawable/ic_oui_image"
+                    android:tint="?android:attr/textColorPrimary"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no" />
                 <androidx.appcompat.widget.AppCompatTextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -91,24 +93,27 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:visibility="gone" >
-                <androidx.appcompat.widget.AppCompatButton
+                <androidx.appcompat.widget.AppCompatImageButton
                     android:layout_width="48dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:id="@+id/btnPrevFrame"
-                    android:text="@string/symbol_previous"
-                    style="@style/Widget.Maet.Secondary" />
-                <androidx.appcompat.widget.AppCompatButton
+                    style="@style/Widget.Maet.IconButton"
+                    android:src="@drawable/ic_oui_arrow_left"
+                    android:contentDescription="@string/previous_frame_description" />
+                <androidx.appcompat.widget.AppCompatImageButton
                     android:layout_width="48dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:id="@+id/btnPlayPause"
-                    android:text="@string/symbol_play"
-                    style="@style/Widget.Maet.Secondary" />
-                <androidx.appcompat.widget.AppCompatButton
+                    style="@style/Widget.Maet.IconButton"
+                    android:src="@drawable/ic_oui_control_play"
+                    android:contentDescription="@string/play_animation_description" />
+                <androidx.appcompat.widget.AppCompatImageButton
                     android:layout_width="48dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:id="@+id/btnNextFrame"
-                    android:text="@string/symbol_next"
-                    style="@style/Widget.Maet.Secondary" />
+                    style="@style/Widget.Maet.IconButton"
+                    android:src="@drawable/ic_oui_arrow_right"
+                    android:contentDescription="@string/next_frame_description" />
                 <androidx.appcompat.widget.AppCompatTextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

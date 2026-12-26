@@ -1,5 +1,13 @@
 <resources>
     <!-- Geometry and typography only. OneUITheme owns all palette colors. -->
+    <style name="Widget.Maet.IconButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">?android:attr/textColorPrimary</item>
+    </style>
     <style name="Widget.Maet.Primary" parent="OneUI.ContainedButton">
         <item name="android:theme">@style/OneUI.ContainedPrimaryColorButtonTheme</item>
         <item name="android:minHeight">52dp</item>

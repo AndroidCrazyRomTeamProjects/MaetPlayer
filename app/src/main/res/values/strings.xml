@@ -2,7 +2,6 @@
     <string name="app_name">Maet Player</string>
     <string name="editor_pick_from_canvas">Pick from canvas</string>
     <string name="editor_rotation">Rotation</string>
-    <string name="symbol_next">▶</string>
 
     <string name="action_apply">Apply</string>
     <string name="action_cancel">Cancel</string>
@@ -269,8 +268,8 @@
     <string name="editor_png_exported_successfully">PNG exported successfully</string>
     <string name="editor_resize_image">Resize Image</string>
     <string name="editor_rotate">Rotate</string>
-    <string name="editor_rotate_left">↺ 90°</string>
-    <string name="editor_rotate_right">↻ 90°</string>
+    <string name="editor_rotate_left">Rotate left 90°</string>
+    <string name="editor_rotate_right">Rotate right 90°</string>
     <string name="editor_saturation">Saturation</string>
     <string name="editor_save_as">Save As...</string>
     <string name="editor_save_picker_success">%1$s\nSaved via document picker.</string>
@@ -310,17 +309,6 @@
     <string name="editor_use_color">Use Color</string>
     <string name="editor_width">Width</string>
 
-    <string name="symbol_arrow_right" translatable="false">→</string>
-    <string name="symbol_back" translatable="false">←</string>
-    <string name="symbol_image" translatable="false">🖼️</string>
-    <string name="symbol_next_frame" translatable="false">⏭</string>
-    <string name="symbol_pause" translatable="false">⏸</string>
-    <string name="symbol_pick_color" translatable="false">🎯</string>
-    <string name="symbol_play" translatable="false">▶</string>
-    <string name="symbol_previous" translatable="false">◀</string>
-    <string name="symbol_previous_frame" translatable="false">⏮</string>
-    <string name="symbol_redo" translatable="false">↷</string>
-    <string name="symbol_undo" translatable="false">↶</string>
     <string name="nav_library">Library</string>
     <string name="nav_editor">Editor</string>
     <string name="nav_tools">Tools</string>
@@ -347,7 +335,8 @@
     <string name="preview_image_description">Selected SPI image</string>
     <string name="previous_frame_description">Previous frame</string>
     <string name="next_frame_description">Next frame</string>
-    <string name="play_pause_description">Play or pause animation</string>
+    <string name="play_animation_description">Play animation</string>
+    <string name="pause_animation_description">Pause animation</string>
     <string name="grid_description">Change frame grid</string>
     <string name="storage_access">Allow storage access</string>
     <string name="empty_library_title">No SPI files here yet</string>

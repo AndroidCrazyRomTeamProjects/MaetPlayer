@@ -4,7 +4,8 @@
 
     <!-- The OneUI library runs only in the API 28+ hosts.
          Android 5–8 use separate platform activities, layouts, and themes. -->
-    <uses-sdk tools:overrideLibrary="dev.oneuiproject.oneui.design" />
+    <!-- The icon library contains static vector resources usable by the API 21 hosts. -->
+    <uses-sdk tools:overrideLibrary="dev.oneuiproject.oneui.design,dev.oneuiproject.oneui" />
 
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"

@@ -42,9 +42,9 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
     private lateinit var statusText: TextView
     private lateinit var fileCountText: TextView
     private lateinit var framePlayerBar: View
-    private lateinit var btnPrevFrame: Button
-    private lateinit var btnPlayPause: Button
-    private lateinit var btnNextFrame: Button
+    private lateinit var btnPrevFrame: android.widget.ImageButton
+    private lateinit var btnPlayPause: android.widget.ImageButton
+    private lateinit var btnNextFrame: android.widget.ImageButton
     private lateinit var frameInfoText: TextView
     private lateinit var btnGridMode: Button
     private lateinit var btnBatchConvert: Button
@@ -310,14 +310,16 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
     private fun startPlayback() {
         if (previewFrames.size <= 1) return
         isPlaying = true
-        btnPlayPause.text = getString(R.string.symbol_pause)
+        btnPlayPause.setImageResource(dev.oneuiproject.oneui.R.drawable.ic_oui_control_pause)
+        btnPlayPause.contentDescription = getString(R.string.pause_animation_description)
         animHandler.removeCallbacks(animRunnable)
         animHandler.postDelayed(animRunnable, 90L)
     }
 
     private fun stopPlayback() {
         isPlaying = false
-        btnPlayPause.text = getString(R.string.symbol_play)
+        btnPlayPause.setImageResource(dev.oneuiproject.oneui.R.drawable.ic_oui_control_play)
+        btnPlayPause.contentDescription = getString(R.string.play_animation_description)
         animHandler.removeCallbacks(animRunnable)
     }
 
@@ -624,7 +626,7 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
             }
 
             val iconText = ImageView(this).apply {
-                setImageResource(R.drawable.ic_artwork)
+                setImageResource(dev.oneuiproject.oneui.R.drawable.ic_oui_image)
                 imageTintList = android.content.res.ColorStateList.valueOf(OneUiAppearance.accent(this@PlayerController))
                 layoutParams = LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(16) }
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO

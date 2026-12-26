@@ -18,14 +18,18 @@
             android:id="@+id/btnRotateL"
             android:text="@string/editor_rotate_left"
             style="@style/Widget.Maet.Secondary"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:drawableStart="@drawable/ic_oui_rotate"
+            android:drawablePadding="8dp" />
         <androidx.appcompat.widget.AppCompatButton
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:id="@+id/btnRotateR"
             android:text="@string/editor_rotate_right"
             style="@style/Widget.Maet.Secondary"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:drawableStart="@drawable/ic_oui_rotate"
+            android:drawablePadding="8dp" />
     </LinearLayout>
     <LinearLayout
         android:layout_width="match_parent"

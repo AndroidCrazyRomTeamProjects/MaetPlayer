@@ -8,12 +8,13 @@
     android:gravity="center_vertical"
     android:visibility="gone"
     android:paddingHorizontal="16dp" >
-    <androidx.appcompat.widget.AppCompatButton
+    <androidx.appcompat.widget.AppCompatImageButton
         android:layout_width="48dp"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:id="@+id/btnEditorPrevFrame"
-        android:text="@string/symbol_previous"
-        style="@style/Widget.Maet.Text" />
+        style="@style/Widget.Maet.IconButton"
+        android:src="@drawable/ic_oui_arrow_left"
+        android:contentDescription="@string/previous_frame_description" />
     <androidx.appcompat.widget.AppCompatTextView
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -22,12 +23,13 @@
         style="@style/TextAppearance.Maet.Caption"
         android:layout_weight="1"
         android:gravity="center" />
-    <androidx.appcompat.widget.AppCompatButton
+    <androidx.appcompat.widget.AppCompatImageButton
         android:layout_width="48dp"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:id="@+id/btnEditorNextFrame"
-        android:text="@string/symbol_next"
-        style="@style/Widget.Maet.Text" />
+        style="@style/Widget.Maet.IconButton"
+        android:src="@drawable/ic_oui_arrow_right"
+        android:contentDescription="@string/next_frame_description" />
     <androidx.appcompat.widget.AppCompatButton
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

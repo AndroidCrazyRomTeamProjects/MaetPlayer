@@ -3,6 +3,7 @@
     android:id="@+id/toolbarLayout"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -164,14 +165,17 @@
                                 app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent">
-                                <TextView
+                                <!-- DeviceActivity uses framework views, which require android:tint. -->
+                                <ImageView
                                     android:id="@+id/placeholderIcon"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/symbol_play"
-                                    android:textColor="?android:attr/textColorPrimary"
-                                    android:textSize="32sp"
-                                    android:layout_marginBottom="8dp" />
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
+                                    android:layout_marginBottom="8dp"
+                                    android:src="@drawable/ic_oui_image"
+                                    android:tint="?android:attr/textColorPrimary"
+                                    tools:ignore="UseAppTint"
+                                    android:contentDescription="@null"
+                                    android:importantForAccessibility="no" />
                                 <TextView
                                     android:id="@+id/placeholderText"
                                     android:layout_width="wrap_content"
@@ -229,38 +233,29 @@
                                     android:layout_height="wrap_content"
                                     android:orientation="horizontal"
                                     android:gravity="center">
-                                    <Button
+                                    <ImageButton
                                         android:id="@+id/btnPrevFrame"
                                         android:layout_width="48dp"
                                         android:layout_height="48dp"
-                                        android:minWidth="0dp"
-                                        android:text="@string/symbol_previous_frame"
-                                        android:textSize="12sp"
-                                        android:minHeight="48dp"
-                                        android:contentDescription="@string/previous_frame_description"
-                                        android:textAllCaps="false" />
-                                    <Button
+                                        style="@style/Widget.Maet.IconButton"
+                                        android:src="@drawable/ic_oui_arrow_left"
+                                        android:contentDescription="@string/previous_frame_description" />
+                                    <ImageButton
                                         android:id="@+id/btnPlayPause"
                                         android:layout_width="48dp"
                                         android:layout_height="48dp"
                                         android:layout_marginStart="4dp"
-                                        android:minWidth="0dp"
-                                        android:text="@string/symbol_pause"
-                                        android:textSize="12sp"
-                                        android:minHeight="48dp"
-                                        android:contentDescription="@string/play_pause_description"
-                                        android:textAllCaps="false" />
-                                    <Button
+                                        style="@style/Widget.Maet.IconButton"
+                                        android:src="@drawable/ic_oui_control_play"
+                                        android:contentDescription="@string/play_animation_description" />
+                                    <ImageButton
                                         android:id="@+id/btnNextFrame"
                                         android:layout_width="48dp"
                                         android:layout_height="48dp"
                                         android:layout_marginStart="4dp"
-                                        android:minWidth="0dp"
-                                        android:text="@string/symbol_next_frame"
-                                        android:textSize="12sp"
-                                        android:minHeight="48dp"
-                                        android:contentDescription="@string/next_frame_description"
-                                        android:textAllCaps="false" />
+                                        style="@style/Widget.Maet.IconButton"
+                                        android:src="@drawable/ic_oui_arrow_right"
+                                        android:contentDescription="@string/next_frame_description" />
                                 </LinearLayout>
                                 <LinearLayout
                                     android:layout_width="match_parent"

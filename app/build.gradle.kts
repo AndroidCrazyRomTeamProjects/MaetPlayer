@@ -82,6 +82,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.oneui.icons)
     implementation(libs.oneui.design) {
         // The app uses One UI chrome and the color picker, but no QR/camera features.
         // Exclude their SDKs as well as their manifest-registered services/providers;

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -13,16 +14,13 @@
         android:gravity="center_vertical"
         android:paddingHorizontal="10dp"
         android:paddingVertical="8dp">
-        <Button
+        <ImageButton
             android:id="@+id/btnEditorBack"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:minWidth="0dp"
-            android:text="@string/symbol_back"
-            android:textSize="18sp"
-            android:minHeight="48dp"
-            android:contentDescription="@string/action_back"
-            android:textAllCaps="false" />
+            style="@style/Widget.Maet.IconButton"
+            android:src="@drawable/ic_oui_back"
+            android:contentDescription="@string/action_back" />
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -50,26 +48,20 @@
                 android:maxLines="1"
                 android:ellipsize="end" />
         </LinearLayout>
-        <Button
+        <ImageButton
             android:id="@+id/btnUndo"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:minWidth="0dp"
-            android:text="@string/symbol_undo"
-            android:textSize="18sp"
-            android:minHeight="48dp"
-            android:contentDescription="@string/action_undo"
-            android:textAllCaps="false" />
-        <Button
+            style="@style/Widget.Maet.IconButton"
+            android:src="@drawable/ic_oui_undo"
+            android:contentDescription="@string/action_undo" />
+        <ImageButton
             android:id="@+id/btnRedo"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:minWidth="0dp"
-            android:text="@string/symbol_redo"
-            android:textSize="18sp"
-            android:minHeight="48dp"
-            android:contentDescription="@string/action_redo"
-            android:textAllCaps="false" />
+            style="@style/Widget.Maet.IconButton"
+            android:src="@drawable/ic_oui_redo"
+            android:contentDescription="@string/action_redo" />
         <Button
             android:id="@+id/btnSourceMenu"
             android:layout_width="wrap_content"
@@ -93,16 +85,13 @@
             android:textStyle="bold"
             android:minHeight="48dp"
             android:visibility="gone" />
-        <Button
+        <ImageButton
             android:id="@+id/btnEditorMenu"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:minWidth="0dp"
-            android:text="⋮"
-            android:textSize="26sp"
-            android:contentDescription="@string/more_options"
-            android:minHeight="48dp"
-            android:textAllCaps="false" />
+            style="@style/Widget.Maet.IconButton"
+            android:src="@drawable/ic_oui_more"
+            android:contentDescription="@string/more_options" />
     </LinearLayout>
     <LinearLayout
         android:id="@+id/editorFrameBar"
@@ -113,15 +102,13 @@
         android:paddingHorizontal="10dp"
         android:paddingVertical="5dp"
         android:visibility="gone">
-        <Button
+        <ImageButton
             android:id="@+id/btnEditorPrevFrame"
-            android:layout_width="34dp"
+            android:layout_width="48dp"
             android:layout_height="48dp"
-            android:minWidth="0dp"
-            android:text="@string/symbol_previous"
-            android:textSize="11sp"
-            android:minHeight="48dp"
-            android:textAllCaps="false" />
+            style="@style/Widget.Maet.IconButton"
+            android:src="@drawable/ic_oui_arrow_left"
+            android:contentDescription="@string/previous_frame_description" />
         <TextView
             android:id="@+id/editorFrameLabel"
             android:layout_width="0dp"
@@ -134,15 +121,13 @@
             android:textStyle="bold"
             android:maxLines="1"
             android:ellipsize="end" />
-        <Button
+        <ImageButton
             android:id="@+id/btnEditorNextFrame"
-            android:layout_width="34dp"
+            android:layout_width="48dp"
             android:layout_height="48dp"
-            android:minWidth="0dp"
-            android:text="@string/symbol_play"
-            android:textSize="11sp"
-            android:minHeight="48dp"
-            android:textAllCaps="false" />
+            style="@style/Widget.Maet.IconButton"
+            android:src="@drawable/ic_oui_arrow_right"
+            android:contentDescription="@string/next_frame_description" />
         <Button
             android:id="@+id/btnEditorGrid"
             android:layout_width="wrap_content"
@@ -365,23 +350,22 @@
                                     android:textStyle="bold" />
                             </LinearLayout>
                         </LinearLayout>
-                        <Button
+                        <ImageButton
                             android:id="@+id/btnEyedropperFrom"
-                            android:layout_width="wrap_content"
+                            android:layout_width="48dp"
                             android:layout_height="48dp"
-                            android:minWidth="0dp"
-                            android:paddingHorizontal="8dp"
-                            android:text="@string/symbol_pick_color"
-                            android:textSize="16sp"
-                            android:minHeight="48dp"
-                            android:textAllCaps="false" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/symbol_arrow_right"
-                            android:textColor="?android:attr/textColorPrimary"
-                            android:textSize="16sp"
-                            android:paddingHorizontal="4dp" />
+                            style="@style/Widget.Maet.IconButton"
+                            android:src="@drawable/sesl_eyedropper"
+                            android:contentDescription="@string/editor_pick_from_canvas" />
+                        <!-- DeviceActivity uses framework views, which require android:tint. -->
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_oui_arrow_right"
+                            android:tint="?android:attr/textColorPrimary"
+                            tools:ignore="UseAppTint"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no" />
                         <LinearLayout
                             android:id="@+id/btnPickToColor"
                             android:layout_width="0dp"
@@ -808,7 +792,9 @@
                             android:text="@string/editor_rotate_left"
                             android:textSize="11sp"
                             android:minHeight="48dp"
-                            android:textAllCaps="false" />
+                            android:textAllCaps="false"
+                            android:drawableStart="@drawable/ic_oui_rotate"
+                            android:drawablePadding="8dp" />
                         <Button
                             android:id="@+id/btnRotateR"
                             android:layout_width="0dp"
@@ -818,7 +804,9 @@
                             android:text="@string/editor_rotate_right"
                             android:textSize="11sp"
                             android:minHeight="48dp"
-                            android:textAllCaps="false" />
+                            android:textAllCaps="false"
+                            android:drawableStart="@drawable/ic_oui_rotate"
+                            android:drawablePadding="8dp" />
                         <Button
                             android:id="@+id/btnFlipH"
                             android:layout_width="0dp"

@@ -5,11 +5,11 @@
     <!-- SESL supplies AppCompat under a different Maven group; its menu inflater uses app:showAsAction. -->
     <item android:id="@+id/actionEditorUndo"
         android:title="@string/action_undo"
-        android:icon="@drawable/ic_undo"
+        android:icon="@drawable/ic_oui_undo"
         app:showAsAction="always" />
     <item android:id="@+id/actionEditorRedo"
         android:title="@string/action_redo"
-        android:icon="@drawable/ic_redo"
+        android:icon="@drawable/ic_oui_redo"
         app:showAsAction="always" />
     <item android:id="@+id/actionEditorOpen"
         android:title="@string/action_open"

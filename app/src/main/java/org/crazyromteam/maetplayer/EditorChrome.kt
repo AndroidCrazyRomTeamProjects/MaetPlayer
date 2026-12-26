@@ -34,8 +34,8 @@ internal class DeviceEditorChrome(private val activity: Activity) : EditorChrome
 
     override fun bindActions(undo: () -> Unit, redo: () -> Unit, open: () -> Unit, export: () -> Unit) {
         activity.findViewById<android.view.View>(R.id.btnEditorBack).setOnClickListener { activity.finish() }
-        activity.findViewById<Button>(R.id.btnUndo).setOnClickListener { undo() }
-        activity.findViewById<Button>(R.id.btnRedo).setOnClickListener { redo() }
+        activity.findViewById<android.view.View>(R.id.btnUndo).setOnClickListener { undo() }
+        activity.findViewById<android.view.View>(R.id.btnRedo).setOnClickListener { redo() }
         activity.findViewById<Button>(R.id.btnSourceMenu).setOnClickListener { open() }
         activity.findViewById<Button>(R.id.btnExportSpi).setOnClickListener { export() }
         activity.findViewById<android.view.View>(R.id.btnEditorMenu).setOnClickListener { anchor ->
@@ -62,7 +62,7 @@ internal class DeviceEditorChrome(private val activity: Activity) : EditorChrome
         }
     }
     override fun setHistoryEnabled(undo: Boolean, redo: Boolean) {
-        activity.findViewById<Button>(R.id.btnUndo).isEnabled = undo
-        activity.findViewById<Button>(R.id.btnRedo).isEnabled = redo
+        activity.findViewById<android.view.View>(R.id.btnUndo).isEnabled = undo
+        activity.findViewById<android.view.View>(R.id.btnRedo).isEnabled = redo
     }
 }
