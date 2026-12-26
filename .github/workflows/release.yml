@@ -1,0 +1,178 @@
+name: Signed release APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - app/build.gradle.kts
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Detect versionCode change
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.version.outputs.changed }}
+      code: ${{ steps.version.outputs.code }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Read versionCode and decide whether to release
+        id: version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        shell: python
+        run: |
+          import os
+          import re
+          import subprocess
+
+          path = "app/build.gradle.kts"
+
+          def version_code(ref):
+              if ref == "0" * 40:
+                  return None
+              # A force push can leave the previous tip outside the fetched history.
+              if subprocess.run(["git", "cat-file", "-e", f"{ref}^{{commit}}"], capture_output=True).returncode:
+                  subprocess.run(["git", "fetch", "--no-tags", "origin", ref], check=True)
+              files = subprocess.check_output(["git", "ls-tree", "--name-only", ref, "--", path], text=True)
+              if not files.strip():
+                  return None
+              source = subprocess.check_output(["git", "show", f"{ref}:{path}"], text=True)
+              source = re.sub(r"/\*.*?\*/", "", source, flags=re.S)
+              matches = re.findall(r"^\s*versionCode\s*=\s*(\d+)\s*(?://[^\n]*)?$", source, re.M)
+              if len(matches) != 1:
+                  raise SystemExit(f"Expected one literal versionCode assignment in {path} at {ref}")
+              return int(matches[0])
+
+          manual = os.environ["EVENT_NAME"] == "workflow_dispatch"
+          previous = None if manual else version_code(os.environ["BEFORE"])
+          current = version_code(os.environ["AFTER"])
+          if current is None:
+              raise SystemExit("The current app build file is missing")
+          changed = manual or previous != current
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"changed={str(changed).lower()}\ncode={current}\n")
+          print(f"versionCode: {previous} -> {current}; manual: {manual}; release required: {changed}")
+
+  release:
+    name: Build and publish signed release
+    needs: version
+    if: needs.version.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      packages: read
+    # Do not cancel a running publication when another version is pushed.
+    concurrency:
+      group: release-version-${{ needs.version.outputs.code }}
+      cancel-in-progress: false
+    env:
+      RELEASE_TAG: versionCode-${{ needs.version.outputs.code }}
+    steps:
+      - name: Set signing keystore path for subsequent steps
+        run: echo "RELEASE_KEYSTORE_PATH=$RUNNER_TEMP/crazyrom-team.jks" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android build dependencies
+        run: sdkmanager "platforms;android-36.1" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Restore CrazyROM Team signing keystore
+        env:
+          KEYSTORE_JKS: ${{ secrets.CRAZYROM_TEAM_JKS }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.CRAZYROM_TEAM_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.CRAZYROM_TEAM_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.CRAZYROM_TEAM_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_JKS RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Missing required signing secret for $name"
+              exit 1
+            fi
+          done
+          umask 077
+          printf '%s' "$KEYSTORE_JKS" | base64 --decode > "$RELEASE_KEYSTORE_PATH"
+          keytool -list -keystore "$RELEASE_KEYSTORE_PATH" -storepass:env RELEASE_STORE_PASSWORD -alias "$RELEASE_KEY_ALIAS" > /dev/null
+
+      - name: Build release APKs
+        env:
+          RELEASE_STORE_PASSWORD: ${{ secrets.CRAZYROM_TEAM_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.CRAZYROM_TEAM_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.CRAZYROM_TEAM_KEY_PASSWORD }}
+          GITHUB_ACTOR: ${{ secrets.GPR_USER || github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GPR_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          : "${RELEASE_KEYSTORE_PATH:?Signing keystore path is missing}"
+          test -s "$RELEASE_KEYSTORE_PATH"
+          echo "Building release APKs from commit $GITHUB_SHA"
+          bash ./gradlew --no-daemon :app:assembleRelease
+          shopt -s nullglob
+          unsigned_apks=(app/build/outputs/apk/release/*-unsigned.apk)
+          if (( ${#unsigned_apks[@]} > 0 )); then
+            echo "::error::Gradle produced unsigned release APKs. Commit and push the signingConfigs and release signingConfig changes in app/build.gradle.kts."
+            printf 'Unsigned APK: %s\n' "${unsigned_apks[@]}"
+            exit 1
+          fi
+
+      - name: Verify signed APKs
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/release/*.apk)
+          if (( ${#apks[@]} != 3 )); then
+            echo "::error::Expected ARMv7, ARM64, and universal release APKs"
+            exit 1
+          fi
+          for apk in "${apks[@]}"; do
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$apk"
+          done
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # A rerun refreshes assets without trying to recreate an existing release.
+          if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+            tag_sha=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)
+            if [[ "$tag_sha" != "$GITHUB_SHA" ]]; then
+              echo "::error::This versionCode was already published from a different commit. Increment versionCode."
+              exit 1
+            fi
+            gh release upload "$RELEASE_TAG" app/build/outputs/apk/release/*.apk --clobber
+          else
+            gh release create "$RELEASE_TAG" app/build/outputs/apk/release/*.apk \
+              --target "$GITHUB_SHA" \
+              --title "Maet Player ($RELEASE_TAG)" \
+              --generate-notes
+          fi
+
+      - name: Remove signing keystore
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/crazyrom-team.jks"
