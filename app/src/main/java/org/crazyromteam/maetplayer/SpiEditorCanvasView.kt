@@ -18,6 +18,7 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
+import androidx.core.graphics.ColorUtils
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -56,6 +57,7 @@ class SpiEditorCanvasView @JvmOverloads constructor(
             invalidate()
         }
 
+    // This is an artwork paint value, not the canvas UI accent.
     var brushColor: Int = Color.parseColor("#38BDF8")
     var brushSizePx: Float = 16f
     var fillTolerance: Int = 28
@@ -79,8 +81,10 @@ class SpiEditorCanvasView @JvmOverloads constructor(
         val tile = 24
         val bmp = Bitmap.createBitmap(tile * 2, tile * 2, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
-        val dark = Paint().apply { color = 0xFF1F1F23.toInt() }
-        val light = Paint().apply { color = 0xFF2C2C32.toInt() }
+        val surface = OneUiAppearance.color(context, androidx.appcompat.R.attr.colorBackgroundFloating)
+        val foreground = OneUiAppearance.color(context, android.R.attr.textColorSecondary)
+        val dark = Paint().apply { color = surface }
+        val light = Paint().apply { color = ColorUtils.blendARGB(surface, foreground, 0.12f) }
         c.drawRect(0f, 0f, tile.toFloat(), tile.toFloat(), light)
         c.drawRect(tile.toFloat(), 0f, tile * 2f, tile.toFloat(), dark)
         c.drawRect(0f, tile.toFloat(), tile.toFloat(), tile * 2f, dark)
@@ -91,7 +95,7 @@ class SpiEditorCanvasView @JvmOverloads constructor(
     }
 
     private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF3F3F46.toInt()
+        color = OneUiAppearance.color(context, androidx.appcompat.R.attr.colorControlNormal)
         style = Paint.Style.STROKE
         strokeWidth = 2f
     }
@@ -99,18 +103,18 @@ class SpiEditorCanvasView @JvmOverloads constructor(
     private val bitmapPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 
     private val overlayBoxPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF38BDF8.toInt()
+        color = OneUiAppearance.accent(context)
         style = Paint.Style.STROKE
         strokeWidth = 3f
         pathEffect = DashPathEffect(floatArrayOf(14f, 10f), 0f)
     }
 
     private val handleFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF38BDF8.toInt()
+        color = OneUiAppearance.accent(context)
         style = Paint.Style.FILL
     }
     private val handleStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.WHITE
+        color = OneUiAppearance.onAccent(context)
         style = Paint.Style.STROKE
         strokeWidth = 3f
     }
@@ -289,7 +293,8 @@ class SpiEditorCanvasView @JvmOverloads constructor(
             if (toolMode == ToolMode.ERASER) {
                 // Show subtle dashed preview for eraser while live-erasing onto bitmap
                 strokePaint.xfermode = null
-                strokePaint.color = 0x80FFFFFF.toInt()
+                strokePaint.color = ColorUtils.setAlphaComponent(
+                    OneUiAppearance.color(context, android.R.attr.textColorPrimary), 128)
                 strokePaint.strokeWidth = 2f / viewScale
                 canvas.drawPath(path, strokePaint)
             }

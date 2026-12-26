@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ThemeMetaData FormatVersion="1.3" GuideVersion="1.4">
+    <AppMetaData Name="Maet Player" TargetApi="21" TargetPackageName="org.crazyromteam.maetplayer" VersionCode="2" VersionName="2.0">
+        <Include RefName="SESL" />
+    </AppMetaData>
+</ThemeMetaData>

@@ -1,0 +1,4 @@
+<resources>
+    <bool name="oneui_enabled">true</bool>
+    <bool name="device_ui_enabled">false</bool>
+</resources>

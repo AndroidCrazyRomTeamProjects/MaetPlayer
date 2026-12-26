@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">Maet Player</string>
+    <string name="editor_pick_from_canvas">Pick from canvas</string>
+    <string name="editor_rotation">Rotation</string>
+    <string name="symbol_next">▶</string>
 
     <string name="action_apply">Apply</string>
     <string name="action_cancel">Cancel</string>
@@ -318,4 +321,35 @@
     <string name="symbol_previous_frame" translatable="false">⏮</string>
     <string name="symbol_redo" translatable="false">↷</string>
     <string name="symbol_undo" translatable="false">↶</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_editor">Editor</string>
+    <string name="nav_tools">Tools</string>
+    <string name="library_description">Your Samsung SPI artwork, all in one place.</string>
+    <string name="preview_description">Select an image in Library to preview it here.</string>
+    <string name="tools_description">Create, edit, and export your artwork.</string>
+    <string name="source_heading">Source folder</string>
+    <string name="source_system">Samsung system media</string>
+    <string name="use_system_folder">Use system folder</string>
+    <string name="more_options">More options</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="action_back">Back</string>
+    <string name="choose_folder">Choose folder</string>
+    <string name="search_files">Search SPI files</string>
+    <string name="search_empty">No matching files</string>
+    <string name="editor_description">Start a new canvas or open an image in the editor.</string>
+    <string name="conversion_heading">Convert to PNG</string>
+    <string name="conversion_description">Save the SPI files in your current library to Documents/MaetPlayer.</string>
+    <string name="appearance_heading">Appearance</string>
+    <string name="appearance_system">Follow device theme</string>
+    <string name="appearance_light">Light</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="preview_image_description">Selected SPI image</string>
+    <string name="previous_frame_description">Previous frame</string>
+    <string name="next_frame_description">Next frame</string>
+    <string name="play_pause_description">Play or pause animation</string>
+    <string name="grid_description">Change frame grid</string>
+    <string name="storage_access">Allow storage access</string>
+    <string name="empty_library_title">No SPI files here yet</string>
+    <string name="empty_library_description">Choose a folder containing SPI artwork, or refresh to check Samsung system media.</string>
 </resources>

@@ -1,0 +1,41 @@
+<resources>
+    <!-- Geometry and typography only. OneUITheme owns all palette colors. -->
+    <style name="Widget.Maet.Primary" parent="OneUI.ContainedButton">
+        <item name="android:theme">@style/OneUI.ContainedPrimaryColorButtonTheme</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="Widget.Maet.Secondary" parent="OneUI.ContainedButton">
+        <item name="android:theme">@style/OneUI.ContainedButtonTheme</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Widget.Maet.Text" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:theme">@style/OneUI.ContainedTransparentButtonTheme</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Widget.Maet.Card" parent="CardView">
+        <item name="cardBackgroundColor">?attr/colorBackgroundFloating</item>
+        <item name="cardCornerRadius">26dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+    <style name="TextAppearance.Maet.Title" parent="TextAppearance.AppCompat.Title">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+    <style name="TextAppearance.Maet.Body" parent="TextAppearance.AppCompat.Body1">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+    <style name="TextAppearance.Maet.Caption" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+    <style name="TextAppearance.Maet.Section" parent="TextAppearance.Maet.Caption">
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
