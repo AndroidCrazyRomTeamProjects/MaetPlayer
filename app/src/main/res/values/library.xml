@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="library_thumbnail_height">96dp</dimen>
+    <dimen name="library_tile_width">148dp</dimen>
+</resources>

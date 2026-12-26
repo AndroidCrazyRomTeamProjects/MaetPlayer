@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">Maet Player</string>
+    <string name="main_file_size">%1$d KB</string>
+    <string name="source_system_short">System</string>
+    <string name="library_grid_description">SPI files</string>
     <string name="editor_pick_from_canvas">Pick from canvas</string>
     <string name="editor_rotation">Rotation</string>
 
@@ -71,7 +74,7 @@
     <string name="main_frame_info">Frame %1$d/%2$d • %3$d×%4$d</string>
     <string name="main_frame_info_initial">1 / 1</string>
     <string name="main_no_file_selected">No file selected</string>
-    <string name="main_preview_placeholder">Select an .spi file below and tap \'Preview\'</string>
+    <string name="main_preview_placeholder">Select an SPI file to preview it</string>
     <string name="main_refresh">Refresh</string>
     <plurals name="main_status_batch_complete">
         <item quantity="one">Batch complete!\nProcessed %1$d file in %2$ds.\nCheck Documents/MaetPlayer</item>

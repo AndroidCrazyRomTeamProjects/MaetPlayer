@@ -1,0 +1,173 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/previewSection"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/selectedFileTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/main_no_file_selected"
+                    android:layout_weight="1"
+                    android:singleLine="true"
+                    android:ellipsize="middle"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="14sp" />
+                <Button
+                    android:id="@+id/btnConvert"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/main_convert_png"
+                    android:enabled="false"
+                    android:textSize="12sp"
+                    android:minWidth="0dp"
+                    android:minHeight="48dp"
+                    android:textAllCaps="false"
+                    android:paddingStart="8dp" android:paddingEnd="8dp" />
+                <Button
+                    android:id="@+id/btnEditSpi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/main_edit_spi"
+                    android:enabled="false"
+                    android:textSize="12sp"
+                    android:minWidth="0dp"
+                    android:minHeight="48dp"
+                    android:textAllCaps="false"
+                    android:paddingStart="8dp" android:paddingEnd="8dp" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/main_status_initial"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="12sp" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="4dp">
+                <ImageView
+                    android:id="@+id/previewImageView"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/preview_image_description"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+                <LinearLayout
+                    android:id="@+id/previewPlaceholder"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+                    <ImageView
+                        android:id="@+id/placeholderIcon"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_oui_image"
+                        android:tint="?android:attr/textColorPrimary"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        tools:ignore="UseAppTint" />
+                    <TextView
+                        android:id="@+id/placeholderText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/main_preview_placeholder"
+                        android:maxLines="2"
+                        android:gravity="center"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+                <ProgressBar
+                    android:id="@+id/previewProgress"
+                    android:layout_width="0dp"
+                    android:layout_height="4dp"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    style="?android:attr/progressBarStyleHorizontal" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <LinearLayout
+                android:id="@+id/framePlayerBar"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+                <ImageButton
+                    android:id="@+id/btnPrevFrame"
+                    style="@style/Widget.Maet.IconButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_oui_arrow_left"
+                    android:contentDescription="@string/previous_frame_description" />
+                <ImageButton
+                    android:id="@+id/btnPlayPause"
+                    style="@style/Widget.Maet.IconButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_oui_control_play"
+                    android:contentDescription="@string/play_animation_description" />
+                <ImageButton
+                    android:id="@+id/btnNextFrame"
+                    style="@style/Widget.Maet.IconButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_oui_arrow_right"
+                    android:contentDescription="@string/next_frame_description" />
+                <TextView
+                    android:id="@+id/frameInfoText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/main_frame_info_initial"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="12sp" />
+                <Button
+                    android:id="@+id/btnGridMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/grid_dimensions_initial"
+                    android:textSize="12sp"
+                    android:minWidth="0dp"
+                    android:minHeight="48dp"
+                    android:textAllCaps="false"
+                    android:paddingStart="8dp" android:paddingEnd="8dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

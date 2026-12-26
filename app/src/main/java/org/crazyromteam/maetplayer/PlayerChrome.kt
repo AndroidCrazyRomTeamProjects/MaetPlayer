@@ -18,12 +18,26 @@ internal class DevicePlayerChrome(private val activity: Activity) : PlayerChrome
     override fun setTitle(title: String) { activity.findViewById<TextView>(R.id.deviceTitle).text = title }
     override fun configureSearch(query: String, onChange: (String) -> Unit) {
         activity.findViewById<SearchView>(R.id.fileSearch).apply {
-            setQuery(query, false)
+            fun expandSearch(expanded: Boolean) {
+                val heading = parent as android.view.ViewGroup
+                for (index in 0 until heading.childCount) {
+                    val child = heading.getChildAt(index)
+                    if (child !== this) child.visibility = if (expanded) android.view.View.GONE else android.view.View.VISIBLE
+                }
+                layoutParams = layoutParams.apply {
+                    width = if (expanded) android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                        else (48 * resources.displayMetrics.density).toInt()
+                }
+            }
+            setOnSearchClickListener { expandSearch(true) }
+            setOnCloseListener { expandSearch(false); false }
             clearFocus()
             setOnQueryTextListener(object : SearchView.OnQueryTextListener {
                 override fun onQueryTextSubmit(query: String?): Boolean { clearFocus(); return true }
                 override fun onQueryTextChange(newText: String?): Boolean { onChange(newText.orEmpty()); return true }
             })
+            setQuery(query, false)
+            if (query.isNotBlank()) { isIconified = false; expandSearch(true); clearFocus() }
         }
     }
     override fun onDestinationSelected(listener: (Int) -> Unit) {

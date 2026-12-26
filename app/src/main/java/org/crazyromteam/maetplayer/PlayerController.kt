@@ -15,7 +15,6 @@ import android.os.Looper
 import android.provider.DocumentsContract
 import android.provider.Settings
 import android.text.InputType
-import android.view.Gravity
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
@@ -23,7 +22,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.GridLayoutManager
 import java.io.File
 import java.io.FileOutputStream
 import java.util.Locale
@@ -31,7 +31,7 @@ import java.util.Locale
 internal class PlayerController(activity: Activity, private val chrome: PlayerChrome) : UiController(activity) {
 
     private var selectedFile: File? = null
-    private var selectedButtonView: View? = null
+    private var availableFiles: List<File> = emptyList()
     private var customFolder: File? = null
     private var currentDestination = R.id.navLibrary
     private var searchQuery = ""
@@ -54,7 +54,10 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
 
     private lateinit var btnCustomSpiPath: Button
     private lateinit var btnOpenEditor: Button
-    private lateinit var fileListContainer: LinearLayout
+    private lateinit var fileListContainer: RecyclerView
+    private lateinit var fileAdapter: SpiFileAdapter
+    private lateinit var thumbnails: SpiThumbnailLoader
+    private val codecLock = Any()
 
     private val maetDecoder by lazy { MaetDecoder() }
     private val animHandler = Handler(Looper.getMainLooper())
@@ -119,6 +122,23 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
         btnOpenEditor = findViewById(R.id.btnOpenEditor)
 
         fileListContainer = findViewById(R.id.fileListContainer)
+        thumbnails = SpiThumbnailLoader { file ->
+            synchronized(codecLock) { maetDecoder.decodeSpiToBitmap(file.absolutePath) }
+        }
+        fileAdapter = SpiFileAdapter(thumbnails, ::selectFile)
+        fileListContainer.apply {
+            val grid = GridLayoutManager(this@PlayerController, 2)
+            layoutManager = grid
+            adapter = fileAdapter
+            setHasFixedSize(true)
+            // Only the grid scrolls; it must not move the pinned preview or toolbar.
+            isNestedScrollingEnabled = false
+            addOnLayoutChangeListener { _, left, _, right, _, _, _, _, _ ->
+                val tileWidth = resources.getDimensionPixelSize(R.dimen.library_tile_width)
+                val columns = maxOf(1, (right - left - paddingLeft - paddingRight) / tileWidth)
+                if (grid.spanCount != columns) grid.spanCount = columns
+            }
+        }
         customFolder = getSharedPreferences("library", MODE_PRIVATE).getString("folder", null)
             ?.let(::File)?.takeIf { it.isDirectory }
         searchQuery = savedInstanceState?.getString("query").orEmpty()
@@ -221,10 +241,7 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
 
         populateFiles()
         savedInstanceState?.getString("selected_file")?.let { path ->
-            for (index in 0 until fileListContainer.childCount) {
-                val card = fileListContainer.getChildAt(index)
-                if ((card.tag as? File)?.absolutePath == path) card.performClick()
-            }
+            availableFiles.firstOrNull { it.absolutePath == path }?.let(::selectFile)
         }
         val destination = savedInstanceState?.getInt("destination", R.id.navLibrary) ?: R.id.navLibrary
         chrome.selectDestination(destination)
@@ -267,8 +284,8 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
             else -> R.string.nav_library
         }
         chrome.setTitle(getString(title))
-        chrome.setExpanded(true, animateTransition)
-        findViewById<View>(R.id.contentScroll).scrollTo(0, 0)
+        chrome.setExpanded(false, animateTransition)
+        if (destination == R.id.navTools) findViewById<View>(R.id.toolsSection).scrollTo(0, 0)
         if (destination == R.id.navLibrary && previewFrames.size > 1) startPlayback()
     }
 
@@ -283,20 +300,27 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
     }
 
     private fun filterFiles() {
-        var matches = 0
-        for (index in 0 until fileListContainer.childCount) {
-            val card = fileListContainer.getChildAt(index)
-            val file = card.tag as? File ?: continue
-            val visible = file.name.contains(searchQuery, ignoreCase = true)
-            card.visibility = if (visible) View.VISIBLE else View.GONE
-            if (visible) matches++
+        val matches = availableFiles.filter { it.name.contains(searchQuery, ignoreCase = true) }
+        fileAdapter.submitFiles(matches)
+        fileCountText.text = resources.getQuantityString(R.plurals.main_file_count, matches.size, matches.size)
+        findViewById<TextView>(R.id.libraryEmptyView).apply {
+            text = if (availableFiles.isNotEmpty() && matches.isEmpty()) getString(R.string.search_empty)
+                else getString(R.string.empty_library_title) + "\n\n" + getString(R.string.empty_library_description)
+            visibility = if (matches.isEmpty()) View.VISIBLE else View.GONE
         }
-        fileCountText.text = if (matches == 0 && searchQuery.isNotBlank()) getString(R.string.search_empty)
-            else resources.getQuantityString(R.plurals.main_file_count, matches, matches)
+        fileListContainer.visibility = if (matches.isEmpty()) View.INVISIBLE else View.VISIBLE
     }
 
-    private fun uiColor(id: Int) = OneUiAppearance.color(this, id)
-    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+    private fun selectFile(file: File) {
+        selectedFile = file
+        fileAdapter.select(file)
+        selectedFileTitle.text = file.name
+        statusText.text = getString(R.string.main_status_file_selected, file.length() / 1024)
+        btnConvert.isEnabled = true
+        btnEditSpi.isEnabled = true
+        renderPreview(file)
+        if (currentDestination != R.id.navLibrary) chrome.selectDestination(R.id.navLibrary)
+    }
 
     override fun onPause() {
         stopPlayback()
@@ -305,6 +329,8 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
     override fun onDestroy() {
         ++renderRequestId
         animHandler.removeCallbacks(animRunnable)
+        if (::thumbnails.isInitialized) thumbnails.close()
+        if (::fileListContainer.isInitialized) fileListContainer.adapter = null
     }
 
     private fun startPlayback() {
@@ -340,9 +366,6 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
         previewFrames = SpiFrameSplitter.sliceFrames(sheet, previewCols, previewRows)
         currentFrameIndex = 0
         val first = previewFrames.firstOrNull() ?: sheet
-        val params = previewImageView.layoutParams as ConstraintLayout.LayoutParams
-        params.dimensionRatio = "${first.width}:${first.height}"
-        previewImageView.layoutParams = params
 
         btnGridMode.text = if (previewIsMultiChunk) getString(R.string.main_chunk_count, previewFrames.size) else getString(R.string.grid_dimensions, previewCols, previewRows)
         btnPrevFrame.isEnabled = previewFrames.size > 1
@@ -494,7 +517,7 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
 
         Thread {
             try {
-                val loaded = SpiFrameSplitter.loadFramesFromSpi(maetDecoder, file.absolutePath)
+                val loaded = synchronized(codecLock) { SpiFrameSplitter.loadFramesFromSpi(maetDecoder, file.absolutePath) }
                 if (reqId != renderRequestId) return@Thread
 
                 if (loaded != null && loaded.frames.isNotEmpty()) {
@@ -510,10 +533,6 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
                         currentFrameIndex = 0
 
                         val first = loaded.frames[0]
-                        val params = previewImageView.layoutParams as ConstraintLayout.LayoutParams
-                        params.dimensionRatio = "${first.width}:${first.height}"
-                        previewImageView.layoutParams = params
-
                         framePlayerBar.visibility = View.VISIBLE
                         btnGridMode.isEnabled = !loaded.isMultiChunk
                         btnGridMode.text = if (loaded.isMultiChunk) {
@@ -567,130 +586,20 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
         framePlayerBar.visibility = View.GONE
         previewImageView.setImageDrawable(null)
         previewPlaceholder.visibility = View.VISIBLE
-
-        fileListContainer.removeAllViews()
-        selectedButtonView = null
-        findViewById<View>(R.id.previewSection).visibility = View.GONE
+        findViewById<View>(R.id.previewSection).visibility = View.VISIBLE
         selectedFile = null
+        fileAdapter.select(null)
         btnConvert.isEnabled = false
         btnEditSpi.isEnabled = false
         selectedFileTitle.text = getString(R.string.main_no_file_selected)
         statusText.text = getString(R.string.main_status_select_file)
 
-        val files = loadFiles()
+        availableFiles = loadFiles()
         findViewById<TextView>(R.id.sourceFolderText).text = customFolder?.absolutePath ?: getString(R.string.source_system)
         findViewById<View>(R.id.btnSystemFolder).visibility = if (customFolder != null) View.VISIBLE else View.GONE
-        btnBatchConvert.isEnabled = files.isNotEmpty()
-        fileCountText.text = resources.getQuantityString(R.plurals.main_file_count, files.size, files.size)
-
-        if (files.isEmpty()) {
-            val emptyCard = ArtworkCard(this).apply {
-                radius = dp(26).toFloat()
-                setCardBackgroundColor(uiColor(androidx.appcompat.R.attr.colorBackgroundFloating))
-                strokeWidth = 0
-            }
-            val emptyText = TextView(this).apply {
-                text = getString(R.string.empty_library_title) + "\n\n" + getString(R.string.empty_library_description)
-                setTextColor(uiColor(android.R.attr.textColorSecondary))
-                gravity = Gravity.CENTER
-                setPadding(dp(24), dp(40), dp(24), dp(40))
-                textSize = 16f
-            }
-            emptyCard.addView(emptyText)
-            fileListContainer.addView(emptyCard)
-            return
-        }
-
-        for (file in files) {
-            val card = ArtworkCard(this).apply {
-                tag = file
-                radius = dp(24).toFloat()
-                cardElevation = 0f
-                setCardBackgroundColor(uiColor(androidx.appcompat.R.attr.colorBackgroundFloating))
-                strokeColor = uiColor(androidx.appcompat.R.attr.colorControlNormal)
-                strokeWidth = 0
-                isClickable = true
-                isFocusable = true
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply {
-                    bottomMargin = dp(8)
-                }
-            }
-
-            val itemLayout = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(20), dp(20), dp(20), dp(20))
-            }
-
-            val iconText = ImageView(this).apply {
-                setImageResource(dev.oneuiproject.oneui.R.drawable.ic_oui_image)
-                imageTintList = android.content.res.ColorStateList.valueOf(OneUiAppearance.accent(this@PlayerController))
-                layoutParams = LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(16) }
-                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            }
-
-            val textLayout = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-            }
-
-            val nameView = TextView(this).apply {
-                text = file.name
-                setTextColor(uiColor(android.R.attr.textColorPrimary))
-                textSize = 17f
-                maxLines = 2
-                ellipsize = android.text.TextUtils.TruncateAt.MIDDLE
-                typeface = android.graphics.Typeface.DEFAULT_BOLD
-            }
-
-            val sizeKb = file.length() / 1024
-            val subView = TextView(this).apply {
-                text = getString(R.string.main_file_details, sizeKb, file.parent)
-                setTextColor(uiColor(android.R.attr.textColorSecondary))
-                textSize = 13f
-                maxLines = 2
-                ellipsize = android.text.TextUtils.TruncateAt.MIDDLE
-            }
-
-            textLayout.addView(nameView)
-            textLayout.addView(subView)
-
-            itemLayout.addView(iconText)
-            itemLayout.addView(textLayout)
-            card.addView(itemLayout)
-
-            card.setOnClickListener {
-                // Highlight selected item
-                (selectedButtonView as? ArtworkCard)?.strokeWidth = 0
-                (selectedButtonView as? ArtworkCard)?.setCardBackgroundColor(uiColor(androidx.appcompat.R.attr.colorBackgroundFloating))
-
-                card.strokeColor = OneUiAppearance.accent(this)
-                card.strokeWidth = dp(2)
-                card.setCardBackgroundColor(uiColor(androidx.appcompat.R.attr.colorControlHighlight))
-                selectedButtonView = card
-
-                selectedFile = file
-                selectedFileTitle.text = file.name
-                statusText.text = getString(R.string.main_status_file_selected, file.length() / 1024)
-                btnConvert.isEnabled = true
-                btnEditSpi.isEnabled = true
-
-                // Auto render preview when tapped
-                findViewById<View>(R.id.previewSection).visibility = View.VISIBLE
-                renderPreview(file)
-                chrome.selectDestination(R.id.navLibrary)
-                findViewById<View>(R.id.previewSection).post {
-                    val preview = findViewById<View>(R.id.previewSection)
-                    preview.requestRectangleOnScreen(android.graphics.Rect(0, 0, preview.width, preview.height), false)
-                }
-            }
-
-            fileListContainer.addView(card)
-        }
+        btnBatchConvert.isEnabled = availableFiles.isNotEmpty()
         filterFiles()
+        fileListContainer.scrollToPosition(0)
     }
 
     private fun startConversion(fileToConvert: File? = null) {
@@ -717,7 +626,7 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
                 }
 
                 val outFile = File(dir, "${file.nameWithoutExtension}.png")
-                val result = maetDecoder.decodeSpi(file.absolutePath, outFile.absolutePath)
+                val result = synchronized(codecLock) { maetDecoder.decodeSpi(file.absolutePath, outFile.absolutePath) }
 
                 runOnUiThread {
                     if (fileToConvert == null) {

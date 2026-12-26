@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/librarySection"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/content_margin" android:paddingEnd="@dimen/content_margin"
+    android:paddingTop="8dp">
+    <include
+        layout="@layout/content_device_preview"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="12dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/sourceFolderText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/source_system"
+                android:layout_weight="1"
+                android:maxLines="2"
+                android:ellipsize="middle"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/customSpiPath"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="@string/choose_folder"
+                android:textSize="12sp"
+                android:minWidth="0dp"
+                android:minHeight="48dp"
+                android:textAllCaps="false"
+                android:paddingStart="8dp" android:paddingEnd="8dp" />
+            <Button
+                android:id="@+id/btnSystemFolder"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="@string/source_system_short"
+                android:contentDescription="@string/use_system_folder"
+                android:textSize="12sp"
+                android:minWidth="0dp"
+                android:minHeight="48dp"
+                android:textAllCaps="false"
+                android:paddingStart="8dp" android:paddingEnd="8dp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/libraryGridHeading"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <SearchView
+                android:id="@+id/fileSearch"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:iconifiedByDefault="true"
+                android:queryHint="@string/search_files" />
+            <TextView
+                android:id="@+id/sectionTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/library_grid_description"
+                android:layout_weight="1"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/fileCountText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/main_file_count_initial"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="12sp" />
+            <Button
+                android:id="@+id/btnRefresh"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="@string/main_refresh"
+                android:textSize="12sp"
+                android:minWidth="0dp"
+                android:minHeight="48dp"
+                android:textAllCaps="false"
+                android:paddingStart="8dp" android:paddingEnd="8dp" />
+        </LinearLayout>
+        <FrameLayout
+            android:id="@+id/libraryGridPane"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/fileListContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingBottom="8dp"
+                android:clipToPadding="false"
+                android:scrollbars="vertical"
+                android:contentDescription="@string/library_grid_description" />
+            <TextView
+                android:id="@+id/libraryEmptyView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text=""
+                android:padding="16dp"
+                android:gravity="center"
+                android:visibility="gone"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="14sp" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>
