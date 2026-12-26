@@ -75,10 +75,32 @@ android {
 }
 
 dependencies {
-    implementation(libs.appcompat)
-    implementation(libs.material)
+    implementation(libs.oneui.design)
     implementation(libs.constraintlayout)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+}
+
+// SESL supplies the AndroidX/Material implementations through oneui-design.
+// Their upstream equivalents have the same classes and must not enter the APK.
+// Keep androidx.appcompat:appcompat-resources: SESL reuses its drawable helpers.
+configurations.configureEach {
+    listOf(
+        "androidx.appcompat" to "appcompat",
+        "androidx.core" to "core",
+        "androidx.core" to "core-ktx",
+        "androidx.customview" to "customview",
+        "androidx.coordinatorlayout" to "coordinatorlayout",
+        "androidx.drawerlayout" to "drawerlayout",
+        "androidx.fragment" to "fragment",
+        "androidx.fragment" to "fragment-ktx",
+        "androidx.preference" to "preference",
+        "androidx.recyclerview" to "recyclerview",
+        "androidx.slidingpanelayout" to "slidingpanelayout",
+        "androidx.swiperefreshlayout" to "swiperefreshlayout",
+        "androidx.viewpager" to "viewpager",
+        "androidx.viewpager2" to "viewpager2",
+        "com.google.android.material" to "material"
+    ).forEach { (group, module) -> exclude(group = group, module = module) }
 }
