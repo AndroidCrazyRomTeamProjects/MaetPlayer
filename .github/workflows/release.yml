@@ -95,7 +95,11 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android build dependencies
-        run: sdkmanager "platforms;android-36.1" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends 7zip
+          sdkmanager "platforms;android-36.1" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
@@ -152,6 +156,31 @@ jobs:
             "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$apk"
           done
 
+      - name: Package release debug files (7z / LZMA2)
+        run: |
+          set -euo pipefail
+          test -s app/build/outputs/mapping/release/mapping.txt
+          test -s app/build/outputs/native-debug-symbols/release/native-debug-symbols.zip
+          stage="$RUNNER_TEMP/maet-debug"
+          mkdir -p "$stage/debug/mapping" "$stage/debug/apk"
+          cp -R app/build/outputs/mapping/release/. "$stage/debug/mapping/"
+          cp app/build/outputs/native-debug-symbols/release/native-debug-symbols.zip "$stage/debug/"
+          cp app/build/outputs/apk/release/output-metadata.json "$stage/debug/apk/"
+          cp issue.md "$stage/debug/"
+          cp README.md "$stage/debug/"
+          (
+            cd app/build/outputs/apk/release
+            sha256sum ./*.apk
+          ) > "$stage/debug/apk/SHA256SUMS"
+          printf 'Release: %s\nCommit: %s\nWorkflow: %s/%s/actions/runs/%s\n' \
+            "$RELEASE_TAG" "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" \
+            > "$stage/debug/build-info.txt"
+          (
+            cd "$stage"
+            7zz a -t7z -m0=LZMA2 -mx=9 -mmt=2 "$GITHUB_WORKSPACE/app/build/outputs/debug.7z" debug
+          )
+          7zz t app/build/outputs/debug.7z
+
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -165,9 +194,9 @@ jobs:
               echo "::error::This versionCode was already published from a different commit. Increment versionCode."
               exit 1
             fi
-            gh release upload "$RELEASE_TAG" app/build/outputs/apk/release/*.apk --clobber
+            gh release upload "$RELEASE_TAG" app/build/outputs/apk/release/*.apk app/build/outputs/debug.7z --clobber
           else
-            gh release create "$RELEASE_TAG" app/build/outputs/apk/release/*.apk \
+            gh release create "$RELEASE_TAG" app/build/outputs/apk/release/*.apk app/build/outputs/debug.7z \
               --target "$GITHUB_SHA" \
               --title "Maet Player ($RELEASE_TAG)" \
               --generate-notes

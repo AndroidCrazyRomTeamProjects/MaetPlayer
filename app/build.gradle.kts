@@ -56,6 +56,10 @@ android {
             // Keep debug builds unshrunk for fast builds and straightforward debugging.
             isMinifyEnabled = true
             isShrinkResources = true
+            // Publish symbols separately in debug.7z; APK native libraries stay stripped.
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

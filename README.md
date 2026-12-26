@@ -52,6 +52,8 @@ Release builds enable R8 code optimization and resource shrinking. Run `./gradle
 
 R8 writes its removed-class/member report to `app/build/outputs/mapping/release/usage.txt`, resource analysis to `resources.txt`, and the obfuscation map to `mapping.txt` in the same directory. Keep the mapping with each published release for crash diagnosis. Do not add blanket SESL keep rules or delete library resources by filename: widgets load some of their layouts, icons, strings, and styles indirectly.
 
+The release workflow attaches `debug.7z` (7z/LZMA2) alongside the APKs. It preserves the complete mapping folder, native debug symbols, APK metadata and SHA-256 checksums, build identifiers, and the [crash-reporting guide](issue.md). Download the archive from the same release as your APK when decoding an unreadable crash log.
+
 SESL retains the `androidx.appcompat` and `com.google.android.material` class packages. Imports such as `TabLayout` therefore keep those names while resolving to the SESL fork. The editor's Switch/Apply actions sit outside the scrolling tool settings, so they remain reachable when a panel is taller than the available space.
 
 The application minimum remains **API 21**. Resource flags enable DeviceDefault activities below API 28 and OneUI activities on API 28+. `MainActivity` and `SpiEditorActivity` inflate their own view bindings and own their SESL toolbars, menus, search, and navigation. The shared controllers attach playback/editing behavior to the screen; they do not inflate activities or choose toolbar implementations. `EditorChrome` and `PlayerChrome` pass document state and actions between these layers.
