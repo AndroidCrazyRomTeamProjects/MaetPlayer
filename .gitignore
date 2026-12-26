@@ -1,6 +1,16 @@
 *.iml
 .gradle
+.vscode/
+.kotlin/
 /local.properties
+/.idea/workspace.xml
+/.idea/tasks.xml
+/.idea/usage.statistics.xml
+/.idea/shelf/
+/.idea/deploymentTargetDropDown.xml
+/.idea/deviceManager.xml
+/.idea/gradle.xml
+/.idea/runConfigurations/
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -8,6 +18,8 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 /app/src/main/jniLibs/
+/app/build
+/app/release
 .DS_Store
 /build
 /captures
