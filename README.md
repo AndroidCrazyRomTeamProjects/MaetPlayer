@@ -8,6 +8,11 @@ On devices running **above Android 9 (Android 10 and later)**, the library must 
 
 ## Features
 
+- On Android 9 and newer, a One UI 8 interface using [tribalfs/oneui-design](https://github.com/tribalfs/oneui-design), SESL buttons and toolbar search, a collapsing header, and floating Library / Editor / Tools navigation. Selecting artwork previews it inside Library; the Editor tab opens the full editor with the selection. Colors and widget styles inherit directly from the library's `OneUITheme`.
+- On Android 5–8, the device's native `Theme.DeviceDefault` and platform controls, with the same player, conversion, and editor functionality.
+- Search the SPI library, remember a custom source folder, or return to system media.
+- Follow the device theme or choose light/dark mode. `theming-meta` identifies the XML containing the SESL palette include. Samsung supplies palette colors when its theme service registers and enables the app's resource overlay; the metadata alone does not guarantee registration. No Material 3 color overlay or app-defined palette is applied. The modern editor uses `SeslSeekBar`, SESL tabs, dialogs, and switches; the older-device path keeps DeviceDefault controls.
+
 - Discover SPI files in common Samsung system media locations or select a custom folder.
 - Preview decoded images and inspect resolution, chunk count, and the codec's color scheme value.
 - Step through frames or play them in a loop.
@@ -22,10 +27,49 @@ On devices running **above Android 9 (Android 10 and later)**, the library must 
 
 ## Requirements
 
+### Building with the One UI library
+
+The design library and its SESL dependencies are hosted on GitHub Packages. As described in the [upstream setup instructions](https://github.com/tribalfs/oneui-design#usage), package downloads require authentication, including for public packages.
+
+Create a GitHub personal access token (classic) with **read:packages** permission. Put the credentials in your user Gradle properties file (`~/.gradle/gradle.properties`, or `C:\Users\<username>\.gradle\gradle.properties` on Windows):
+
+```properties
+gpr.user=YOUR_GITHUB_USERNAME
+gpr.key=YOUR_GITHUB_TOKEN
+```
+
+Alternatively, set `GITHUB_ACTOR` and `GITHUB_TOKEN` before starting Android Studio or Gradle. Never commit tokens. The build also accepts `gpr.user` / `gpr.key` in the ignored `local.properties` file.
+
+Then sync Gradle and run:
+
+```sh
+./gradlew :app:assembleDebug :app:lintDebug
+```
+
+The pinned library is `io.github.tribalfs:oneui-design:0.9.4+oneui8`, compatible with this project's API 36 build tools and Kotlin compiler. Its SESL dependencies replace the corresponding upstream AndroidX and Material modules to avoid duplicate classes. A GitHub Packages HTTP 401 error means Gradle is missing valid package credentials.
+
+SESL retains the `androidx.appcompat` and `com.google.android.material` class packages. Imports such as `TabLayout` therefore keep those names while resolving to the SESL fork. The editor's Switch/Apply actions sit outside the scrolling tool settings, so they remain reachable when a panel is taller than the available space.
+
+The application minimum remains **API 21**. Resource flags enable DeviceDefault activities below API 28 and OneUI activities on API 28+. `MainActivity` and `SpiEditorActivity` inflate their own view bindings and own their SESL toolbars, menus, search, and navigation. The shared controllers attach playback/editing behavior to the screen; they do not inflate activities or choose toolbar implementations. `EditorChrome` and `PlayerChrome` pass document state and actions between these layers.
+
+The modern `activity_main.xml` composes `content_library`, `content_preview`, and `content_tools`. The modern `activity_spi_editor.xml` composes `editor_canvas`, `editor_frames`, and one layout per tool. Legacy screens are explicitly named `activity_device_player.xml` and `activity_device_editor.xml`; they contain framework widgets. `styles.xml` defines spacing, typography, and SESL widget variants, with colors inherited from `OneUITheme`. Keep the manifest activity gates: the OneUI library and its optional camera dependencies have minimums above API 21 and are used only by the API 28+ hosts.
+
+`android.uniquePackageNames=false` accommodates SESL's picker modules, which share `androidx.picker`. AGP 9 otherwise rejects their manifests.
+
+To verify native palette registration on a Samsung device with Colour palette enabled, install the app and instrumentation APKs, then run:
+
+```sh
+adb shell am instrument -w -e class org.crazyromteam.maetplayer.SamsungPaletteTest -e verifySamsungPalette true org.crazyromteam.maetplayer.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+This opt-in check requires an enabled `android:SemWT_org.crazyromteam.maetplayer` overlay and compares the app's resolved SESL primary color with the overlay manager's result. The ordinary startup test checks widget styles and layout behavior; it does not prove wallpaper palette support. On the diagnosed Android 16 firmware, Samsung skipped metadata refresh during APK updates while older overlays remained active. Applying a fresh palette ran validation, accepted the existing SESL include, and created Maet Player's overlay. Both the app and SESL sample then resolved to the same new accent, and the palette and startup tests passed. No additional color resources or theme overlays in app code were needed.
+
+### Device requirements
+
 | Component | Requirement |
 | --- | --- |
 | Device | Samsung device with compatible Samsung MAET libraries |
-| Android | Project minimum: Android 5.0 / API 21; actual codec compatibility depends on firmware |
+| Android | Project minimum: Android 5.0 / API 21; native device theme below Android 9, OneUI interface on Android 9+; actual codec compatibility depends on firmware |
 | Native codec | `libmaet.so` with the decoder symbols used by the JNI bridge |
 | Supporting libraries | The bridge also attempts to load `libsxqk.so` and `libsxqk_skia.so`; dependency requirements vary by firmware |
 | Library access | Libraries must be visible to the app's native linker namespace |
@@ -307,11 +351,13 @@ These tests cover Kotlin grid detection using generated pixel data. Actual MAET 
 
 | File | Responsibility |
 | --- | --- |
-| [MainActivity.kt](app/src/main/java/org/crazyromteam/maetplayer/MainActivity.kt) | File discovery, preview playback, grid selection, PNG and batch conversion |
+| [MainActivity.kt](app/src/main/java/org/crazyromteam/maetplayer/MainActivity.kt) | OneUI player activity host |
+| [PlayerController.kt](app/src/main/java/org/crazyromteam/maetplayer/PlayerController.kt) | Shared library, embedded preview, editor navigation, grid selection, PNG and batch conversion |
 | [MaetDecoder.kt](app/src/main/java/org/crazyromteam/maetplayer/MaetDecoder.kt) | Kotlin external function declarations and JNI library loading |
 | [maet_jni.cpp](app/src/main/cpp/maet_jni.cpp) | Samsung library loading, native ABI descriptors, SPI framing, codec calls, pixel conversion |
 | [SpiFrameSplitter.kt](app/src/main/java/org/crazyromteam/maetplayer/SpiFrameSplitter.kt) | Known layouts, heuristic grid detection, frame slicing, sheet assembly |
-| [SpiEditorActivity.kt](app/src/main/java/org/crazyromteam/maetplayer/SpiEditorActivity.kt) | Editor workflow, frame state, undo/redo, encoder options, exports |
+| [SpiEditorActivity.kt](app/src/main/java/org/crazyromteam/maetplayer/SpiEditorActivity.kt) | OneUI editor activity host |
+| [EditorController.kt](app/src/main/java/org/crazyromteam/maetplayer/EditorController.kt) | Shared editor workflow, frame state, undo/redo, encoder options, exports |
 | [SpiEditorCanvasView.kt](app/src/main/java/org/crazyromteam/maetplayer/SpiEditorCanvasView.kt) | Drawing, view transforms, interactive overlays, canvas tools |
 | [SpiColorTools.kt](app/src/main/java/org/crazyromteam/maetplayer/SpiColorTools.kt) | Palette extraction, color replacement, fill, adjustments, image transforms |
 | [SpiIconLibrary.kt](app/src/main/java/org/crazyromteam/maetplayer/SpiIconLibrary.kt) | Built-in editor icon artwork |
