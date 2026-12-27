@@ -47,13 +47,13 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
     private lateinit var btnNextFrame: android.widget.ImageButton
     private lateinit var frameInfoText: TextView
     private lateinit var btnGridMode: Button
-    private lateinit var btnBatchConvert: Button
+    private lateinit var btnBatchConvert: View
     private lateinit var btnConvert: Button
     private lateinit var btnEditSpi: Button
     private lateinit var btnRefresh: Button
 
     private lateinit var btnCustomSpiPath: Button
-    private lateinit var btnOpenEditor: Button
+    private lateinit var btnOpenEditor: View
     private lateinit var fileListContainer: RecyclerView
     private lateinit var fileAdapter: SpiFileAdapter
     private lateinit var thumbnails: SpiThumbnailLoader
@@ -131,6 +131,7 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
         fileAdapter = SpiFileAdapter(thumbnails, ::selectFile)
         findViewById<android.widget.CompoundButton>(R.id.switchThumbnailBlackTransparent).apply {
             isChecked = thumbnails.treatBlackAsTransparent
+            this@PlayerController.findViewById<View>(R.id.thumbnailRow).setOnClickListener { performClick() }
             setOnCheckedChangeListener { _, checked ->
                 librarySettings.edit().putBoolean("thumbnail_black_transparent", checked).apply()
                 thumbnails.treatBlackAsTransparent = checked
@@ -155,9 +156,9 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
         searchQuery = savedInstanceState?.getString("query").orEmpty()
         chrome.configureSearch(searchQuery) { query -> searchQuery = query; filterFiles() }
         chrome.onDestinationSelected { showDestination(it) }
-        findViewById<View>(R.id.btnAppearance).visibility = if (OneUiAppearance.isOneUi) View.VISIBLE else View.GONE
-        findViewById<Button>(R.id.btnAppearance).setOnClickListener { showAppearancePicker() }
-        findViewById<Button>(R.id.btnAppearance).setText(when (OneUiAppearance.mode(this)) {
+        findViewById<View>(R.id.appearanceGroup).visibility = if (OneUiAppearance.isOneUi) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.btnAppearance).setOnClickListener { showAppearancePicker() }
+        findViewById<TextView>(R.id.themeSummary).setText(when (OneUiAppearance.mode(this)) {
             AppCompatDelegate.MODE_NIGHT_NO -> R.string.appearance_light
             AppCompatDelegate.MODE_NIGHT_YES -> R.string.appearance_dark
             else -> R.string.appearance_system
@@ -167,7 +168,7 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
             getSharedPreferences("library", MODE_PRIVATE).edit().remove("folder").apply()
             populateFiles()
         }
-        findViewById<Button>(R.id.btnStorageAccess).setOnClickListener { requestStoragePermissions() }
+        findViewById<View>(R.id.btnStorageAccess).setOnClickListener { requestStoragePermissions() }
         btnBatchConvert.setOnClickListener {
             if (checkStoragePermissions()) {
                 chrome.selectDestination(R.id.navLibrary)
@@ -280,7 +281,11 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
         }
         if (destination != R.id.navLibrary) stopPlayback()
         currentDestination = destination
-        val sections = mapOf(R.id.navLibrary to R.id.librarySection, R.id.navTools to R.id.toolsSection)
+        val sections = mapOf(
+            R.id.navLibrary to R.id.librarySection,
+            R.id.navTools to R.id.toolsSection,
+            R.id.navSettings to R.id.settingsSection
+        )
         sections.forEach { (tab, section) ->
             findViewById<View>(section).apply {
                 visibility = if (tab == destination) View.VISIBLE else View.GONE
@@ -292,11 +297,12 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
         }
         val title = when (destination) {
             R.id.navTools -> R.string.nav_tools
+            R.id.navSettings -> R.string.nav_settings
             else -> R.string.nav_library
         }
         chrome.setTitle(getString(title))
-        chrome.setExpanded(false, animateTransition)
-        if (destination == R.id.navTools) findViewById<View>(R.id.toolsSection).scrollTo(0, 0)
+        chrome.setExpanded(destination != R.id.navLibrary, animateTransition)
+        if (destination != R.id.navLibrary) findViewById<View>(sections.getValue(destination)).scrollTo(0, 0)
         if (destination == R.id.navLibrary && previewFrames.size > 1) startPlayback()
     }
 

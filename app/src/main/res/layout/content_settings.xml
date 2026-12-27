@@ -1,0 +1,46 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="16dp">
+
+    <LinearLayout
+        android:id="@+id/appearanceGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <TextView style="@style/PreferenceHeading" android:text="@string/appearance_heading" />
+        <LinearLayout style="@style/PreferenceGroupCard">
+            <LinearLayout android:id="@+id/btnAppearance" style="@style/PreferenceActionRow">
+                <TextView style="@style/PreferenceRowTitle" android:text="@string/app_theme" />
+                <TextView android:id="@+id/themeSummary" style="@style/PreferenceRowSummary" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView style="@style/PreferenceHeading" android:text="@string/thumbnail_heading" />
+    <LinearLayout style="@style/PreferenceGroupCard">
+        <LinearLayout
+            android:id="@+id/thumbnailRow"
+            style="@style/PreferenceActionRow"
+            android:orientation="horizontal">
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView style="@style/PreferenceRowTitle" android:text="@string/thumbnail_black_transparent" />
+                <TextView style="@style/PreferenceRowSummary" android:text="@string/thumbnail_black_transparent_description" />
+            </LinearLayout>
+            <include layout="@layout/thumbnail_switch" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView style="@style/PreferenceHeading" android:text="@string/storage_heading" />
+    <LinearLayout style="@style/PreferenceGroupCard">
+        <LinearLayout android:id="@+id/btnStorageAccess" style="@style/PreferenceActionRow">
+            <TextView style="@style/PreferenceRowTitle" android:text="@string/storage_access" />
+            <TextView style="@style/PreferenceRowSummary" android:text="@string/storage_description" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

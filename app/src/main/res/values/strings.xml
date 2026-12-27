@@ -319,7 +319,12 @@
     <string name="nav_tools">Tools</string>
     <string name="library_description">Your Samsung SPI artwork, all in one place.</string>
     <string name="preview_description">Select an image in Library to preview it here.</string>
-    <string name="tools_description">Create, edit, and export your artwork.</string>
+    <string name="nav_settings">Settings</string>
+    <string name="artwork_heading">Artwork</string>
+    <string name="app_theme">App theme</string>
+    <string name="thumbnail_heading">Library thumbnails</string>
+    <string name="storage_heading">Storage</string>
+    <string name="storage_description">Read SPI files and save converted images on this device.</string>
     <string name="source_heading">Source folder</string>
     <string name="source_system">Samsung system media</string>
     <string name="use_system_folder">Use system folder</string>
@@ -331,7 +336,7 @@
     <string name="search_files">Search SPI files</string>
     <string name="search_empty">No matching files</string>
     <string name="editor_description">Start a new canvas or open an image in the editor.</string>
-    <string name="conversion_heading">Convert to PNG</string>
+    <string name="conversion_heading">Convert all to PNG</string>
     <string name="conversion_description">Save the SPI files in your current library to Documents/MaetPlayer.</string>
     <string name="appearance_heading">Appearance</string>
     <string name="appearance_system">Follow device theme</string>
@@ -343,7 +348,7 @@
     <string name="play_animation_description">Play animation</string>
     <string name="pause_animation_description">Pause animation</string>
     <string name="grid_description">Change frame grid</string>
-    <string name="storage_access">Allow storage access</string>
+    <string name="storage_access">File access</string>
     <string name="empty_library_title">No SPI files here yet</string>
     <string name="empty_library_description">Choose a folder containing SPI artwork, or refresh to check Samsung system media.</string>
 </resources>

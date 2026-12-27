@@ -2,4 +2,5 @@
     <item android:id="@+id/navLibrary" android:title="@string/nav_library" />
     <item android:id="@+id/navEditor" android:title="@string/nav_editor" />
     <item android:id="@+id/navTools" android:title="@string/nav_tools" />
+    <item android:id="@+id/navSettings" android:title="@string/nav_settings" />
 </menu>

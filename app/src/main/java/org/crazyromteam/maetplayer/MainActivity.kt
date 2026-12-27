@@ -29,6 +29,7 @@ class MainActivity : OneUiActivity() {
             if (!librarySelected && binding.toolbarLayout.isSearchMode) binding.toolbarLayout.endSearchMode()
         }
         override fun setExpanded(expanded: Boolean, animate: Boolean) {
+            binding.toolbarLayout.isExpandable = expanded
             binding.toolbarLayout.setExpanded(expanded, animate)
         }
         override fun configureSearch(query: String, onChange: (String) -> Unit) {

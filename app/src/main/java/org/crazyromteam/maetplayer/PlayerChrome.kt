@@ -14,6 +14,7 @@ internal interface PlayerChrome {
 }
 
 internal class DevicePlayerChrome(private val activity: Activity) : PlayerChrome {
+    private val destinations = listOf(R.id.navLibrary, R.id.navEditor, R.id.navTools, R.id.navSettings)
     private var onSelect: ((Int) -> Unit)? = null
     override fun setTitle(title: String) { activity.findViewById<TextView>(R.id.deviceTitle).text = title }
     override fun configureSearch(query: String, onChange: (String) -> Unit) {
@@ -42,12 +43,12 @@ internal class DevicePlayerChrome(private val activity: Activity) : PlayerChrome
     }
     override fun onDestinationSelected(listener: (Int) -> Unit) {
         onSelect = listener
-        listOf(R.id.navLibrary, R.id.navEditor, R.id.navTools).forEach { id ->
+        destinations.forEach { id ->
             activity.findViewById<Button>(id).setOnClickListener { selectDestination(id) }
         }
     }
     override fun selectDestination(id: Int) {
-        listOf(R.id.navLibrary, R.id.navEditor, R.id.navTools).forEach { tab ->
+        destinations.forEach { tab ->
             activity.findViewById<Button>(tab).apply {
                 isSelected = tab == id
                 setTextColor(if (isSelected) OneUiAppearance.accent(activity) else OneUiAppearance.color(activity, android.R.attr.textColorPrimary))

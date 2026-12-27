@@ -34,7 +34,7 @@ class UiStartupTest {
         try {
             assertNotNull(player.findViewById<View>(R.id.fileListContainer))
             assertNotNull(player.findViewById<View>(R.id.btnOpenEditor))
-            // Preview is part of Library; the middle tab must open the real editor.
+            // Preview is part of Library. The Editor tab opens a separate activity.
             assertEquals(player.findViewById<View>(R.id.librarySection),
                 player.findViewById<View>(R.id.previewSection).parent)
             if (modern) {
@@ -84,12 +84,35 @@ class UiStartupTest {
                     toolbar.endSearchMode()
                 }
             }
+            fun selectTab(id: Int) {
+                if (modern) player.findViewById<BottomTabLayout>(R.id.bottomNavigation).setSelectedItem(id)
+                else player.findViewById<View>(id).performClick()
+            }
+            instrumentation.runOnMainSync {
+                selectTab(R.id.navTools)
+                assertTrue(player.findViewById<View>(R.id.btnBatchConvert).isShown)
+                assertEquals(View.GONE, player.findViewById<View>(R.id.settingsSection).visibility)
+                selectTab(R.id.navSettings)
+                assertEquals(View.GONE, player.findViewById<View>(R.id.toolsSection).visibility)
+                assertTrue(player.findViewById<View>(R.id.btnStorageAccess).isShown)
+                assertEquals(modern, player.findViewById<View>(R.id.btnAppearance).isShown)
+                val toggle = player.findViewById<android.widget.CompoundButton>(R.id.switchThumbnailBlackTransparent)
+                assertEquals(modern, toggle is androidx.appcompat.widget.SwitchCompat)
+                val initial = toggle.isChecked
+                try {
+                    player.findViewById<View>(R.id.thumbnailRow).performClick()
+                    assertEquals(!initial, toggle.isChecked)
+                    assertEquals(!initial, player.getSharedPreferences("library", 0)
+                        .getBoolean("thumbnail_black_transparent", initial))
+                } finally {
+                    toggle.isChecked = initial
+                }
+            }
             val editorName = "${context.packageName}.${if (modern) "SpiEditorActivity" else "DeviceEditorActivity"}"
             val monitor = instrumentation.addMonitor(editorName, null, false)
             try {
                 instrumentation.runOnMainSync {
-                    if (modern) player.findViewById<BottomTabLayout>(R.id.bottomNavigation).setSelectedItem(R.id.navEditor)
-                    else player.findViewById<View>(R.id.navEditor).performClick()
+                    selectTab(R.id.navEditor)
                 }
                 val openedEditor = instrumentation.waitForMonitorWithTimeout(monitor, 5000)
                 assertNotNull("Editor tab must open the editor", openedEditor)

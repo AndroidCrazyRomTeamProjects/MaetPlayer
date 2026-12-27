@@ -22,20 +22,29 @@
             android:id="@+id/toolsSection"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:visibility="gone"
             android:fillViewport="true"
-            android:paddingStart="@dimen/content_margin"
-            android:paddingEnd="@dimen/content_margin">
-            <include android:id="@+id/toolsContent" layout="@layout/content_tools"
-                android:visibility="visible" />
+            android:visibility="gone"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+            <include layout="@layout/content_tools" />
+        </androidx.core.widget.NestedScrollView>
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/settingsSection"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+            <include layout="@layout/content_settings" />
         </androidx.core.widget.NestedScrollView>
     </FrameLayout>
     <org.crazyromteam.maetplayer.FloatingNavigationLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
         android:paddingBottom="16dp"
         app:layout_location="root" >
         <dev.oneuiproject.oneui.widget.BottomTabLayout
