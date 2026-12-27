@@ -1,14 +1,11 @@
 <resources>
-    <style name="PreferenceHeading">
+    <style name="PreferenceRowDivider">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">18dp</item>
-        <item name="android:layout_marginBottom">6dp</item>
-        <item name="android:paddingStart">18dp</item>
-        <item name="android:paddingEnd">18dp</item>
-        <item name="android:textSize">14sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">?android:attr/textColorSecondary</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">18dp</item>
+        <item name="android:layout_marginEnd">18dp</item>
+        <item name="android:background">?android:attr/textColorSecondary</item>
+        <item name="android:alpha">0.22</item>
     </style>
     <style name="PreferenceGroupCard">
         <item name="android:layout_width">match_parent</item>

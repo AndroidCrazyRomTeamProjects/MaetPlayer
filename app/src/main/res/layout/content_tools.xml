@@ -5,20 +5,18 @@
     android:orientation="vertical"
     android:paddingBottom="16dp">
 
-    <TextView style="@style/PreferenceHeading" android:text="@string/artwork_heading" />
+    <TextView
+        style="?android:attr/listSeparatorTextViewStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/artwork_heading" />
     <LinearLayout style="@style/PreferenceGroupCard">
         <LinearLayout android:id="@+id/btnOpenEditor" style="@style/PreferenceActionRow">
             <TextView style="@style/PreferenceRowTitle" android:text="@string/editor_title" />
             <TextView style="@style/PreferenceRowSummary" android:text="@string/editor_description" />
         </LinearLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginStart="18dp"
-            android:layout_marginEnd="18dp"
-            android:background="?android:attr/textColorSecondary"
-            android:alpha="0.22" />
+        <View style="@style/PreferenceRowDivider" />
 
         <LinearLayout android:id="@+id/btnBatchConvert" style="@style/PreferenceActionRow">
             <TextView style="@style/PreferenceRowTitle" android:text="@string/conversion_heading" />

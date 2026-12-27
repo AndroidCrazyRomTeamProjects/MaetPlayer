@@ -1,0 +1,26 @@
+<resources>
+    <!-- Match SESL preference rows under the active OneUITheme. -->
+    <style name="PreferenceRowDivider" parent="OneUI.ListDividerStyle" />
+    <style name="PreferenceActionRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">?attr/listPreferredItemHeightSmall</item>
+        <item name="android:paddingStart">?android:attr/listPreferredItemPaddingStart</item>
+        <item name="android:paddingEnd">?android:attr/listPreferredItemPaddingEnd</item>
+        <item name="android:paddingTop">@dimen/sesl_preference_item_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/sesl_preference_item_padding_vertical</item>
+        <item name="android:background">?attr/listChoiceBackgroundIndicator</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="PreferenceRowTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/textAppearanceListItem</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+    <style name="PreferenceRowSummary" parent="PreferenceRowTitle">
+        <item name="android:textAppearance">?android:attr/textAppearanceSmall</item>
+    </style>
+</resources>

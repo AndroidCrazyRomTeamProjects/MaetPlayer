@@ -9,7 +9,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
-        <TextView style="@style/PreferenceHeading" android:text="@string/appearance_heading" />
+        <TextView
+            style="?android:attr/listSeparatorTextViewStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/appearance_heading" />
         <LinearLayout style="@style/PreferenceGroupCard">
             <LinearLayout android:id="@+id/btnAppearance" style="@style/PreferenceActionRow">
                 <TextView style="@style/PreferenceRowTitle" android:text="@string/app_theme" />
@@ -18,7 +22,11 @@
         </LinearLayout>
     </LinearLayout>
 
-    <TextView style="@style/PreferenceHeading" android:text="@string/thumbnail_heading" />
+    <TextView
+        style="?android:attr/listSeparatorTextViewStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/thumbnail_heading" />
     <LinearLayout style="@style/PreferenceGroupCard">
         <LinearLayout
             android:id="@+id/thumbnailRow"
@@ -36,7 +44,11 @@
         </LinearLayout>
     </LinearLayout>
 
-    <TextView style="@style/PreferenceHeading" android:text="@string/storage_heading" />
+    <TextView
+        style="?android:attr/listSeparatorTextViewStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/storage_heading" />
     <LinearLayout style="@style/PreferenceGroupCard">
         <LinearLayout android:id="@+id/btnStorageAccess" style="@style/PreferenceActionRow">
             <TextView style="@style/PreferenceRowTitle" android:text="@string/storage_access" />
