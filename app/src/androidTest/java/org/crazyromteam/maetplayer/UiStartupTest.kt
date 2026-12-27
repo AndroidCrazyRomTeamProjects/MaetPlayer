@@ -7,7 +7,7 @@ import android.view.View
 import android.util.TypedValue
 import androidx.appcompat.widget.AppCompatButton
 import dev.oneuiproject.oneui.layout.ToolbarLayout
-import dev.oneuiproject.oneui.widget.BottomTabLayout
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertNotNull
@@ -75,7 +75,19 @@ class UiStartupTest {
                 assertTrue("Samsung palette metadata must include SESL", includesSesl)
                 instrumentation.runOnMainSync {
                     val toolbar = player.findViewById<ToolbarLayout>(R.id.toolbarLayout)
-                    val navigation = player.findViewById<View>(R.id.bottomNavigation)
+                    val navigation = player.findViewById<BottomNavigationView>(R.id.bottomNavigation)
+                    val accent = themeColor(player, androidx.appcompat.R.attr.colorControlActivated)
+                    val checked = intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
+                    for (colors in listOf(navigation.itemIconTintList, navigation.itemTextColor)) {
+                        assertEquals(accent, colors?.getColorForState(checked, 0))
+                        assertEquals(themeColor(player, android.R.attr.textColorPrimary), colors?.defaultColor)
+                    }
+                    assertTrue("Primary destinations must not overflow", !navigation.seslHasOverflowButton())
+                    for (id in intArrayOf(R.id.navLibrary, R.id.navEditor, R.id.navTools, R.id.navSettings)) {
+                        assertNotNull(navigation.menu.findItem(id)?.icon)
+                        assertTrue("Missing visible destination ${player.resources.getResourceEntryName(id)}",
+                            navigation.findViewById<View>(id)?.getGlobalVisibleRect(android.graphics.Rect()) == true)
+                    }
                     assertTrue("Floating tabs must be visible below the expanded header",
                         navigation.getGlobalVisibleRect(android.graphics.Rect()))
                     renderLayout(player, "oneui-library")
@@ -85,8 +97,7 @@ class UiStartupTest {
                 }
             }
             fun selectTab(id: Int) {
-                if (modern) player.findViewById<BottomTabLayout>(R.id.bottomNavigation).setSelectedItem(id)
-                else player.findViewById<View>(id).performClick()
+                assertTrue(player.findViewById<View>(id).performClick())
             }
             instrumentation.runOnMainSync {
                 selectTab(R.id.navTools)

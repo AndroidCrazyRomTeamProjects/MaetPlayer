@@ -1,3 +1,4 @@
 <resources>
     <dimen name="content_margin">20dp</dimen>
+    <dimen name="navigation_clearance">84dp</dimen>
 </resources>

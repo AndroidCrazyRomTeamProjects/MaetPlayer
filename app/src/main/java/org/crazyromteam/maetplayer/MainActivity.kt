@@ -15,6 +15,7 @@ class MainActivity : OneUiActivity() {
 
     internal override fun createController(): UiController {
         binding = ActivityMainBinding.inflate(layoutInflater)
+        binding.bottomNavigation.seslSetUpdateAnimation(true)
         setContentView(binding.root)
         return PlayerController(this, LibraryScreen())
     }
@@ -68,8 +69,12 @@ class MainActivity : OneUiActivity() {
             if (query.isNotEmpty()) binding.toolbarLayout.startSearchMode(listener)
         }
         override fun onDestinationSelected(listener: (Int) -> Unit) {
-            binding.bottomNavigation.setOnMenuItemClickListener { listener(it.itemId); true }
+            binding.bottomNavigation.setOnItemSelectedListener { item ->
+                listener(item.itemId)
+                // Editor opens a separate activity. Keep the current destination checked.
+                item.itemId != R.id.navEditor
+            }
         }
-        override fun selectDestination(id: Int) { binding.bottomNavigation.setSelectedItem(id) }
+        override fun selectDestination(id: Int) { binding.bottomNavigation.selectedItemId = id }
     }
 }

@@ -77,7 +77,7 @@
             android:id="@+id/fileListContainer"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:paddingBottom="8dp"
+            android:paddingBottom="@dimen/navigation_clearance"
             android:clipToPadding="false"
             android:scrollbars="vertical"
             android:contentDescription="@string/library_grid_description" />
@@ -87,7 +87,8 @@
             android:layout_height="match_parent"
             android:text=""
             style="@style/TextAppearance.Maet.Body"
-            android:padding="16dp"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="@dimen/navigation_clearance"
             android:gravity="center"
             android:visibility="gone" />
     </FrameLayout>

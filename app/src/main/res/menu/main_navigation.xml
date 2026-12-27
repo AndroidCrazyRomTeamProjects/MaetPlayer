@@ -1,6 +1,24 @@
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/navLibrary" android:title="@string/nav_library" />
-    <item android:id="@+id/navEditor" android:title="@string/nav_editor" />
-    <item android:id="@+id/navTools" android:title="@string/nav_tools" />
-    <item android:id="@+id/navSettings" android:title="@string/nav_settings" />
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- SESL places items without an action request in the overflow menu. -->
+    <item
+        android:id="@+id/navLibrary"
+        app:showAsAction="always"
+        android:icon="@drawable/nav_image"
+        android:title="@string/nav_library" />
+    <item
+        android:id="@+id/navEditor"
+        app:showAsAction="always"
+        android:icon="@drawable/nav_edit"
+        android:title="@string/nav_editor" />
+    <item
+        android:id="@+id/navTools"
+        app:showAsAction="always"
+        android:icon="@drawable/nav_tool"
+        android:title="@string/nav_tools" />
+    <item
+        android:id="@+id/navSettings"
+        app:showAsAction="always"
+        android:icon="@drawable/nav_settings"
+        android:title="@string/nav_settings" />
 </menu>
