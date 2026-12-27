@@ -71,24 +71,13 @@ internal class SpiThumbnailLoader(private val decode: (File) -> Bitmap?) : AutoC
             val width = grid?.tileWidth ?: source.width
             val height = grid?.tileHeight ?: source.height
             if (hideBlack) {
-                if (!source.isMutable || source.config != Bitmap.Config.ARGB_8888) {
-                    image = requireNotNull(source.copy(Bitmap.Config.ARGB_8888, true))
-                }
+                val pixels = IntArray(width * height)
+                source.getPixels(pixels, 0, width, 0, 0, width, height)
+                ThumbnailTransparency.apply(pixels, width)
+                image = if (source.isMutable && source.config == Bitmap.Config.ARGB_8888) source
+                    else Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
                 image.setHasAlpha(true)
-                // Key before scaling so black does not bleed into the thumbnail's edges.
-                // This loader owns and recycles its input; preview/export bitmaps are separate.
-                val row = IntArray(width)
-                for (y in 0 until height) {
-                    image.getPixels(row, 0, width, 0, y, width, 1)
-                    var changed = false
-                    for (x in row.indices) {
-                        if (row[x] != 0 && (row[x] and 0x00ffffff) == 0) {
-                            row[x] = 0
-                            changed = true
-                        }
-                    }
-                    if (changed) image.setPixels(row, 0, width, 0, y, width, 1)
-                }
+                image.setPixels(pixels, 0, width, 0, 0, width, height)
             }
             val scale = minOf(1f, 192f / maxOf(width, height))
             val thumbnail = Bitmap.createBitmap(maxOf(1, (width * scale).toInt()),

@@ -4,7 +4,7 @@
     <string name="source_system_short">System</string>
     <string name="library_grid_description">SPI files</string>
     <string name="thumbnail_black_transparent">Treat black as transparent</string>
-    <string name="thumbnail_black_transparent_description">Show pure black pixels as transparent in file thumbnails only.</string>
+    <string name="thumbnail_black_transparent_description">Remove black backgrounds from thumbnails while keeping enclosed black details. Without a black border, only pure black pixels are hidden.</string>
     <string name="editor_pick_from_canvas">Pick from canvas</string>
     <string name="editor_rotation">Rotation</string>
 

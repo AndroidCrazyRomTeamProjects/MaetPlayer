@@ -18,6 +18,50 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class PreviewTransparencyTest {
     @Test
+    fun samsungBatteryThumbnailsOnLightSurface() {
+        val files = listOf("battery_error.spi", "battery_low.spi").map { File("/system/media", it) }
+        org.junit.Assume.assumeTrue(files.all { it.canRead() })
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val context = instrumentation.targetContext
+        val decoder = MaetDecoder()
+        val loader = SpiThumbnailLoader { decoder.decodeSpiToBitmap(it.absolutePath) }
+        val rendered = Bitmap.createBitmap(640, 320, Bitmap.Config.ARGB_8888)
+        try {
+            rendered.eraseColor(Color.WHITE)
+            val canvas = Canvas(rendered)
+            for ((column, file) in files.withIndex()) {
+                for (keyed in listOf(false, true)) {
+                    val done = CountDownLatch(1)
+                    var result: Bitmap? = null
+                    loader.treatBlackAsTransparent = keyed
+                    loader.load(file) { result = it; done.countDown() }
+                    assertTrue(done.await(10, TimeUnit.SECONDS))
+                    val image = requireNotNull(result)
+                    if (keyed) {
+                        assertEquals(0, Color.alpha(image.getPixel(0, 0)))
+                        assertTrue("Artwork remains visible", (0 until image.height).any { y ->
+                            Color.alpha(image.getPixel(image.width / 2, y)) > 0
+                        })
+                    }
+                    val left = column * 320
+                    val top = if (keyed) 160 else 0
+                    val target = android.graphics.RectF(left.toFloat(), top.toFloat(), left + 320f, top + 160f)
+                    val matrix = android.graphics.Matrix()
+                    matrix.setRectToRect(android.graphics.RectF(0f, 0f, image.width.toFloat(), image.height.toFloat()),
+                        target, android.graphics.Matrix.ScaleToFit.CENTER)
+                    canvas.drawBitmap(image, matrix, android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
+                }
+            }
+            File(context.cacheDir, "battery-thumbnails.png").outputStream().use {
+                rendered.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        } finally {
+            loader.close()
+            rendered.recycle()
+        }
+    }
+
+    @Test
     fun spiBitmapDecodingPreservesAlphaAndOpaqueBlack() {
         val source = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
         source.eraseColor(Color.TRANSPARENT)
