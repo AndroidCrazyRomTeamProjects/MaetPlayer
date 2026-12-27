@@ -31,6 +31,8 @@ internal class SpiFileAdapter(
         submitList(files.map { SpiFileItem(it, it.length(), it.lastModified()) }, onCommitted)
     }
 
+    fun refreshThumbnails() = notifyItemRangeChanged(0, itemCount)
+
     fun select(file: File?) {
         val previous = selectedPath
         selectedPath = file?.absolutePath

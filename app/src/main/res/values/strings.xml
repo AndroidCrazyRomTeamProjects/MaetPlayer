@@ -3,6 +3,8 @@
     <string name="main_file_size">%1$d KB</string>
     <string name="source_system_short">System</string>
     <string name="library_grid_description">SPI files</string>
+    <string name="thumbnail_black_transparent">Treat black as transparent</string>
+    <string name="thumbnail_black_transparent_description">Show pure black pixels as transparent in file thumbnails only.</string>
     <string name="editor_pick_from_canvas">Pick from canvas</string>
     <string name="editor_rotation">Rotation</string>
 

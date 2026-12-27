@@ -104,6 +104,7 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
     override fun onCreate(savedInstanceState: Bundle?) {
 
         previewImageView = findViewById(R.id.previewImageView)
+        previewImageView.background = TransparencyBackground(previewImageView)
         previewPlaceholder = findViewById(R.id.previewPlaceholder)
         selectedFileTitle = findViewById(R.id.selectedFileTitle)
         statusText = findViewById(R.id.statusText)
@@ -125,7 +126,17 @@ internal class PlayerController(activity: Activity, private val chrome: PlayerCh
         thumbnails = SpiThumbnailLoader { file ->
             synchronized(codecLock) { maetDecoder.decodeSpiToBitmap(file.absolutePath) }
         }
+        val librarySettings = getSharedPreferences("library", MODE_PRIVATE)
+        thumbnails.treatBlackAsTransparent = librarySettings.getBoolean("thumbnail_black_transparent", false)
         fileAdapter = SpiFileAdapter(thumbnails, ::selectFile)
+        findViewById<android.widget.CompoundButton>(R.id.switchThumbnailBlackTransparent).apply {
+            isChecked = thumbnails.treatBlackAsTransparent
+            setOnCheckedChangeListener { _, checked ->
+                librarySettings.edit().putBoolean("thumbnail_black_transparent", checked).apply()
+                thumbnails.treatBlackAsTransparent = checked
+                fileAdapter.refreshThumbnails()
+            }
+        }
         fileListContainer.apply {
             val grid = GridLayoutManager(this@PlayerController, 2)
             layoutManager = grid
